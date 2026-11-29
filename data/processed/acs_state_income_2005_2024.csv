@@ -1,0 +1,989 @@
+NAME,median_hh_income,moe_90pct,geo_id,year,geography_type
+Alabama,36879,529,1,2005,state
+Alaska,56234,1807,2,2005,state
+Arizona,44282,646,4,2005,state
+Arkansas,34999,599,5,2005,state
+California,53629,324,6,2005,state
+Colorado,50652,553,8,2005,state
+Connecticut,60941,812,9,2005,state
+Delaware,52499,1416,10,2005,state
+District of Columbia,47221,1934,11,2005,state
+Florida,42433,272,12,2005,state
+Georgia,45604,438,13,2005,state
+Hawaii,58112,1969,15,2005,state
+Idaho,41443,841,16,2005,state
+Illinois,50260,338,17,2005,state
+Indiana,43993,503,18,2005,state
+Iowa,43609,520,19,2005,state
+Kansas,42920,732,20,2005,state
+Kentucky,37369,479,21,2005,state
+Louisiana,36729,575,22,2005,state
+Maine,42801,969,23,2005,state
+Maryland,61592,595,24,2005,state
+Massachusetts,57184,694,25,2005,state
+Michigan,46039,449,26,2005,state
+Minnesota,52024,366,27,2005,state
+Mississippi,32938,615,28,2005,state
+Missouri,41974,360,29,2005,state
+Montana,39301,965,30,2005,state
+Nebraska,43849,762,31,2005,state
+Nevada,49169,890,32,2005,state
+New Hampshire,56768,999,33,2005,state
+New Jersey,61672,526,34,2005,state
+New Mexico,37492,749,35,2005,state
+New York,49480,422,36,2005,state
+North Carolina,40729,321,37,2005,state
+North Dakota,41030,705,38,2005,state
+Ohio,43493,340,39,2005,state
+Oklahoma,37063,566,40,2005,state
+Oregon,42944,582,41,2005,state
+Pennsylvania,44537,392,42,2005,state
+Rhode Island,51458,1374,44,2005,state
+South Carolina,39316,614,45,2005,state
+South Dakota,40310,890,46,2005,state
+Tennessee,38874,481,47,2005,state
+Texas,42139,247,48,2005,state
+Utah,47934,946,49,2005,state
+Vermont,45686,1196,50,2005,state
+Virginia,54240,540,51,2005,state
+Washington,49262,644,53,2005,state
+West Virginia,33452,801,54,2005,state
+Wisconsin,47105,394,55,2005,state
+Wyoming,46202,1518,56,2005,state
+Puerto Rico,17184,309,72,2005,state
+Alabama,38783,512,1,2006,state
+Alaska,59393,1442,2,2006,state
+Arizona,47265,439,4,2006,state
+Arkansas,36599,491,5,2006,state
+California,56645,236,6,2006,state
+Colorado,52015,491,8,2006,state
+Connecticut,63422,824,9,2006,state
+Delaware,52833,1415,10,2006,state
+District of Columbia,51847,1221,11,2006,state
+Florida,45495,247,12,2006,state
+Georgia,46832,401,13,2006,state
+Hawaii,61160,1162,15,2006,state
+Idaho,42865,877,16,2006,state
+Illinois,52006,274,17,2006,state
+Indiana,45394,421,18,2006,state
+Iowa,44491,523,19,2006,state
+Kansas,45478,506,20,2006,state
+Kentucky,39372,535,21,2006,state
+Louisiana,39337,603,22,2006,state
+Maine,43439,773,23,2006,state
+Maryland,65144,659,24,2006,state
+Massachusetts,59963,623,25,2006,state
+Michigan,47182,318,26,2006,state
+Minnesota,54023,445,27,2006,state
+Mississippi,34473,614,28,2006,state
+Missouri,42841,449,29,2006,state
+Montana,40627,705,30,2006,state
+Nebraska,45474,579,31,2006,state
+Nevada,52998,1049,32,2006,state
+New Hampshire,59683,1238,33,2006,state
+New Jersey,64470,658,34,2006,state
+New Mexico,40629,714,35,2006,state
+New York,51384,255,36,2006,state
+North Carolina,42625,440,37,2006,state
+North Dakota,41919,1000,38,2006,state
+Ohio,44532,352,39,2006,state
+Oklahoma,38770,649,40,2006,state
+Oregon,46230,503,41,2006,state
+Pennsylvania,46259,290,42,2006,state
+Rhode Island,51814,1151,44,2006,state
+South Carolina,41100,431,45,2006,state
+South Dakota,42791,983,46,2006,state
+Tennessee,40315,425,47,2006,state
+Texas,44922,287,48,2006,state
+Utah,51309,573,49,2006,state
+Vermont,47665,1270,50,2006,state
+Virginia,56277,458,51,2006,state
+Washington,52583,479,53,2006,state
+West Virginia,35059,618,54,2006,state
+Wisconsin,48772,440,55,2006,state
+Wyoming,47423,1479,56,2006,state
+Puerto Rico,17621,385,72,2006,state
+Alabama,40554,428,1,2007,state
+Alaska,64333,1594,2,2007,state
+Arizona,49889,508,4,2007,state
+Arkansas,38134,739,5,2007,state
+California,59948,295,6,2007,state
+Colorado,55212,650,8,2007,state
+Connecticut,65967,815,9,2007,state
+Delaware,54610,1581,10,2007,state
+District of Columbia,54317,1984,11,2007,state
+Florida,47804,341,12,2007,state
+Georgia,49136,488,13,2007,state
+Hawaii,63746,1923,15,2007,state
+Idaho,46253,755,16,2007,state
+Illinois,54124,370,17,2007,state
+Indiana,47448,378,18,2007,state
+Iowa,47292,577,19,2007,state
+Kansas,47451,640,20,2007,state
+Kentucky,40267,522,21,2007,state
+Louisiana,40926,457,22,2007,state
+Maine,45888,710,23,2007,state
+Maryland,68080,740,24,2007,state
+Massachusetts,62365,510,25,2007,state
+Michigan,47950,386,26,2007,state
+Minnesota,55802,605,27,2007,state
+Mississippi,36338,686,28,2007,state
+Missouri,45114,489,29,2007,state
+Montana,43531,1028,30,2007,state
+Nebraska,47085,689,31,2007,state
+Nevada,55062,936,32,2007,state
+New Hampshire,62369,1147,33,2007,state
+New Jersey,67035,573,34,2007,state
+New Mexico,41452,677,35,2007,state
+New York,53514,349,36,2007,state
+North Carolina,44670,432,37,2007,state
+North Dakota,43753,1205,38,2007,state
+Ohio,46597,304,39,2007,state
+Oklahoma,41567,395,40,2007,state
+Oregon,48730,681,41,2007,state
+Pennsylvania,48576,297,42,2007,state
+Rhode Island,53568,1353,44,2007,state
+South Carolina,43329,635,45,2007,state
+South Dakota,43424,944,46,2007,state
+Tennessee,42367,345,47,2007,state
+Texas,47548,308,48,2007,state
+Utah,55109,762,49,2007,state
+Vermont,49907,1176,50,2007,state
+Virginia,59562,589,51,2007,state
+Washington,55591,501,53,2007,state
+West Virginia,37060,760,54,2007,state
+Wisconsin,50578,364,55,2007,state
+Wyoming,51731,1322,56,2007,state
+Puerto Rico,17741,390,72,2007,state
+Alabama,42666,682,1,2008,state
+Alaska,68460,1917,2,2008,state
+Arizona,50958,511,4,2008,state
+Arkansas,38815,702,5,2008,state
+California,61021,236,6,2008,state
+Colorado,56993,623,8,2008,state
+Connecticut,68595,1131,9,2008,state
+Delaware,57989,1601,10,2008,state
+District of Columbia,57936,2402,11,2008,state
+Florida,47778,351,12,2008,state
+Georgia,50861,410,13,2008,state
+Hawaii,67214,1868,15,2008,state
+Idaho,47576,961,16,2008,state
+Illinois,56235,363,17,2008,state
+Indiana,47966,539,18,2008,state
+Iowa,48980,643,19,2008,state
+Kansas,50177,478,20,2008,state
+Kentucky,41538,446,21,2008,state
+Louisiana,43733,631,22,2008,state
+Maine,46581,892,23,2008,state
+Maryland,70545,622,24,2008,state
+Massachusetts,65401,597,25,2008,state
+Michigan,48591,421,26,2008,state
+Minnesota,57288,520,27,2008,state
+Mississippi,37790,676,28,2008,state
+Missouri,46867,373,29,2008,state
+Montana,43654,1263,30,2008,state
+Nebraska,49693,811,31,2008,state
+Nevada,56361,793,32,2008,state
+New Hampshire,63731,1642,33,2008,state
+New Jersey,70378,516,34,2008,state
+New Mexico,43508,912,35,2008,state
+New York,56033,380,36,2008,state
+North Carolina,46549,423,37,2008,state
+North Dakota,45685,974,38,2008,state
+Ohio,47988,317,39,2008,state
+Oklahoma,42822,713,40,2008,state
+Oregon,50169,523,41,2008,state
+Pennsylvania,50713,260,42,2008,state
+Rhode Island,55701,1791,44,2008,state
+South Carolina,44625,633,45,2008,state
+South Dakota,46032,1172,46,2008,state
+Tennessee,43614,425,47,2008,state
+Texas,50043,220,48,2008,state
+Utah,56633,705,49,2008,state
+Vermont,52104,980,50,2008,state
+Virginia,61233,435,51,2008,state
+Washington,58078,575,53,2008,state
+West Virginia,37989,1017,54,2008,state
+Wisconsin,52094,357,55,2008,state
+Wyoming,53207,1992,56,2008,state
+Puerto Rico,18401,316,72,2008,state
+Alabama,40489,528,1,2009,state
+Alaska,66953,2331,2,2009,state
+Arizona,48745,484,4,2009,state
+Arkansas,37823,629,5,2009,state
+California,58931,274,6,2009,state
+Colorado,55430,704,8,2009,state
+Connecticut,67034,993,9,2009,state
+Delaware,56860,1744,10,2009,state
+District of Columbia,59290,1710,11,2009,state
+Florida,44736,290,12,2009,state
+Georgia,47590,414,13,2009,state
+Hawaii,64098,1574,15,2009,state
+Idaho,44926,953,16,2009,state
+Illinois,53966,404,17,2009,state
+Indiana,45424,455,18,2009,state
+Iowa,48044,426,19,2009,state
+Kansas,47817,670,20,2009,state
+Kentucky,40072,535,21,2009,state
+Louisiana,42492,629,22,2009,state
+Maine,45734,935,23,2009,state
+Maryland,69272,696,24,2009,state
+Massachusetts,64081,680,25,2009,state
+Michigan,45255,358,26,2009,state
+Minnesota,55616,546,27,2009,state
+Mississippi,36646,695,28,2009,state
+Missouri,45229,519,29,2009,state
+Montana,42322,1073,30,2009,state
+Nebraska,47357,804,31,2009,state
+Nevada,53341,981,32,2009,state
+New Hampshire,60567,1385,33,2009,state
+New Jersey,68342,659,34,2009,state
+New Mexico,43028,1033,35,2009,state
+New York,54659,396,36,2009,state
+North Carolina,43674,375,37,2009,state
+North Dakota,47827,995,38,2009,state
+Ohio,45395,350,39,2009,state
+Oklahoma,41664,502,40,2009,state
+Oregon,48457,623,41,2009,state
+Pennsylvania,49520,286,42,2009,state
+Rhode Island,54119,1522,44,2009,state
+South Carolina,42442,565,45,2009,state
+South Dakota,45043,1214,46,2009,state
+Tennessee,41725,439,47,2009,state
+Texas,48259,244,48,2009,state
+Utah,55117,803,49,2009,state
+Vermont,51618,950,50,2009,state
+Virginia,59330,482,51,2009,state
+Washington,56548,528,53,2009,state
+West Virginia,37435,707,54,2009,state
+Wisconsin,49993,405,55,2009,state
+Wyoming,52664,1877,56,2009,state
+Puerto Rico,18314,327,72,2009,state
+Alabama,40474,472,1,2010,state
+Alaska,64576,2085,2,2010,state
+Arizona,46789,531,4,2010,state
+Arkansas,38307,643,5,2010,state
+California,57708,354,6,2010,state
+Colorado,54046,729,8,2010,state
+Connecticut,64032,1092,9,2010,state
+Delaware,55847,1499,10,2010,state
+District of Columbia,60903,1540,11,2010,state
+Florida,44409,324,12,2010,state
+Georgia,46430,470,13,2010,state
+Hawaii,63030,1556,15,2010,state
+Idaho,43490,1005,16,2010,state
+Illinois,52972,439,17,2010,state
+Indiana,44613,452,18,2010,state
+Iowa,47961,647,19,2010,state
+Kansas,48257,870,20,2010,state
+Kentucky,40062,502,21,2010,state
+Louisiana,42505,707,22,2010,state
+Maine,45815,953,23,2010,state
+Maryland,68854,922,24,2010,state
+Massachusetts,62072,408,25,2010,state
+Michigan,45413,306,26,2010,state
+Minnesota,55459,457,27,2010,state
+Mississippi,36851,635,28,2010,state
+Missouri,44301,507,29,2010,state
+Montana,42666,1130,30,2010,state
+Nebraska,48408,904,31,2010,state
+Nevada,51001,792,32,2010,state
+New Hampshire,61042,1147,33,2010,state
+New Jersey,67681,763,34,2010,state
+New Mexico,42090,734,35,2010,state
+New York,54148,376,36,2010,state
+North Carolina,43326,370,37,2010,state
+North Dakota,48670,1575,38,2010,state
+Ohio,45090,294,39,2010,state
+Oklahoma,42072,407,40,2010,state
+Oregon,46560,542,41,2010,state
+Pennsylvania,49288,433,42,2010,state
+Rhode Island,52254,1244,44,2010,state
+South Carolina,42018,424,45,2010,state
+South Dakota,45904,1215,46,2010,state
+Tennessee,41461,403,47,2010,state
+Texas,48615,347,48,2010,state
+Utah,54744,625,49,2010,state
+Vermont,49406,1483,50,2010,state
+Virginia,60674,457,51,2010,state
+Washington,55631,550,53,2010,state
+West Virginia,38218,896,54,2010,state
+Wisconsin,49001,500,55,2010,state
+Wyoming,53512,1894,56,2010,state
+Puerto Rico,18862,324,72,2010,state
+Alabama,41415,550,1,2011,state
+Alaska,67825,1948,2,2011,state
+Arizona,46709,554,4,2011,state
+Arkansas,38758,761,5,2011,state
+California,57287,279,6,2011,state
+Colorado,55387,605,8,2011,state
+Connecticut,65753,854,9,2011,state
+Delaware,58814,1586,10,2011,state
+District of Columbia,63124,2407,11,2011,state
+Florida,44299,406,12,2011,state
+Georgia,46007,454,13,2011,state
+Hawaii,61821,1035,15,2011,state
+Idaho,43341,1320,16,2011,state
+Illinois,53234,511,17,2011,state
+Indiana,46438,455,18,2011,state
+Iowa,49427,693,19,2011,state
+Kansas,48964,756,20,2011,state
+Kentucky,41141,464,21,2011,state
+Louisiana,41734,528,22,2011,state
+Maine,46033,802,23,2011,state
+Maryland,70004,804,24,2011,state
+Massachusetts,62859,902,25,2011,state
+Michigan,45981,330,26,2011,state
+Minnesota,56954,488,27,2011,state
+Mississippi,36919,583,28,2011,state
+Missouri,45247,529,29,2011,state
+Montana,44222,1078,30,2011,state
+Nebraska,50296,687,31,2011,state
+Nevada,48927,1020,32,2011,state
+New Hampshire,62647,1415,33,2011,state
+New Jersey,67458,721,34,2011,state
+New Mexico,41963,803,35,2011,state
+New York,55246,398,36,2011,state
+North Carolina,43916,519,37,2011,state
+North Dakota,51704,1260,38,2011,state
+Ohio,45749,319,39,2011,state
+Oklahoma,43225,607,40,2011,state
+Oregon,46816,711,41,2011,state
+Pennsylvania,50228,292,42,2011,state
+Rhode Island,53636,1699,44,2011,state
+South Carolina,42367,559,45,2011,state
+South Dakota,48321,1598,46,2011,state
+Tennessee,41693,423,47,2011,state
+Texas,49392,391,48,2011,state
+Utah,55869,805,49,2011,state
+Vermont,52776,1420,50,2011,state
+Virginia,61882,507,51,2011,state
+Washington,56835,569,53,2011,state
+West Virginia,38482,875,54,2011,state
+Wisconsin,50395,428,55,2011,state
+Wyoming,56322,1890,56,2011,state
+Puerto Rico,18660,358,72,2011,state
+Alabama,41574,477,1,2012,state
+Alaska,67712,1894,2,2012,state
+Arizona,47826,604,4,2012,state
+Arkansas,40112,497,5,2012,state
+California,58328,354,6,2012,state
+Colorado,56765,594,8,2012,state
+Delaware,58415,1593,10,2012,state
+District of Columbia,66583,2040,11,2012,state
+Connecticut,67276,865,9,2012,state
+Florida,45040,345,12,2012,state
+Georgia,47209,378,13,2012,state
+Idaho,45489,929,16,2012,state
+Hawaii,66259,1628,15,2012,state
+Illinois,55137,408,17,2012,state
+Indiana,46974,421,18,2012,state
+Iowa,50957,431,19,2012,state
+Kansas,50241,520,20,2012,state
+Kentucky,41724,419,21,2012,state
+Louisiana,42944,680,22,2012,state
+Maine,46709,898,23,2012,state
+Maryland,71122,579,24,2012,state
+Massachusetts,65339,645,25,2012,state
+Michigan,46859,331,26,2012,state
+Minnesota,58906,668,27,2012,state
+Mississippi,37095,584,28,2012,state
+Missouri,45321,418,29,2012,state
+Montana,45076,1092,30,2012,state
+Nebraska,50723,577,31,2012,state
+Nevada,49760,826,32,2012,state
+New Hampshire,63280,1537,33,2012,state
+New Jersey,69667,716,34,2012,state
+New Mexico,42558,902,35,2012,state
+New York,56448,371,36,2012,state
+North Carolina,45150,391,37,2012,state
+North Dakota,53585,1546,38,2012,state
+Ohio,46829,293,39,2012,state
+Oklahoma,44312,462,40,2012,state
+Oregon,49161,807,41,2012,state
+Pennsylvania,51230,265,42,2012,state
+Rhode Island,54554,1789,44,2012,state
+South Carolina,43107,660,45,2012,state
+South Dakota,48362,974,46,2012,state
+Tennessee,42764,579,47,2012,state
+Texas,50740,267,48,2012,state
+Vermont,52977,1259,50,2012,state
+Utah,57049,737,49,2012,state
+Virginia,61741,410,51,2012,state
+Washington,57573,595,53,2012,state
+West Virginia,40196,697,54,2012,state
+Wisconsin,51059,321,55,2012,state
+Wyoming,54901,1491,56,2012,state
+Puerto Rico,19429,325,72,2012,state
+Mississippi,37963,1029,28,2013,state
+Missouri,46931,427,29,2013,state
+Montana,46972,1140,30,2013,state
+Nebraska,51440,493,31,2013,state
+Nevada,51230,589,32,2013,state
+New Hampshire,64230,1347,33,2013,state
+New Jersey,70165,546,34,2013,state
+New Mexico,43872,950,35,2013,state
+New York,57369,431,36,2013,state
+North Carolina,45906,424,37,2013,state
+North Dakota,55759,1452,38,2013,state
+Ohio,48081,406,39,2013,state
+Oklahoma,45690,534,40,2013,state
+Oregon,50251,532,41,2013,state
+Pennsylvania,52007,256,42,2013,state
+Rhode Island,55902,1902,44,2013,state
+South Carolina,44163,659,45,2013,state
+South Dakota,48947,1091,46,2013,state
+Tennessee,44297,501,47,2013,state
+Texas,51704,238,48,2013,state
+Vermont,52578,1561,50,2013,state
+Utah,59770,762,49,2013,state
+Virginia,62666,665,51,2013,state
+Washington,58405,671,53,2013,state
+West Virginia,41253,746,54,2013,state
+Wisconsin,51467,370,55,2013,state
+Wyoming,58752,1796,56,2013,state
+Puerto Rico,19183,313,72,2013,state
+Alabama,42849,641,1,2013,state
+Alaska,72237,1892,2,2013,state
+Arizona,48510,587,4,2013,state
+Arkansas,40511,710,5,2013,state
+California,60190,255,6,2013,state
+Colorado,58823,808,8,2013,state
+Delaware,57846,1876,10,2013,state
+District of Columbia,67572,3383,11,2013,state
+Connecticut,67098,1058,9,2013,state
+Florida,46036,310,12,2013,state
+Georgia,47829,628,13,2013,state
+Idaho,46783,930,16,2013,state
+Hawaii,68020,1523,15,2013,state
+Illinois,56210,403,17,2013,state
+Indiana,47529,516,18,2013,state
+Iowa,52229,533,19,2013,state
+Kansas,50972,609,20,2013,state
+Kentucky,43399,650,21,2013,state
+Louisiana,44164,869,22,2013,state
+Maine,46974,797,23,2013,state
+Maryland,72483,718,24,2013,state
+Massachusetts,66768,715,25,2013,state
+Michigan,48273,378,26,2013,state
+Minnesota,60702,432,27,2013,state
+Alabama,42830,598,1,2014,state
+Alaska,71583,1784,2,2014,state
+Arizona,50068,483,4,2014,state
+Arkansas,41262,653,5,2014,state
+California,61933,238,6,2014,state
+Colorado,61303,487,8,2014,state
+Delaware,59716,1674,10,2014,state
+District of Columbia,71648,1996,11,2014,state
+Connecticut,70048,828,9,2014,state
+Florida,47463,329,12,2014,state
+Georgia,49321,543,13,2014,state
+Idaho,47861,1275,16,2014,state
+Hawaii,69592,1456,15,2014,state
+Illinois,57444,429,17,2014,state
+Indiana,49446,487,18,2014,state
+Iowa,53712,761,19,2014,state
+Kansas,52504,706,20,2014,state
+Kentucky,42958,697,21,2014,state
+Louisiana,44555,738,22,2014,state
+Maine,49462,1112,23,2014,state
+Maryland,73971,867,24,2014,state
+Massachusetts,69160,957,25,2014,state
+Michigan,49847,385,26,2014,state
+Minnesota,61481,471,27,2014,state
+Mississippi,39680,773,28,2014,state
+Missouri,48363,567,29,2014,state
+Montana,46328,1217,30,2014,state
+Nebraska,52686,688,31,2014,state
+Nevada,51450,683,32,2014,state
+New Hampshire,66532,1297,33,2014,state
+New Jersey,71919,438,34,2014,state
+New Mexico,44803,849,35,2014,state
+New York,58878,393,36,2014,state
+North Carolina,46556,381,37,2014,state
+North Dakota,59029,1681,38,2014,state
+Ohio,49308,363,39,2014,state
+Oklahoma,47529,454,40,2014,state
+Oregon,51075,490,41,2014,state
+Pennsylvania,53234,420,42,2014,state
+Rhode Island,54891,1488,44,2014,state
+South Carolina,45238,507,45,2014,state
+South Dakota,50979,1027,46,2014,state
+Tennessee,44361,561,47,2014,state
+Texas,53035,377,48,2014,state
+Vermont,54166,1724,50,2014,state
+Utah,60922,658,49,2014,state
+Virginia,64902,624,51,2014,state
+Washington,61366,485,53,2014,state
+West Virginia,41059,651,54,2014,state
+Wisconsin,52622,433,55,2014,state
+Wyoming,57055,1983,56,2014,state
+Puerto Rico,18928,367,72,2014,state
+Mississippi,40593,543,28,2015,state
+Missouri,50238,415,29,2015,state
+Montana,49509,1410,30,2015,state
+Nebraska,54996,830,31,2015,state
+Nevada,52431,978,32,2015,state
+New Hampshire,70303,1254,33,2015,state
+New Jersey,72222,610,34,2015,state
+New Mexico,45382,870,35,2015,state
+New York,60850,306,36,2015,state
+North Carolina,47830,521,37,2015,state
+North Dakota,60557,1661,38,2015,state
+Ohio,51075,233,39,2015,state
+Oklahoma,48568,514,40,2015,state
+Oregon,54148,912,41,2015,state
+Pennsylvania,55702,377,42,2015,state
+Rhode Island,58073,2421,44,2015,state
+South Carolina,47238,547,45,2015,state
+South Dakota,53017,1096,46,2015,state
+Tennessee,47275,489,47,2015,state
+Texas,55653,314,48,2015,state
+Vermont,56990,1325,50,2015,state
+Utah,62912,1223,49,2015,state
+Virginia,66262,541,51,2015,state
+Washington,64129,794,53,2015,state
+West Virginia,42019,793,54,2015,state
+Wisconsin,55638,427,55,2015,state
+Wyoming,60214,1582,56,2015,state
+Puerto Rico,18626,332,72,2015,state
+Alabama,44765,744,1,2015,state
+Alaska,73355,2316,2,2015,state
+Arizona,51492,431,4,2015,state
+Arkansas,41995,477,5,2015,state
+California,64500,395,6,2015,state
+Colorado,63909,891,8,2015,state
+Delaware,61255,1281,10,2015,state
+District of Columbia,75628,2493,11,2015,state
+Connecticut,71346,783,9,2015,state
+Florida,49426,331,12,2015,state
+Georgia,51244,372,13,2015,state
+Idaho,48275,1093,16,2015,state
+Hawaii,73486,2012,15,2015,state
+Illinois,59588,511,17,2015,state
+Indiana,50532,387,18,2015,state
+Iowa,54736,787,19,2015,state
+Kansas,53906,872,20,2015,state
+Kentucky,45215,470,21,2015,state
+Louisiana,45727,670,22,2015,state
+Maine,51494,854,23,2015,state
+Maryland,75847,591,24,2015,state
+Massachusetts,70628,620,25,2015,state
+Michigan,51084,244,26,2015,state
+Minnesota,63488,669,27,2015,state
+Mississippi,41754,556,28,2016,state
+Missouri,51746,374,29,2016,state
+Montana,50027,1096,30,2016,state
+Nebraska,56927,767,31,2016,state
+Nevada,55180,901,32,2016,state
+New Hampshire,70936,1422,33,2016,state
+New Jersey,76126,701,34,2016,state
+New Mexico,46748,826,35,2016,state
+New York,62909,631,36,2016,state
+North Carolina,50584,292,37,2016,state
+North Dakota,60656,1528,38,2016,state
+Ohio,52334,275,39,2016,state
+Oklahoma,49176,625,40,2016,state
+Oregon,57532,855,41,2016,state
+Pennsylvania,56907,360,42,2016,state
+Rhode Island,60596,1591,44,2016,state
+South Carolina,49501,601,45,2016,state
+South Dakota,54467,1289,46,2016,state
+Tennessee,48547,675,47,2016,state
+Texas,56565,300,48,2016,state
+Vermont,57677,1672,50,2016,state
+Utah,65977,955,49,2016,state
+Virginia,68114,748,51,2016,state
+Washington,67106,595,53,2016,state
+West Virginia,43385,1112,54,2016,state
+Wisconsin,56811,549,55,2016,state
+Wyoming,59882,2214,56,2016,state
+Puerto Rico,20078,354,72,2016,state
+Alabama,46257,677,1,2016,state
+Alaska,76440,2230,2,2016,state
+Arizona,53558,634,4,2016,state
+Arkansas,44334,921,5,2016,state
+California,67739,356,6,2016,state
+Colorado,65685,636,8,2016,state
+Delaware,61757,1492,10,2016,state
+Georgia,53559,710,13,2016,state
+District of Columbia,75506,3416,11,2016,state
+Connecticut,73433,1059,9,2016,state
+Florida,50860,241,12,2016,state
+Idaho,51807,963,16,2016,state
+Hawaii,74511,1776,15,2016,state
+Illinois,60960,389,17,2016,state
+Indiana,52314,371,18,2016,state
+Iowa,56247,695,19,2016,state
+Kansas,54935,893,20,2016,state
+Kentucky,46659,600,21,2016,state
+Louisiana,45146,776,22,2016,state
+Maine,53079,1379,23,2016,state
+Maryland,78945,737,24,2016,state
+Massachusetts,75297,771,25,2016,state
+Michigan,52492,402,26,2016,state
+Minnesota,65599,606,27,2016,state
+Mississippi,43529,855,28,2017,state
+Missouri,53578,629,29,2017,state
+Montana,53386,1427,30,2017,state
+Nebraska,59970,1014,31,2017,state
+Nevada,58003,947,32,2017,state
+New Hampshire,73381,1694,33,2017,state
+New Jersey,80088,672,34,2017,state
+New Mexico,46744,1195,35,2017,state
+New York,64894,507,36,2017,state
+North Carolina,52752,510,37,2017,state
+North Dakota,61843,1052,38,2017,state
+Ohio,54021,411,39,2017,state
+Oklahoma,50051,575,40,2017,state
+Oregon,60212,796,41,2017,state
+Pennsylvania,59195,443,42,2017,state
+Rhode Island,63870,1861,44,2017,state
+South Carolina,50570,532,45,2017,state
+South Dakota,56521,1314,46,2017,state
+Tennessee,51340,410,47,2017,state
+Texas,59206,490,48,2017,state
+Vermont,57513,2088,50,2017,state
+Utah,68358,1229,49,2017,state
+Virginia,71535,544,51,2017,state
+Washington,70979,583,53,2017,state
+West Virginia,43469,1393,54,2017,state
+Wisconsin,59305,587,55,2017,state
+Wyoming,60434,1759,56,2017,state
+Puerto Rico,19343,404,72,2017,state
+Alabama,48123,768,1,2017,state
+Alaska,73181,2628,2,2017,state
+Arizona,56581,516,4,2017,state
+Arkansas,45869,760,5,2017,state
+California,71805,294,6,2017,state
+Colorado,69117,780,8,2017,state
+Delaware,62852,2464,10,2017,state
+District of Columbia,82372,2651,11,2017,state
+Connecticut,74168,1345,9,2017,state
+Florida,52594,364,12,2017,state
+Georgia,56183,572,13,2017,state
+Idaho,52225,871,16,2017,state
+Hawaii,77765,1795,15,2017,state
+Illinois,62992,544,17,2017,state
+Indiana,54181,658,18,2017,state
+Iowa,58570,851,19,2017,state
+Kansas,56422,702,20,2017,state
+Kentucky,48375,630,21,2017,state
+Louisiana,46145,634,22,2017,state
+Maine,56277,1168,23,2017,state
+Maryland,80776,707,24,2017,state
+Massachusetts,77385,907,25,2017,state
+Michigan,54909,440,26,2017,state
+Minnesota,68388,658,27,2017,state
+Wisconsin,60773,391,55,2018,state
+Wyoming,61584,1401,56,2018,state
+Puerto Rico,20296,426,72,2018,state
+Mississippi,44717,793,28,2018,state
+Missouri,54478,751,29,2018,state
+Montana,55328,1172,30,2018,state
+Nebraska,59566,1072,31,2018,state
+Nevada,58646,1133,32,2018,state
+New Hampshire,74991,1555,33,2018,state
+New Jersey,81740,687,34,2018,state
+New Mexico,47169,900,35,2018,state
+New York,67844,637,36,2018,state
+North Carolina,53855,573,37,2018,state
+North Dakota,63837,2324,38,2018,state
+Ohio,56111,425,39,2018,state
+Oklahoma,51924,450,40,2018,state
+Oregon,63426,1056,41,2018,state
+Pennsylvania,60905,315,42,2018,state
+Rhode Island,64340,2058,44,2018,state
+South Carolina,52306,631,45,2018,state
+South Dakota,56274,1454,46,2018,state
+Tennessee,52375,489,47,2018,state
+Texas,60629,279,48,2018,state
+Vermont,60782,1551,50,2018,state
+Utah,71414,741,49,2018,state
+Virginia,72577,686,51,2018,state
+Washington,74073,697,53,2018,state
+West Virginia,44097,1016,54,2018,state
+Alabama,49861,783,1,2018,state
+Alaska,74346,2288,2,2018,state
+Arizona,59246,732,4,2018,state
+Arkansas,47062,713,5,2018,state
+California,75277,317,6,2018,state
+Colorado,71953,655,8,2018,state
+Delaware,64805,1570,10,2018,state
+District of Columbia,85203,3414,11,2018,state
+Connecticut,76348,921,9,2018,state
+Florida,55462,384,12,2018,state
+Georgia,58756,711,13,2018,state
+Idaho,55583,915,16,2018,state
+Hawaii,80212,2020,15,2018,state
+Illinois,65030,500,17,2018,state
+Indiana,55746,522,18,2018,state
+Iowa,59955,877,19,2018,state
+Kansas,58218,773,20,2018,state
+Kentucky,50247,567,21,2018,state
+Louisiana,47905,740,22,2018,state
+Maine,55602,1326,23,2018,state
+Maryland,83242,1022,24,2018,state
+Massachusetts,79835,970,25,2018,state
+Michigan,56697,406,26,2018,state
+Minnesota,70315,539,27,2018,state
+Mississippi,45792,1184,28,2019,state
+Missouri,57409,642,29,2019,state
+Montana,57153,1205,30,2019,state
+Nebraska,63229,936,31,2019,state
+Nevada,63276,1021,32,2019,state
+New Hampshire,77933,1994,33,2019,state
+New Jersey,85751,760,34,2019,state
+New Mexico,51945,969,35,2019,state
+New York,72108,452,36,2019,state
+North Carolina,57341,611,37,2019,state
+North Dakota,64577,3011,38,2019,state
+Ohio,58642,563,39,2019,state
+Oklahoma,54449,599,40,2019,state
+Oregon,67058,873,41,2019,state
+Pennsylvania,63463,429,42,2019,state
+Rhode Island,71169,1559,44,2019,state
+South Carolina,56227,835,45,2019,state
+South Dakota,59533,1949,46,2019,state
+Tennessee,56071,658,47,2019,state
+Texas,64034,500,48,2019,state
+Vermont,63001,1755,50,2019,state
+Utah,75780,1093,49,2019,state
+Virginia,76456,842,51,2019,state
+Washington,78687,923,53,2019,state
+West Virginia,48850,1131,54,2019,state
+Wisconsin,64168,600,55,2019,state
+Wyoming,65003,2118,56,2019,state
+Puerto Rico,20474,382,72,2019,state
+Illinois,69187,585,17,2019,state
+Georgia,61980,437,13,2019,state
+Idaho,60999,1070,16,2019,state
+Hawaii,83102,2138,15,2019,state
+Indiana,57603,680,18,2019,state
+Iowa,61691,750,19,2019,state
+Kansas,62087,692,20,2019,state
+Kentucky,52295,625,21,2019,state
+Louisiana,51073,586,22,2019,state
+Maine,58924,1758,23,2019,state
+Maryland,86738,934,24,2019,state
+Massachusetts,85843,991,25,2019,state
+Michigan,59584,572,26,2019,state
+Minnesota,74593,826,27,2019,state
+Connecticut,78833,1358,9,2019,state
+Florida,59227,443,12,2019,state
+Alabama,51734,600,1,2019,state
+Alaska,75463,2694,2,2019,state
+Arizona,62055,446,4,2019,state
+Arkansas,48952,863,5,2019,state
+California,80440,313,6,2019,state
+Colorado,77127,791,8,2019,state
+Delaware,70176,1623,10,2019,state
+District of Columbia,92266,2497,11,2019,state
+Alabama,53913,781,1,2021,state
+Puerto Rico,22237,478,72,2021,state
+Arizona,69056,686,4,2021,state
+Arkansas,52528,1002,5,2021,state
+California,84907,542,6,2021,state
+Colorado,82254,791,8,2021,state
+Connecticut,83771,1112,9,2021,state
+Delaware,71091,1795,10,2021,state
+District of Columbia,90088,3477,11,2021,state
+Florida,63062,425,12,2021,state
+Georgia,66559,712,13,2021,state
+Hawaii,84857,2106,15,2021,state
+Idaho,66474,1752,16,2021,state
+Illinois,72205,574,17,2021,state
+Indiana,62743,716,18,2021,state
+Iowa,65600,777,19,2021,state
+Kansas,64124,951,20,2021,state
+Kentucky,55573,701,21,2021,state
+Louisiana,52087,750,22,2021,state
+Maine,64767,1258,23,2021,state
+Maryland,90203,1065,24,2021,state
+Massachusetts,89645,1287,25,2021,state
+Michigan,63498,526,26,2021,state
+Minnesota,77720,915,27,2021,state
+Mississippi,48716,1242,28,2021,state
+Missouri,61847,669,29,2021,state
+Montana,63249,1423,30,2021,state
+Nebraska,66817,1060,31,2021,state
+Nevada,66274,1011,32,2021,state
+New Hampshire,88465,2144,33,2021,state
+New Jersey,89296,1088,34,2021,state
+New Mexico,53992,1483,35,2021,state
+New York,74314,613,36,2021,state
+North Carolina,61972,541,37,2021,state
+North Dakota,66519,1823,38,2021,state
+Ohio,62262,456,39,2021,state
+Oklahoma,55826,624,40,2021,state
+Oregon,71562,1058,41,2021,state
+Pennsylvania,68957,505,42,2021,state
+Rhode Island,74008,2381,44,2021,state
+South Carolina,59318,852,45,2021,state
+South Dakota,66143,2258,46,2021,state
+Tennessee,59695,788,47,2021,state
+Texas,66963,513,48,2021,state
+Utah,79449,1246,49,2021,state
+Vermont,72431,2216,50,2021,state
+Virginia,80963,731,51,2021,state
+Washington,84247,844,53,2021,state
+West Virginia,51248,1085,54,2021,state
+Wisconsin,67125,605,55,2021,state
+Wyoming,65204,2744,56,2021,state
+Alaska,77845,2148,2,2021,state
+Alabama,59674,727,1,2022,state
+Alaska,88121,2804,2,2022,state
+Arizona,74568,932,4,2022,state
+Arkansas,55432,994,5,2022,state
+California,91551,471,6,2022,state
+Colorado,89302,1281,8,2022,state
+Connecticut,88429,1688,9,2022,state
+Delaware,82174,2002,10,2022,state
+District of Columbia,101027,2737,11,2022,state
+Florida,69303,616,12,2022,state
+Georgia,72837,640,13,2022,state
+Hawaii,92458,2241,15,2022,state
+Idaho,72785,1134,16,2022,state
+Illinois,76708,584,17,2022,state
+Indiana,66785,659,18,2022,state
+Iowa,69588,889,19,2022,state
+Kansas,68925,1152,20,2022,state
+Kentucky,59341,924,21,2022,state
+Louisiana,55416,800,22,2022,state
+Maine,69543,1494,23,2022,state
+Maryland,94991,1080,24,2022,state
+Massachusetts,94488,1260,25,2022,state
+Michigan,66986,675,26,2022,state
+Minnesota,82338,749,27,2022,state
+Mississippi,52719,895,28,2022,state
+Missouri,64811,733,29,2022,state
+Montana,67631,1496,30,2022,state
+Nebraska,69597,1168,31,2022,state
+Nevada,72333,1026,32,2022,state
+New Hampshire,89992,2310,33,2022,state
+New Jersey,96346,1114,34,2022,state
+New Mexico,59726,1306,35,2022,state
+New York,79557,722,36,2022,state
+North Carolina,67481,623,37,2022,state
+North Dakota,71970,2072,38,2022,state
+Ohio,65720,618,39,2022,state
+Oklahoma,59673,689,40,2022,state
+Oregon,75657,1181,41,2022,state
+Pennsylvania,71798,557,42,2022,state
+Rhode Island,81854,2182,44,2022,state
+South Carolina,64115,699,45,2022,state
+South Dakota,69728,2128,46,2022,state
+Tennessee,65254,848,47,2022,state
+Texas,72284,443,48,2022,state
+Utah,89168,1807,49,2022,state
+Vermont,73991,2209,50,2022,state
+Virginia,85873,763,51,2022,state
+Washington,91306,841,53,2022,state
+West Virginia,54329,1336,54,2022,state
+Wisconsin,70996,644,55,2022,state
+Wyoming,70042,2867,56,2022,state
+Puerto Rico,24112,515,72,2022,state
+Alabama,62212,711,1,2023,state
+Alaska,86631,2575,2,2023,state
+Arizona,77315,931,4,2023,state
+Arkansas,58700,1155,5,2023,state
+California,95521,611,6,2023,state
+Colorado,92911,1057,8,2023,state
+Connecticut,91665,1473,9,2023,state
+Delaware,81361,1668,10,2023,state
+District of Columbia,108210,6847,11,2023,state
+Florida,73311,577,12,2023,state
+Georgia,74632,833,13,2023,state
+Hawaii,95322,2478,15,2023,state
+Idaho,74942,1126,16,2023,state
+Illinois,80306,635,17,2023,state
+Indiana,69477,808,18,2023,state
+Iowa,71433,1135,19,2023,state
+Kansas,70333,1182,20,2023,state
+Kentucky,61118,653,21,2023,state
+Louisiana,58229,1143,22,2023,state
+Maine,73733,1699,23,2023,state
+Maryland,98678,1292,24,2023,state
+Massachusetts,99858,1355,25,2023,state
+Michigan,69183,694,26,2023,state
+Minnesota,85086,768,27,2023,state
+Mississippi,54203,1260,28,2023,state
+Missouri,68545,900,29,2023,state
+Montana,70804,1475,30,2023,state
+Nebraska,74590,1340,31,2023,state
+Nevada,76364,1451,32,2023,state
+New Hampshire,96838,2243,33,2023,state
+New Jersey,99781,1061,34,2023,state
+New Mexico,62268,1281,35,2023,state
+New York,82095,500,36,2023,state
+North Carolina,70804,547,37,2023,state
+North Dakota,76525,1844,38,2023,state
+Ohio,67769,731,39,2023,state
+Oklahoma,62138,480,40,2023,state
+Oregon,80160,1045,41,2023,state
+Pennsylvania,73824,511,42,2023,state
+Rhode Island,84972,2566,44,2023,state
+South Carolina,67804,1049,45,2023,state
+South Dakota,71810,2132,46,2023,state
+Tennessee,67631,865,47,2023,state
+Texas,75780,472,48,2023,state
+Utah,93421,1383,49,2023,state
+Vermont,81211,2608,50,2023,state
+Virginia,89931,970,51,2023,state
+Washington,94605,1221,53,2023,state
+West Virginia,55948,1052,54,2023,state
+Wisconsin,74631,774,55,2023,state
+Wyoming,72415,2357,56,2023,state
+Puerto Rico,25621,602,72,2023,state
+Alabama,66659,780,1,2024,state
+Alaska,95665,3278,2,2024,state
+Arizona,81486,684,4,2024,state
+Arkansas,62106,831,5,2024,state
+California,100149,381,6,2024,state
+Colorado,97113,1081,8,2024,state
+Connecticut,96049,1824,9,2024,state
+Delaware,87534,2747,10,2024,state
+District of Columbia,109707,4149,11,2024,state
+Florida,77735,564,12,2024,state
+Georgia,79991,633,13,2024,state
+Hawaii,100745,1760,15,2024,state
+Idaho,81166,1340,16,2024,state
+Illinois,83211,898,17,2024,state
+Indiana,71959,630,18,2024,state
+Iowa,75501,1016,19,2024,state
+Kansas,75514,996,20,2024,state
+Kentucky,64526,1165,21,2024,state
+Louisiana,60986,803,22,2024,state
+Maine,76442,1354,23,2024,state
+Maryland,102905,1404,24,2024,state
+Massachusetts,104828,1650,25,2024,state
+Michigan,72389,567,26,2024,state
+Minnesota,87117,961,27,2024,state
+Mississippi,59127,1560,28,2024,state
+Missouri,71589,703,29,2024,state
+Montana,75340,1635,30,2024,state
+Nebraska,76376,1384,31,2024,state
+Nevada,81134,1112,32,2024,state
+New Hampshire,99782,2489,33,2024,state
+New Jersey,104294,997,34,2024,state
+New Mexico,67816,1867,35,2024,state
+New York,85820,653,36,2024,state
+North Carolina,73958,863,37,2024,state
+North Dakota,77871,2755,38,2024,state
+Ohio,72212,538,39,2024,state
+Oklahoma,66148,663,40,2024,state
+Oregon,85220,1399,41,2024,state
+Pennsylvania,77545,816,42,2024,state
+Rhode Island,83504,3548,44,2024,state
+South Carolina,72350,959,45,2024,state
+South Dakota,76881,1990,46,2024,state
+Tennessee,71997,638,47,2024,state
+Texas,79721,564,48,2024,state
+Utah,96658,1179,49,2024,state
+Vermont,82730,1846,50,2024,state
+Virginia,92090,831,51,2024,state
+Washington,99389,1322,53,2024,state
+West Virginia,60798,1120,54,2024,state
+Wisconsin,77488,902,55,2024,state
+Wyoming,75532,2468,56,2024,state
+Puerto Rico,27213,751,72,2024,state

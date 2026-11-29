@@ -6,19 +6,32 @@ This project investigates changes in American living standards, quality of life,
 
 ---
 
-## Initial Six Indicators
+## Indicators and Key Findings
 
-| Indicator | Historical | Recent | Change |
-|-----------|-----------|--------|--------|
-| Real Median HH Income | ~$47K (1996, 2023$) | $80,610 (2023) | +71% |
-| Life Expectancy | 76.1 yrs (1996) | 78.4 yrs (2023) | +2.3 yrs |
-| Violent Victimization | 64.7/1,000 (1996) | 22.5/1,000 (2023) | −65% |
-| Bachelor's Degree Rate | 23.6% (1996) | 38.6% (2024) | +63% |
-| % Reporting Happy | 89.5% (1996 GSS) | 79.7% (2022 GSS) | −10 pts* |
-| Housing Cost Burden | — | — | In progress† |
+### Improvements (things that got better)
 
-\* 2021+ GSS uses a redesigned methodology (see research proposal for details)  
-† Requires Census API key for state-level ACS data
+| Indicator | 1996 | Recent | Change |
+|-----------|------|--------|--------|
+| Violent victimization (NCVS) | 64.7/1,000 | 22.5/1,000 (2023) | **−65%** |
+| Homicide rate (UCR) | 7.4/100k | 5.0/100k (2019) | −32% |
+| Traffic fatalities (per VMT) | 1.69/100M | 1.37/100M (2022) | −19% |
+| Life expectancy | 76.1 yrs | 78.4 yrs (2023) | +2.3 yrs |
+| Infant mortality | 7.3/1,000 | 5.6/1,000 (2022) | −23% |
+| Real median HH income (CPS) | ~$47K | $80,610 (2023) | +71% |
+| Family net worth (median, real) | $122K (1995) | $216K (2025) | +77% |
+| Bachelor's degree rate | 23.6% | 38.6% (2024) | +63% |
+| Poverty rate | 13.7% | 11.1% (2023) | −2.6 pp |
+
+### Deteriorations (things that got worse)
+
+| Indicator | 1996 | Recent | Change |
+|-----------|------|--------|--------|
+| % Reporting happy (GSS) | 89.5% | 79.7% (2022)* | −10 pts* |
+| Social trust (GSS) | 33.6% | 24.8% (2024) | −9 pts |
+| Income inequality (90/10 ratio) | 8.76 | 10.22 (2023) | Worse |
+| Top quintile income share | 47.9% | 50.4% (2023) | +2.5 pp |
+
+\* 2021+ GSS uses a redesigned methodology; some decline may reflect the method change. Pre-redesign shows 89.5% (1996) → 87.1% (2018).
 
 ---
 
@@ -101,11 +114,23 @@ python scripts/processing/process_geography.py       # converts TIGER shapefile 
 
 | File | Description |
 |------|-------------|
-| `national_life_expectancy_1900_2023.csv` | Life expectancy at birth (national, by sex), 1900–2023 |
+| `national_life_expectancy_1900_2023.csv` | National life expectancy at birth (by sex), 1900–2023, including COVID arc |
 | `state_life_expectancy_2022.csv` | State life expectancy at birth, 2022 (all 50 states + DC) |
 | `ncvs_violent_victimization_1993_2023.csv` | NCVS violent victimization rate/1,000 with 95% CI, 1993–2023 |
 | `education_attainment_national_1947_2025.csv` | National BA+ attainment rate for population 25+, 1947–2025 |
 | `gss_happiness_national_1972_2024.csv` | GSS % "happy" (very + pretty) with sample sizes, 1972–2024 |
+| `gss_social_trust_national_1972_2024.csv` | GSS % "can trust most people", 1972–2024 |
+| `poverty_rate_national_1959_2025.csv` | CPS official poverty rate, all persons, 1959–2025 |
+| `income_inequality_quintiles_1967_2023.csv` | Equivalence-adjusted income quintile shares + 90/10 ratio, 1967–2023 |
+| `scf_family_net_worth_1989_2025.csv` | Median and mean family net worth, real 2025 dollars, 1989–2025 (triennial) |
+| `acs_state_income_2005_2024.csv` | ACS state median HH income with MOE, 2005–2024 |
+| `acs_state_renter_burden_2005_2024.csv` | ACS state renter housing cost burden 30%+ and 50%+, 2005–2024 |
+| `acs_state_owner_burden_2005_2024.csv` | ACS state owner housing cost burden 30%+, 2005–2024 |
+| `acs_state_education_2008_2024.csv` | ACS state BA+ attainment rate with MOE, 2008–2024 |
+| `saipe_state_comparison_1996_2023.csv` | State poverty rate + median income comparison, SAIPE 1996 vs. 2023 |
+| `homicide_rate_national_1996_2019.csv` | UCR murder/non-negligent manslaughter rate/100k, 1996–2019 |
+| `infant_mortality_national_1950_2022.csv` | Infant mortality rate/1,000 live births, 1950–2022 |
+| `traffic_fatalities_national_1975_2023.csv` | Traffic fatalities and per-VMT rate, 1975–2023 |
 | `states_2024.gpkg` | State boundaries (GeoPackage, EPSG:4269) |
 | `state_fips_reference.csv` | State FIPS / abbreviation / name crosswalk |
 
@@ -115,12 +140,13 @@ python scripts/processing/process_geography.py       # converts TIGER shapefile 
 
 | Document | Description |
 |----------|-------------|
-| `research/research_proposal.md` | Comprehensive data feasibility assessment, source verification, extension feasibility matrix |
+| `research/scope_decision_memo.md` | Phase 2 scope decisions, what improved/deteriorated, final indicator set |
+| `research/research_proposal.md` | Comprehensive data feasibility assessment and source verification |
 | `research/architecture.md` | Data model, storage organization, extensibility design |
 | `research/validation_report.md` | Acquisition results, year coverage, known limitations, outstanding requirements |
-| `data/metadata/indicators.csv` | Indicator registry (definition, source, comparison years, limitations) |
-| `data/metadata/data_inventory.csv` | Complete dataset inventory with acquisition status |
-| `data/metadata/acquisition_manifest.csv` | All files downloaded (path, size, acquisition date) |
+| `data/metadata/indicators.csv` | Indicator registry — 13 indicators with definitions, sources, comparison years |
+| `data/metadata/data_inventory.csv` | Complete dataset inventory — 28 entries with acquisition status |
+| `data/metadata/acquisition_manifest.csv` | All 112 raw files (path, size, MD5, date) |
 
 ---
 

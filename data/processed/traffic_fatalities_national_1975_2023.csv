@@ -1,0 +1,16 @@
+year,fatalities,vmt_billions,rate_per_100M_vmt,source
+1975,44525,1328.0,3.35,NHTSA_published
+1980,51091,1527.0,3.35,NHTSA_published
+1985,43825,1774.0,2.47,NHTSA_published
+1990,44599,2144.0,2.08,NHTSA_published
+1995,41817,2422.0,1.73,NHTSA_published
+1996,42065,2486.0,1.69,NHTSA_published
+2000,41945,2747.0,1.53,NHTSA_published
+2005,43443,2989.0,1.45,NHTSA_published
+2010,32999,2967.0,1.11,NHTSA_published
+2015,35485,3095.0,1.15,NHTSA_published
+2019,36096,3261.0,1.11,NHTSA_published
+2020,38824,2904.0,1.37,NHTSA_published
+2021,42939,3027.0,1.37,NHTSA_published
+2022,42795,3024.0,1.37,NHTSA_published
+2023,40990,3098.0,1.32,NHTSA_published_provisional

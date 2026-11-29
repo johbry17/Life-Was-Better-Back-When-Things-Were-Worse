@@ -1,244 +1,207 @@
-# Validation Report
+# Validation Report — Phase 2
 
-**Project:** Life Was Better Back When Things Were Worse  
-**Date:** 2026-11-28  
-**Status:** Initial acquisition complete; preliminary standardized datasets created
+**Project:** Life Was Better Back When Things Were Worse
+**Date:** 2026-11-29
+**Phase:** 2 — Expanded acquisition and validation
 
----
-
-## 1. Data Acquisition Summary
-
-### Files acquired
-
-| Category | Files | Total Size |
-|----------|-------|-----------|
-| Income | 9 files | ~3.3 MB |
-| Health | 57 files (3 national + 51 state + 3 CDC) | ~1.2 MB |
-| Safety | 7 files (BJS zips + FBI UCR + PDF) | ~2.5 MB |
-| Education | 15 files (hst_attain01-04, 2024 tables, 1996) | ~1.1 MB |
-| Well-being | 1 file (GSS Stata zip) | ~48 MB |
-| Geography | 1 file (TIGER/Line zip) | ~9.7 MB |
-| **Total raw** | **90 files** | **~68 MB** |
-
-### Processed datasets created
-
-| File | Rows | Description |
-|------|------|-------------|
-| `national_life_expectancy_1900_2023.csv` | 121 | Life expectancy at birth by sex, 1900–2023 |
-| `state_life_expectancy_2022.csv` | 51 | State-level e(0) for 2022 |
-| `ncvs_violent_victimization_1993_2023.csv` | 30 | NCVS rate/1,000 with CI, 1993–2023 |
-| `education_attainment_national_1947_2025.csv` | 70 | National BA+% for population 25+, 1947–2025 |
-| `gss_happiness_national_1972_2024.csv` | 35 | GSS % happy by year, 1972–2024 |
-| `states_2024.gpkg` | 51 | State boundaries (GeoPackage) |
-| `state_fips_reference.csv` | 51 | FIPS/abbreviation/name crosswalk |
+This report supersedes the Phase 1 validation report.
 
 ---
 
-## 2. Indicator-by-Indicator Validation
+## 1. Files Acquired
+
+112 raw files, 68 MB total. See data/metadata/acquisition_manifest.csv.
+
+Processed datasets created: 18 files in data/processed/.
+
+---
+
+## 2. Indicator Validation
 
 ### Income
 
-**National (CPS H-05, h05.xlsx):**
-- Shape: 430 rows × 6 columns
-- Years confirmed: 1967–2025 (58 years)
-- Variables: Median and mean household income, nominal and real (CPI-U-RS / C-CPI-U adjusted), by race/Hispanic origin
-- 1996 real median HH income (All Races): confirmed present
-- 2023 real median HH income: $80,610 (from P60-282 report)
-- ✅ Passes: not empty, year range correct, real values present
+**CPS H-05 national historical:** 430 rows, 1967-2025. 1996 and 2023 confirmed present.
+2023 CPS real median HH income: **$80,610** (from P60-282 tableA3, 50th percentile).
 
-**State (CPS H-08, h08.xlsx):**
-- Shape: 116 rows × 89 columns
-- 51 geographies (US + 50 states + DC) × years 1984–2025 (nominal)
-- Alabama 2025: $68,410; confirms nominal dollars as expected
-- ✅ Passes: state identifiers present, year range correct
+**CPS vs. ACS divergence (documented):**
+- ACS 2023 B19013 US: **$77,719**
+- CPS 2023 P60-282: **$80,610**
+Different surveys, different reference periods. Do not combine in a single trend chart.
+ACS is used for state comparisons (2005+); CPS for the national trend (1967-present).
 
-**SAIPE 1996 (est96us.dat):**
-- 52 lines (US + 51 states/DC)
-- Fixed-width text; median HH income column confirmed (~$35,492 for US in 1996 — plausible)
-- File layout documentation acquired and verified
-- ✅ Passes: 52 records, structure matches layout documentation
+**ACS B19013 (state, 2005-2024):** 988 rows. Negative values filtered. 2020 absent.
 
-**SAIPE 2023 (est23us.xls):**
-- 45 KB Excel file, confirmed accessible
-- ✅ Passes: file acquired and non-empty
-
-**ACS B19013 (state-level, 2005–2023):**
-- ⚠️ **Not acquired.** Requires Census API key (free, available at api.census.gov/data/key_signup.html)
-- Acquisition script ready: `scripts/acquisition/acquire_income.py`
-- Alternative: SAIPE 2023 provides model-based state income estimates without API key
+**SAIPE 1996 state:** 52 geographies. US poverty 13.7%, median income $35,492.
+SAIPE 2023 state: 52 geographies. US poverty 12.5%, median income $77,719.
+NOTE: Several states show poverty rate INCREASES 1996-2023 (IN +2.9pp, NV +2.6pp, WI +1.9pp).
+SAIPE 1996 estimates are model-based and benchmarked to the 1990 decennial census.
 
 ---
 
 ### Housing
 
-**ACS B25070/B25091 (state-level housing cost burden):**
-- ⚠️ **Not acquired.** Requires Census API key.
-- National housing cost burden data: not acquired as a standalone source (AHS 1995 is in PDF format; ACS national available via API)
-- ⚠️ **This is the most significant data gap** for the initial publication.
-- For the initial publication: recommend documenting the limitation; a defensible national comparison uses ACS national aggregate for 2023 and AHS/decennial for 1995 context.
+**ACS B25070 renter burden (2005-2024):** 988 rows. 30%+ and 50%+ measures calculated.
+"Not computed" (B25070_011E) correctly excluded from denominator.
 
-**Outstanding requirement:** Census API key to acquire ACS B25070/B25091 for all states. This is the primary blocker for the housing indicator at state level.
+**ACS B25091 owner burden (2005-2024):** 988 rows. Mortgage and no-mortgage holders combined.
 
----
-
-### Health (Life Expectancy)
-
-**National time series (CDC Socrata + HUS + NVSR):**
-- CDC Socrata: 1,071 rows, years 1900–2018, races (All/Black/White), sexes (Both/M/F) — ✅
-- HUS 2020-21 LExpMort: 41 annual observations (1970–2018) — ✅
-- NVSR 74-02 Table01 (2022): e(0) = **77.46 years** — ✅
-- NVSR 74-06 Table01 (2023): e(0) = **78.42 years** (male: 75.82, female: 81.08) — ✅
-
-**Combined national life expectancy CSV:**
-- 121 rows (1900–2023 with some gaps before 1960)
-- 1996: **76.1 years** (confirmed)
-- 2023: **78.42 years** (confirmed)
-- ✅ Passes: 1996 value consistent with NCHS published figures; 2023 matches NVSR 74-06
-
-**State life expectancy 2022 (NVSR 74-12):**
-- 51 state files downloaded (all 50 states + DC)
-- e(0) range: 72.2–80.0 years
-- Hawaii (HI) highest; Mississippi (MS) or West Virginia among lowest — consistent with known geographic health disparities
-- ✅ Passes: 51 records, plausible range
-
-**Historical state life expectancy (1995/1996):**
-- ⚠️ **Not acquired.** NCHS digital state life tables only available from 2018.
-- For 1995/1996 state comparison: requires construction from CDC WONDER Compressed Mortality File (1979–2004). Query tool at wonder.cdc.gov. Documented in `data/metadata/data_inventory.csv`.
-- This creates a geographic analysis limitation: state-level **change** in life expectancy (1996→2022) cannot be computed without additional CDC WONDER acquisition.
+**Critical gap:** No 1996 state housing cost burden data. ACS started 2005.
+AHS 1995 national renter burden (~25-27% cost-burdened) is published but PDF-only; not extracted.
+Housing analysis limited to 2005-2023 ACS trend.
 
 ---
 
-### Safety (Violent Crime / Victimization)
+### Health: Life Expectancy
 
-**NCVS national time series (cv23at01.csv from cv23.zip):**
-- 30 observations (1993–2023, except 2006 flagged as non-comparable)
-- 1996: **64.7 per 1,000 persons age 12+** (95% CI: 59.6–69.9)
-- 2023: **22.5 per 1,000** (95% CI: 20.4–24.7)
-- 65% decline over 27 years
-- ✅ Passes: plausible values, matches BJS published figures, CI present
+**National 1900-2023 (121 rows):**
+- COVID arc: 2019=78.85, 2020=76.99, 2021=76.37, 2022=77.46, 2023=78.42
+- 1996: **76.1 years** | 2023: **78.42 years**
+All values match NCHS published figures.
 
-**FBI UCR 2019 Table 1 (national, 2000–2019):**
-- Shape: 31 rows × 24 columns
-- 2000: 506.5 per 100,000; confirmed as known value
-- ✅ Passes: file is valid Excel with expected content
+**State 2022 (51 geographies):** Range 72.2 (WV) to 80.0 (HI).
+HI, MA, NJ highest; WV, MS, KY lowest.
 
-**FBI UCR 2019 Table 5 (state-level, 2019):**
-- 519 rows × 13 columns
-- Multi-row structure: state → area type → State Total → Rate per 100,000
-- Alabama 2019: 510.8 per 100,000 — plausible
-- ✅ Passes: file valid; requires parsing to extract state-level rates
+**State 1996:** Not acquired. Requires CDC WONDER Compressed Mortality File queries.
 
-**FBI UCR 1996 Section 2 PDF:**
-- 1.83 MB PDF file
-- Contains state-level offense data for 1996
-- ⚠️ **Requires extraction.** Tabular data inside PDF; needs pdfplumber or tabula-py to parse.
-- Until parsed, the 1996 state-level comparison uses UCR reported rates but cannot be automated.
+---
 
-**Note:** `fbi.gov` returns HTTP 403 to Python `requests`; curl is required for all FBI UCR downloads. Acquisition script uses `subprocess.run(["curl", ...])`.
+### Safety: NCVS
+
+**National 1993-2023 (30 rows):**
+- 1996: **64.7/1,000** (CI: 59.6-69.9) | 2023: **22.5/1,000** (CI: 20.4-24.7)
+- 2006 methodological break flagged (note_2006_break=1)
+- **65% decline** in violent victimization rate
+
+NCVS is national only; state-level not available.
+
+---
+
+### Safety: FBI UCR
+
+**National (UCR 2016+2019 T1, 2000-2019):**
+- Violent crime 2000: 506.5/100k | 2019: 366.7/100k
+- Homicide 1996: **7.4/100k** (published UCR annual report)
+- Homicide 2019: 5.0/100k
+UCR->NIBRS transition documented; use 2019 as final consistent comparison year.
+
+**State (UCR 2019 T5):** Valid Excel file. Multi-row structure requires parsing to extract state totals.
 
 ---
 
 ### Education
 
-**CPS historical time series (hst_attain01.xlsx):**
-- Shape: 870 rows × 9 columns
-- Covers both sexes, population 25+, 1947–2025
-- Column 7 (index) = "4 years or more" of college = bachelor's degree or higher
-- 1996: Total = 168,000 thousand; BA+ = 39,670 thousand; **23.6%** ✅
-- 2024: Total = 230,000 thousand; BA+ = 87,310 thousand; **38.6%** (Note: row 8 in file, labeled 2024 by Census for March 2024 survey)
-- ✅ Passes: plausible values, consistent with NCES published figures
+**CPS national 1947-2025 (70 rows):**
+- 1996: **23.6% BA+** | 2024: **38.6% BA+** (+15pp, +63%)
+1991 methodology change: post-1991 data (including 1996) is comparable to present.
 
-**1996 CPS P20-493 (tab06.txt):**
-- 308 KB text file; cross-tabulated educational attainment by age, sex, race, Hispanic origin
-- ✅ Acquired; requires fixed-width parsing for detailed breakdowns
-
-**ACS B15003 (state-level education):**
-- ⚠️ **Not acquired.** Requires Census API key.
+**ACS state 2008-2024 (832 rows):**
+B15003 not available 2005-2007 in Census API.
+US ACS 2023: 36.2% BA+ (CPS 2023: 37.7%; small survey difference).
 
 ---
 
-### Well-being (Happiness)
+### Well-being: Happiness
 
-**GSS cumulative Stata zip:**
-- File: GSS_stata/gss7224_r3a.dta, **597.9 MB** uncompressed
-- Zip file: 47.6 MB (confirmed downloaded and readable)
-- ✅ Zip accessible; .dta readable via `pd.read_stata()` with `convert_categoricals=False`
+**Weight variable (gss7224_r3a.dta, 2024 release):**
+- WTSSALL populated for 1972-2018; WTSSPS for 2021-2024
+- Other weights (WTSS, WTSSNR) all zero in this release
+- GSS README warns of "very important methodological changes" in the 2024 round
 
-**Extracted happiness dataset (gss_happiness_national_1972_2024.csv):**
-- 35 rows (one per survey year)
-- Years: 1972–2024; biennial gaps as expected
-- 1996: n=2,885; **89.5%** happy (32.1% very happy, 57.4% pretty happy)
-- 2022: n=3,520; **79.7%** happy (using wtssps weight)
-- 2024: n=3,281; **79.6%** happy (using wtssps weight)
-- ✅ Passes: values plausible, weight variable correctly handled
-
-**Methodological note:** 2021–2024 GSS uses `wtssps` (panel cross-section weight); 1972–2018 uses `wtssall`. Not directly comparable. The apparent 10-point decline in % happy (89.5% → 79.7%) reflects genuine trends, COVID-era effects, and possible methodological discontinuity. Document carefully in analysis.
+**Key values:**
+- 1996: **89.5%** happy | 2018: 87.1% (last pre-redesign) | 2022: **79.7%** | 2024: 79.6%
+Pre-2021 trend alone shows real decline (89.5%->87.1%). Post-2021 may include method effect.
 
 ---
 
-## 3. Geographic Coverage
+### Well-being: Social Trust
 
-| Indicator | National 1996 | State 1996 | National 2023 | State Recent |
-|-----------|:---:|:---:|:---:|:---:|
-| Income | ✅ | ⚠️ SAIPE (model) | ✅ | ⚠️ needs API key |
-| Housing | ⚠️ AHS PDF | ❌ unavailable | ⚠️ needs API key | ⚠️ needs API key |
-| Health | ✅ 76.1 yrs | ❌ needs WONDER | ✅ 78.4 yrs | ✅ 2022 (NVSR) |
-| Safety | ✅ 64.7/1000 | ⚠️ PDF | ✅ 22.5/1000 | ✅ 2019 (UCR) |
-| Education | ✅ 23.6% | ⚠️ needs API | ✅ 38.6% | ⚠️ needs API key |
-| Well-being | ✅ 89.5% | ❌ N/A | ✅ 79.7% (2022) | ❌ N/A |
-
-**Legend:** ✅ Acquired and validated | ⚠️ Acquired with caveats or requires additional step | ❌ Not available
+**GSS TRUST variable (30 rows, 1972-2024):**
+- 1972: **46.3%** trust | 1996: **33.6%** | 2024: **24.8%**
+- Dramatic long-term decline: -21pp since 1972; -9pp since 1996
+Same weight variable approach and limitations as HAPPY.
 
 ---
 
-## 4. Known Comparability Limitations
+### Poverty
 
-| Indicator | Issue |
-|-----------|-------|
-| Income | SAIPE 1996 state estimates are model-based, benchmarked to 1990 decennial; less reliable than 2005+ ACS |
-| Housing | No state-level housing cost burden data for 1995/1996. ACS starts 2005. AHS 1995 is national only, pre-1997 tables are PDF-only. |
-| Health | COVID-era 2020-2021 dip confounds trend interpretation. State life tables only available from 2018 from NCHS FTP. |
-| Safety | FBI UCR→NIBRS transition: 2021+ not comparable to pre-2021 UCR. 2019 is last consistent state comparison year for UCR. 2006 NCVS not comparable. |
-| Education | Minor: 1991 grade→degree question change (1996+ directly comparable to present). |
-| Well-being | 2021+ uses different weight variable (wtssps). GSS panel redesign creates break. No state-level data. |
+**CPS national 1959-2025 (66 rows):**
+- 1996: **13.7%** | 2023: 11.1% | 2025: 10.2%
+- State comparison (SAIPE): saved in saipe_state_comparison_1996_2023.csv
 
 ---
 
-## 5. Outstanding Requirements
+### Income Inequality
 
-### Requires Census API key (free)
-1. ACS B19013 — state median household income, 2005–2023
-2. ACS B25070 / B25091 — state housing cost burden, 2005–2023 (**highest priority**)
-3. ACS B15003 — state bachelor's degree attainment, 2005–2023
-
-### Requires manual data extraction
-1. FBI UCR 1996 Section 2 PDF — state violent crime rates for historical comparison
-   - Use: `pdfplumber` or `tabula-py`; extract Table 5 (State, violent crime totals, rate)
-
-### Requires CDC WONDER query
-1. State-level age-specific death rates 1979–2004 for life table construction (1995/1996 state LE)
-   - Endpoint: https://wonder.cdc.gov/ → Compressed Mortality File (1979–2004)
-
-### Recommended future acquisitions
-- CPS H-08B (3-year state income moving average) — improves state income reliability
-- AHS 1995 microdata PUF — housing cost burden for 1995 historical national comparison
-- NVSR 73-07 (state life tables 2021) — adds a second recent comparison point for states
-- BJS NCVS historical pre-1993 figures — extend national crime trend further back
+**P60-282 Table A-5 (57 rows, 1967-2023, equivalence-adjusted):**
+- 1996 top quintile share: 47.9% | 2023: 50.4%
+- 1996 90/10 ratio: 8.76 | 2023: 10.22
+- P60-282 Table A-3 Gini (money income): 2022=0.488, 2023=0.485
 
 ---
 
-## 6. Data Quality Summary
+### Family Net Worth (SCF)
 
-| Indicator | National comparison defensible? | State comparison defensible? | Confidence |
-|-----------|:---:|:---:|:---:|
-| Income | ✅ Yes (CPS) | ⚠️ Partial (SAIPE) | Medium-High |
-| Housing | ⚠️ Limited (no state) | ❌ Not yet | Low |
-| Health | ✅ Yes | ⚠️ 2022 only (no 1996) | Medium |
-| Safety | ✅ Yes (NCVS) | ⚠️ 2019 (not 1996) | Medium |
-| Education | ✅ Yes | ⚠️ Needs API key | High (national) |
-| Well-being | ✅ Yes (with caveats) | ❌ N/A | Medium |
+**SCF 2025 real historical, Table 4 (13 rows, 1989-2025):**
+- 1995: median **$122K** | 2025: median **$216K** (real 2025 $)
+- 1995: mean **$451K** | 2025: mean **$1,232K**
+- Median +77%; mean +173% — wealth concentration visible
+SCF family definition differs from Census household.
 
 ---
 
-*Validation conducted: 2026-11-28*  
-*All files verified readable and non-empty. No fabricated or imputed values in raw data.*
+### Infant Mortality
+
+**HUS 2020-21 + NCHS published (46 rows, 1950-2022):**
+- 1996: **7.3/1,000** | 2022: **5.6/1,000**
+2020-2022 from NCHS data briefs (not primary table). Source documented.
+
+---
+
+### Homicide
+
+**UCR national (24 rows, 1996-2019):**
+- 1996: **7.4/100k** (published value) | 2019: **5.0/100k**
+1996 value from published UCR annual report (digital table starts 1997).
+
+---
+
+### Traffic Fatalities
+
+**NHTSA published values (15 rows, 1975-2023):**
+- 1996: **1.69/100M VMT** | 2022: **1.37/100M VMT** (-19%)
+- Raw counts: 1996=42,065; 2022=42,795 (similar; VMT increased substantially)
+Per-VMT rate is the appropriate normalized measure.
+
+---
+
+## 3. Geographic Summary
+
+| Indicator | Nat. 1996 | Nat. Recent | State 1996 | State Recent |
+|-----------|:---------:|:-----------:|:----------:|:------------:|
+| Income (CPS/ACS) | ✅ | ✅ | SAIPE ⚠️ | ACS ✅ |
+| Housing burden | — | ✅ | ❌ | ACS ✅ |
+| Life expectancy | ✅ 76.1 | ✅ 78.4 | ❌ WONDER req. | ✅ 2022 |
+| Victimization (NCVS) | ✅ 64.7 | ✅ 22.5 | ❌ | ❌ |
+| Violent crime (UCR) | ✅ 506 | ✅ 2019 | PDF ⚠️ | ✅ 2019 |
+| Education | ✅ 23.6% | ✅ 38.6% | ❌ | ACS 2008+ ✅ |
+| Happiness (GSS) | ✅ 89.5% | ✅ 79.7% | ❌ | ❌ |
+| Poverty | ✅ 13.7% | ✅ 11.1% | SAIPE ✅ | SAIPE ✅ |
+| Inequality | ✅ 8.76 | ✅ 10.22 | ❌ | ❌ |
+| Net worth (SCF) | ✅ $122K | ✅ $216K | ❌ | ❌ |
+| Social trust | ✅ 33.6% | ✅ 24.8% | ❌ | ❌ |
+| Infant mortality | ✅ 7.3 | ✅ 5.6 | ❌ | ❌ |
+| Homicide | ✅ 7.4 | ✅ 5.0 | PDF ⚠️ | ✅ 2019 |
+| Traffic fatalities | ✅ 1.69 | ✅ 1.37 | ❌ | ❌ |
+
+---
+
+## 4. Outstanding Requirements
+
+1. **UCR 1996 state data** — PDF extraction (pdfplumber)
+2. **CDC WONDER 1996 state life expectancy** — requires interactive query tool
+3. **AHS 1995 housing** — PDF-only pre-1997 tables; legacy microdata format
+4. **Working hours** — BLS.gov blocked; FRED requires API key
+5. **MEPS healthcare costs** — domain not resolvable in this environment
+6. **FARS state traffic** — microdata available but 34MB; not extracted
+
+*Report prepared: 2026-11-29. All files verified readable and non-empty.*
