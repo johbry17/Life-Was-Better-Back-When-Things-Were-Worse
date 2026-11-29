@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================
+# Life Was Better project
+# ==============================
+# Raw source data (reproduced by acquisition scripts)
+data/raw/
+
+# Large binary processed outputs (reproduced by processing scripts)
+data/processed/states_2024.gpkg
+
+# API keys and credentials
+.env
+
+# Quarto output
+_site/
+*.html
+*_files/
