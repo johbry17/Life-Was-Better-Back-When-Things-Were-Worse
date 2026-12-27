@@ -236,5 +236,11 @@ data/processed/states_2024.gpkg
 
 # Quarto output
 _site/
-*.html
 *_files/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Allow rendered HTML in docs/ for GitHub Pages
+!docs/**/*.html
+!docs/*.html

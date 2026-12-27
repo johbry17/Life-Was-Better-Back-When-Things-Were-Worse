@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.20">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Bryan C. Johns">
+
+<title>data – Life Was Better Back When Things Were Worse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0ae969d3293726db143f6e9eb89af930.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b754941694ce357a5429fbcb5887a30f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-90fa62f4cac961284db3dcad6db8013b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-b754941694ce357a5429fbcb5887a30f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Life Was Better Back When Things Were Worse">
+<meta property="og:description" content="An evidence-based investigation of American life: 1996 versus today.">
+<meta property="og:site_name" content="Life Was Better Back When Things Were Worse">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Life Was Better Back When Things Were Worse</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../reports/overview.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reports/analysis.html"> 
+<span class="menu-text">Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../reports/methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../reports/data.html" aria-current="page"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/johbry17/Life-Was-Better-Back-When-Things-Were-Worse"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#principal-data-sources" id="toc-principal-data-sources" class="nav-link active" data-scroll-target="#principal-data-sources">Principal Data Sources</a></li>
+  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions">Variable Definitions</a>
+  <ul class="collapse">
+  <li><a href="#income" id="toc-income" class="nav-link" data-scroll-target="#income">Income</a></li>
+  <li><a href="#housing-cost-burden" id="toc-housing-cost-burden" class="nav-link" data-scroll-target="#housing-cost-burden">Housing Cost Burden</a></li>
+  <li><a href="#life-expectancy" id="toc-life-expectancy" class="nav-link" data-scroll-target="#life-expectancy">Life Expectancy</a></li>
+  <li><a href="#violent-victimization" id="toc-violent-victimization" class="nav-link" data-scroll-target="#violent-victimization">Violent Victimization</a></li>
+  <li><a href="#education" id="toc-education" class="nav-link" data-scroll-target="#education">Education</a></li>
+  <li><a href="#well-being-gss" id="toc-well-being-gss" class="nav-link" data-scroll-target="#well-being-gss">Well-Being (GSS)</a></li>
+  <li><a href="#income-inequality" id="toc-income-inequality" class="nav-link" data-scroll-target="#income-inequality">Income Inequality</a></li>
+  <li><a href="#family-net-worth-scf" id="toc-family-net-worth-scf" class="nav-link" data-scroll-target="#family-net-worth-scf">Family Net Worth (SCF)</a></li>
+  </ul></li>
+  <li><a href="#coverage-and-limitations" id="toc-coverage-and-limitations" class="nav-link" data-scroll-target="#coverage-and-limitations">Coverage and Limitations</a></li>
+  <li><a href="#processed-datasets" id="toc-processed-datasets" class="nav-link" data-scroll-target="#processed-datasets">Processed Datasets</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data</h1>
+<p class="subtitle lead">Sources, variables, coverage, and known limitations</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="principal-data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="principal-data-sources">Principal Data Sources</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 31%">
+<col style="width: 12%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Source</th>
+<th>Table / Dataset</th>
+<th>Years</th>
+<th>Geography</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Median household income (national)</td>
+<td>Census Bureau CPS ASEC</td>
+<td>H-05, All Races</td>
+<td>1967–2025</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Median household income (state)</td>
+<td>Census Bureau ACS 1-year</td>
+<td>B19013</td>
+<td>2005–2024</td>
+<td>State</td>
+</tr>
+<tr class="odd">
+<td>State income comparison</td>
+<td>Census Bureau SAIPE</td>
+<td>est96us / est23us</td>
+<td>1996, 2023</td>
+<td>State</td>
+</tr>
+<tr class="even">
+<td>Renter housing cost burden</td>
+<td>Census Bureau ACS 1-year</td>
+<td>B25070</td>
+<td>2005–2024</td>
+<td>State</td>
+</tr>
+<tr class="odd">
+<td>Owner housing cost burden</td>
+<td>Census Bureau ACS 1-year</td>
+<td>B25091</td>
+<td>2005–2024</td>
+<td>State</td>
+</tr>
+<tr class="even">
+<td>Life expectancy (national)</td>
+<td>CDC/NCHS</td>
+<td>NVSR 74-06 (2023), + prior volumes</td>
+<td>1900–2023</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Life expectancy (state, 2022)</td>
+<td>CDC/NCHS</td>
+<td>NVSR 74-12</td>
+<td>2022</td>
+<td>State</td>
+</tr>
+<tr class="even">
+<td>Violent victimization</td>
+<td>BJS NCVS</td>
+<td>cv23at01</td>
+<td>1993–2023</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Homicide rate</td>
+<td>FBI UCR</td>
+<td>1996 annual report; UCR 2019 T1</td>
+<td>1996–2019</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Traffic fatalities</td>
+<td>NHTSA</td>
+<td>Published NHTSA values</td>
+<td>1975–2023</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Educational attainment (national)</td>
+<td>Census Bureau CPS</td>
+<td>hst_attain01</td>
+<td>1947–2025</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Educational attainment (state)</td>
+<td>Census Bureau ACS 1-year</td>
+<td>B15003</td>
+<td>2008–2024</td>
+<td>State</td>
+</tr>
+<tr class="odd">
+<td>Happiness</td>
+<td>NORC GSS</td>
+<td>HAPPY, cumulative file gss7224_r3a</td>
+<td>1972–2024</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Social trust</td>
+<td>NORC GSS</td>
+<td>TRUST, cumulative file gss7224_r3a</td>
+<td>1972–2024</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Poverty rate (national)</td>
+<td>Census Bureau CPS ASEC</td>
+<td>hstpov2, all persons</td>
+<td>1959–2025</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>State poverty comparison</td>
+<td>Census Bureau SAIPE</td>
+<td>est96us / est23us</td>
+<td>1996, 2023</td>
+<td>State</td>
+</tr>
+<tr class="odd">
+<td>Income inequality</td>
+<td>Census Bureau P60-282</td>
+<td>Table A-5</td>
+<td>1967–2023</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Family net worth</td>
+<td>Federal Reserve SCF</td>
+<td>Table 4, real 2025$</td>
+<td>1989–2025</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Infant mortality</td>
+<td>NCHS</td>
+<td>HUS 2020–21; NCHS data briefs</td>
+<td>1950–2022</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>State boundaries</td>
+<td>Census TIGER/Line</td>
+<td>tl_2024_us_state</td>
+<td>2024</td>
+<td>State</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variable-definitions" class="level2">
+<h2 class="anchored" data-anchor-id="variable-definitions">Variable Definitions</h2>
+<section id="income" class="level3">
+<h3 class="anchored" data-anchor-id="income">Income</h3>
+<p><strong>CPS median household income (H-05):</strong> Money income of all persons in a household, including wages, salaries, business income, transfer payments, and investment income. Does not include in-kind benefits or imputed rent. Reference year for the 2023 survey is calendar year 2023 (collected March 2024). Inflation adjustment uses C-CPI-U for 2000+ and R-CPI-U-RS for pre-2000, expressed in 2025 dollars.</p>
+<p><strong>ACS median household income (B19013):</strong> Income in the 12 months preceding the interview, throughout the survey year. ACS and CPS income estimates for the same year differ due to reference period, collection methodology, and sample design. For 2023: ACS national = $77,719; CPS = $80,610. Use CPS for the national historical trend, ACS for state comparisons.</p>
+<p><strong>SAIPE income:</strong> Model-based estimates combining ACS, administrative tax records, and Census data. 1996 SAIPE estimates are benchmarked to the 1990 decennial census and carry higher uncertainty than post-2005 ACS-based estimates. Use for 1996–2023 state comparison only; not interchangeable with ACS or CPS.</p>
+</section>
+<section id="housing-cost-burden" class="level3">
+<h3 class="anchored" data-anchor-id="housing-cost-burden">Housing Cost Burden</h3>
+<p><strong>Renter cost burden (B25070):</strong> Households where gross rent (rent + utilities) equals 30% or more of gross household income. “Not computed” observations (income not reported or zero) are excluded from the denominator — the rates reflect only households with reported income. Severe burden (50%+) is also available.</p>
+<p><strong>Owner cost burden (B25091):</strong> Monthly housing costs (mortgage/rent, taxes, insurance, utilities) as a share of household income. Covers both mortgage holders and non-mortgage owners. The 30%+ threshold is applied consistently.</p>
+</section>
+<section id="life-expectancy" class="level3">
+<h3 class="anchored" data-anchor-id="life-expectancy">Life Expectancy</h3>
+<p><strong>National (NVSR):</strong> Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female). The 2022 female life expectancy for the national series is not available from the NVSR 74-02 table structure used here.</p>
+<p><strong>State (NVSR 74-12):</strong> 2022 snapshot only. NCHS state life tables are available from 2018. Historical state comparison would require CDC WONDER age-specific mortality data construction and is beyond the scope of this project.</p>
+</section>
+<section id="violent-victimization" class="level3">
+<h3 class="anchored" data-anchor-id="violent-victimization">Violent Victimization</h3>
+<p><strong>NCVS rate:</strong> Violent victimization per 1,000 persons age 12+. Violent crime includes rape/sexual assault, robbery, aggravated assault, and simple assault. The survey interviews household members about criminal incidents in the preceding 6 months, capturing both reported and unreported crimes.</p>
+<p><strong>2006 methodological change:</strong> In 2006, the NCVS redesigned its screener questions, resulting in a measured discontinuity. The long-term downward trend is not explained by this change.</p>
+<p><strong>UCR homicide:</strong> Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value ($7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.</p>
+</section>
+<section id="education" class="level3">
+<h3 class="anchored" data-anchor-id="education">Education</h3>
+<p><strong>CPS attainment (hst_attain01):</strong> Share of adults age 25+ with at least a bachelor’s degree. Post-1991 methodology (1992+) is comparable with current data; the 1991 revision introduced redesigned questionnaire categories.</p>
+<p><strong>ACS B15003:</strong> Counts by detailed educational attainment level. BA+ calculated as the sum of B15003_022E (bachelor’s), B15003_023E (master’s), B15003_024E (professional), and B15003_025E (doctorate), divided by B15003_001E (total population 25+). Not available 2005–2007 in the ACS 1-year API.</p>
+</section>
+<section id="well-being-gss" class="level3">
+<h3 class="anchored" data-anchor-id="well-being-gss">Well-Being (GSS)</h3>
+<p><strong>HAPPY:</strong> Encoded 1 = “very happy,” 2 = “pretty happy,” 3 = “not too happy.” “Pretty happy or very happy” is the standard summary measure.</p>
+<p><strong>TRUST:</strong> “Generally speaking, would you say that most people can be trusted, or that you can’t be too careful in dealing with people?” Encoded 1 = “can trust,” 2 = “can’t be too careful,” 3 = “depends.” The figure shown is the share responding “can trust.”</p>
+<p><strong>Weight variables:</strong> WTSSALL is populated for 1972–2018 and is used for all pre-2021 calculations. WTSSPS is populated for 2021–2024 and is used for post-2020 calculations. The switch corresponds to the GSS panel + cross-section redesign. The two weight series are not directly comparable. See <a href="../reports/methods.html">Methods</a> for discussion of the discontinuity.</p>
+</section>
+<section id="income-inequality" class="level3">
+<h3 class="anchored" data-anchor-id="income-inequality">Income Inequality</h3>
+<p><strong>P60-282 Table A-5:</strong> Equivalence-adjusted income quintile shares and selected ratios. Equivalence adjustment divides household income by the square root of household size, producing a per-equivalent-adult measure that accounts for household composition changes over time. The 90/10 ratio is income at the 90th percentile divided by income at the 10th percentile.</p>
+<p><strong>Gini coefficient (not shown):</strong> Money income Gini from P60-282 Table A-3 is 0.485 (2023). This is household money income unadjusted for size; it is not directly comparable to the equivalence-adjusted quintile shares.</p>
+<p>Do not combine household income inequality, individual earnings inequality (CPS ie2 Gini), and family wealth inequality (SCF) into a single composite measure. They measure different distributions of different units.</p>
+</section>
+<section id="family-net-worth-scf" class="level3">
+<h3 class="anchored" data-anchor-id="family-net-worth-scf">Family Net Worth (SCF)</h3>
+<p><strong>SCF Table 4:</strong> Median and mean family net worth in real 2025 dollars. “Family” in the SCF is a broader unit than the Census “household” — it includes financially interdependent persons living together. SCF triennial survey years: 1989, 1992, 1995, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025. Use 1995 as the nearest pre-1996 baseline.</p>
+<hr>
+</section>
+</section>
+<section id="coverage-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="coverage-and-limitations">Coverage and Limitations</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 60%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Limitation</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Housing 1996 baseline</td>
+<td>No state-level ACS housing data before 2005. AHS 1995 national renter burden (~25–27%) is from PDF tables and not extracted.</td>
+</tr>
+<tr class="even">
+<td>State life expectancy, historical</td>
+<td>NCHS state life tables available from 2018 only. 1996 state comparison would require CDC WONDER construction.</td>
+</tr>
+<tr class="odd">
+<td>UCR post-2019</td>
+<td>FBI’s NIBRS transition in 2021 creates a counting discontinuity. Post-2019 UCR rates are not comparable with the historical SRS series.</td>
+</tr>
+<tr class="even">
+<td>GSS 2021 redesign</td>
+<td>Panel + cross-section design change and new weight variable (WTSSPS) create a statistical break. Post-2021 and pre-2021 happiness/trust values are not directly comparable.</td>
+</tr>
+<tr class="odd">
+<td>SAIPE 1996 uncertainty</td>
+<td>SAIPE 1996 state estimates are model-based, benchmarked to the 1990 census, and have higher margins of error than post-2005 estimates.</td>
+</tr>
+<tr class="even">
+<td>State violent crime</td>
+<td>NCVS is national only. UCR 1996 state data is available only as a PDF; not extracted for this project. UCR 2019 state table is available.</td>
+</tr>
+<tr class="odd">
+<td>State happiness</td>
+<td>GSS state geocodes are restricted access data. State-level GSS estimates are not available in this project.</td>
+</tr>
+<tr class="even">
+<td>CPS vs.&nbsp;ACS income</td>
+<td>CPS (national trend) and ACS (state comparison) are different surveys with different reference periods. Do not combine in a single trend chart.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="processed-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="processed-datasets">Processed Datasets</h2>
+<p>All processed datasets are stored in <code>data/processed/</code> and committed to this repository.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Rows</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>national_income_1967_2025.csv</code></td>
+<td>59</td>
+<td>National median HH income, real 2025$</td>
+</tr>
+<tr class="even">
+<td><code>national_life_expectancy_1900_2023.csv</code></td>
+<td>124</td>
+<td>National life expectancy by sex</td>
+</tr>
+<tr class="odd">
+<td><code>state_life_expectancy_2022.csv</code></td>
+<td>51</td>
+<td>State life expectancy, 2022 snapshot</td>
+</tr>
+<tr class="even">
+<td><code>ncvs_violent_victimization_1993_2023.csv</code></td>
+<td>30</td>
+<td>NCVS rate with 95% CI</td>
+</tr>
+<tr class="odd">
+<td><code>homicide_rate_national_1996_2019.csv</code></td>
+<td>24</td>
+<td>UCR homicide rate</td>
+</tr>
+<tr class="even">
+<td><code>traffic_fatalities_national_1975_2023.csv</code></td>
+<td>15</td>
+<td>NHTSA fatalities and VMT rate</td>
+</tr>
+<tr class="odd">
+<td><code>education_attainment_national_1947_2025.csv</code></td>
+<td>70</td>
+<td>CPS BA+ attainment rate</td>
+</tr>
+<tr class="even">
+<td><code>acs_state_education_2008_2024.csv</code></td>
+<td>832</td>
+<td>ACS state BA+ attainment</td>
+</tr>
+<tr class="odd">
+<td><code>gss_happiness_national_1972_2024.csv</code></td>
+<td>35</td>
+<td>GSS % happy by year</td>
+</tr>
+<tr class="even">
+<td><code>gss_social_trust_national_1972_2024.csv</code></td>
+<td>30</td>
+<td>GSS % trusting by year</td>
+</tr>
+<tr class="odd">
+<td><code>poverty_rate_national_1959_2025.csv</code></td>
+<td>66</td>
+<td>CPS official poverty rate</td>
+</tr>
+<tr class="even">
+<td><code>saipe_state_comparison_1996_2023.csv</code></td>
+<td>52</td>
+<td>State poverty + income, 1996 vs.&nbsp;2023</td>
+</tr>
+<tr class="odd">
+<td><code>income_inequality_quintiles_1967_2023.csv</code></td>
+<td>57</td>
+<td>Equivalence-adj. income shares + 90/10</td>
+</tr>
+<tr class="even">
+<td><code>scf_family_net_worth_1989_2025.csv</code></td>
+<td>13</td>
+<td>SCF median/mean net worth</td>
+</tr>
+<tr class="odd">
+<td><code>acs_state_income_2005_2024.csv</code></td>
+<td>988</td>
+<td>ACS state median HH income</td>
+</tr>
+<tr class="even">
+<td><code>acs_state_renter_burden_2005_2024.csv</code></td>
+<td>988</td>
+<td>ACS state renter cost burden</td>
+</tr>
+<tr class="odd">
+<td><code>acs_state_owner_burden_2005_2024.csv</code></td>
+<td>988</td>
+<td>ACS state owner cost burden</td>
+</tr>
+<tr class="even">
+<td><code>infant_mortality_national_1950_2022.csv</code></td>
+<td>46</td>
+<td>NCHS infant mortality rate</td>
+</tr>
+<tr class="odd">
+<td><code>states_2024.gpkg</code></td>
+<td>51</td>
+<td>State boundaries (GeoPackage, EPSG:4269)</td>
+</tr>
+</tbody>
+</table>
+<p>Raw source files are stored in <code>data/raw/</code> and are not committed. Run the acquisition scripts to reproduce them (see <a href="../reports/methods.html">Methods</a>).</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/johbry17\.github\.io\/Life-Was-Better-Back-When-Things-Were-Worse\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© <span id="copyright-year">2027</span> Bryan C. Johns</p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://informedwanderer.com">
+<p>Portfolio</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/b-johns/">
+<p>LinkedIn</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/johbry17">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script src="scripts/site.js"></script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

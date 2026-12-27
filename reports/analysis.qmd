@@ -1,0 +1,299 @@
+﻿---
+title: "Analysis"
+subtitle: "Evidence supporting the central findings"
+---
+
+This page presents the detailed evidence for each indicator. See the [Data](data.qmd) page for source definitions and the [Methods](methods.qmd) page for analytical decisions.
+
+## Safety and Risk
+
+The broadest and most consistent story in this dataset: American life became dramatically safer between 1996 and the present.
+
+### Violent Victimization
+
+::: {.light-content}
+![](figures/light/violent_crime_ncvs.png)
+:::
+::: {.dark-content}
+![](figures/dark/violent_crime_ncvs.png)
+:::
+
+::: {.caption-text}
+BJS NCVS, 1993–2023. Rate per 1,000 persons age 12+.
+:::
+
+The NCVS directly measures victimization experienced by households, including incidents not reported to police. The 65 percent decline from 1996 (64.7/1,000) to 2023 (22.5/1,000) is the most dramatic single improvement in this dataset. Confidence intervals confirm the decline is not sampling error. A 2006 methodological revision affects comparability at that point, but does not explain the magnitude of the long-term trend. The COVID-era uptick (2020–2021) partially reversed the decline; victimization remains less than half the 1996 rate.
+
+The NCVS is national only; state-level victimization estimates from this survey are not available.
+
+### Homicide and Traffic Fatalities
+
+::: {.light-content}
+![](figures/light/safety_panel.png)
+:::
+::: {.dark-content}
+![](figures/dark/safety_panel.png)
+:::
+
+::: {.caption-text}
+Left: FBI UCR, 1996–2019. Right: NHTSA published values, 1975–2023.
+:::
+
+**Homicide:** The UCR homicide rate (murder and non-negligent manslaughter) fell from 7.4 per 100,000 in 1996 to 5.0 in 2019 — a 32 percent decline. The 2019 endpoint is used because the FBI's transition from the Summary Reporting System to NIBRS in 2021 created a counting discontinuity that makes post-2019 UCR rates not directly comparable to the historical series. The rate began rising after 2014, reaching a secondary peak around 2020–2021; the endpoint of 5.0 represents the pre-uptick modern baseline.
+
+**Traffic fatalities:** The rate of deaths per 100 million vehicle miles traveled fell from 1.69 in 1996 to 1.37 in 2022 — a 19 percent decline. This is the appropriate exposure-adjusted measure; raw counts paint a different picture. Total deaths were 42,065 in 1996 and 42,795 in 2022 — almost identical — because vastly more driving happened in 2022. Per-VMT, roads are safer. The 2020–2022 rate held at 1.37 as increased risk behavior during the pandemic offset other safety gains; the provisional 2023 figure (1.32) suggests resumed improvement.
+
+---
+
+## Health
+
+### Life Expectancy
+
+::: {.light-content}
+![](figures/light/life_expectancy.png)
+:::
+::: {.dark-content}
+![](figures/dark/life_expectancy.png)
+:::
+
+::: {.caption-text}
+CDC/NCHS NVSR. Both sexes, male, and female. Full historical series 1960–2023.
+:::
+
+Life expectancy at birth rose from 76.1 years in 1996 to 78.42 in 2023, a gain of 2.3 years. The trend was broadly steady improvement through 2019 (78.85 years), interrupted sharply by COVID-19: 2020 saw a drop to 76.99, with a further fall to 76.37 in 2021 — the lowest since 2003. Recovery was rapid: 77.46 in 2022 and 78.42 in 2023, nearly back to the 2019 peak.
+
+The male–female gap in life expectancy narrowed slightly over this period but remained at approximately 5–6 years throughout. Geographic variation (shown below) is at least as large as the full national improvement since 1996.
+
+### Infant Mortality
+
+::: {.light-content}
+![](figures/light/infant_mortality.png)
+:::
+::: {.dark-content}
+![](figures/dark/infant_mortality.png)
+:::
+
+::: {.caption-text}
+NCHS Health, United States 2020–21; NCHS data briefs for 2020–2022. Rate per 1,000 live births.
+:::
+
+Infant mortality fell from 7.3 per 1,000 live births in 1996 to 5.6 in 2022, a 23 percent decline. The long-term trend since 1950 (29.2/1,000) shows a consistent, decelerating improvement. The pace of decline has slowed substantially in recent decades; between 2010 and 2022, the rate fell only 0.5 points. The 2020–2022 values (5.4–5.6) come from NCHS data briefs rather than the primary historical series used for earlier years.
+
+---
+
+## Income, Wealth, and Poverty
+
+### Real Household Income
+
+::: {.light-content}
+![](figures/light/income_trend.png)
+:::
+::: {.dark-content}
+![](figures/dark/income_trend.png)
+:::
+
+::: {.caption-text}
+Census Bureau CPS ASEC, Table H-05, All Races. Real 2025 dollars using C-CPI-U (2000+) and R-CPI-U-RS (pre-2000).
+:::
+
+Nominal median household income rose from $35,490 in 1996 to $80,610 in 2023 and $87,460 in 2025. Adjusted to real 2025 dollars using the Census Bureau's chain-weighted price index, the same comparison is $67,980 (1996) to $87,460 (2025) — a 29 percent real gain over 29 years.
+
+The choice of deflator significantly affects this comparison. The chain-weighted C-CPI-U accounts for substitution effects (people switch to cheaper goods when prices rise) and shows less inflation than the traditional fixed-basket CPI-U. Using the conventional CPI-U, the same nominal income gain appears larger in real terms — roughly 71 percent, as reported in some published comparisons. Neither is "wrong"; they answer slightly different questions. The Census Bureau's preferred measure is the chain-weighted series used here.
+
+The income trend shows strong real growth in the late 1990s boom, stagnation through the 2000s and early 2010s, and renewed growth after 2015. COVID temporarily disrupted the trend in 2020.
+
+This series (CPS ASEC All Races) measures national household income and is distinct from the ACS state-level income series. The 2023 ACS estimate for the US is $77,719 — different from the CPS $80,610 because the two surveys use different reference periods and methodologies.
+
+### Family Wealth
+
+::: {.light-content}
+![](figures/light/net_worth_scf.png)
+:::
+::: {.dark-content}
+![](figures/dark/net_worth_scf.png)
+:::
+
+::: {.caption-text}
+Federal Reserve Survey of Consumer Finances, real 2025 dollars, Table 4. SCF is triennial; 1995 is the nearest comparable baseline to 1996.
+:::
+
+Median family net worth rose from $122,430 (1995) to $216,100 (2025) in real 2025 dollars — a 77 percent increase. Mean net worth rose from $451,410 to $1,232,000 — a 173 percent increase.
+
+The divergence between median and mean is the key finding. The mean is more than five times the median in 2025, up from three times in 1995. This is not statistical noise; it reflects the growing concentration of wealth at the top of the distribution. The 2010 recession erased a decade of median wealth gains, while mean wealth recovered more quickly. Household definitions differ between SCF (family) and CPS (household); these series should not be compared directly.
+
+### Poverty
+
+::: {.light-content}
+![](figures/light/poverty_rate.png)
+:::
+::: {.dark-content}
+![](figures/dark/poverty_rate.png)
+:::
+
+::: {.caption-text}
+Census Bureau CPS ASEC, all persons. Official poverty threshold.
+:::
+
+The official poverty rate fell from 13.7 percent in 1996 to 11.1 percent in 2023 — a decline of 2.6 percentage points. By 2023, however, 36.8 million Americans were still below the poverty line. The 2024 provisional figure (10.2 percent) represents the lowest rate in the historical series.
+
+The poverty rate is sensitive to economic cycles (peaks in recessions, falls in expansions) and is affected by policy changes not fully captured in the official measure. The Supplemental Poverty Measure — which accounts for government benefits and in-kind assistance — typically shows a more favorable picture than the official rate and is not shown here.
+
+The state comparison (SAIPE) shows geographic divergence: several states saw poverty increase between 1996 and 2023.
+
+::: {.light-content}
+![](figures/light/saipe_poverty_change.png)
+:::
+::: {.dark-content}
+![](figures/dark/saipe_poverty_change.png)
+:::
+
+::: {.caption-text}
+Census Bureau SAIPE model-based estimates, 1996 and 2023. SAIPE 1996 estimates are benchmarked to the 1990 decennial census and carry higher uncertainty than more recent ACS-era estimates.
+:::
+
+---
+
+## Education
+
+::: {.light-content}
+![](figures/light/education_attainment.png)
+:::
+::: {.dark-content}
+![](figures/dark/education_attainment.png)
+:::
+
+::: {.caption-text}
+Census Bureau CPS, historical table hst_attain01. Share of adults 25+ with at least a bachelor's degree.
+:::
+
+Bachelor's degree attainment has risen consistently since 1947. The 1996 value of 23.6 percent and the 2024 value of 38.6 percent span a 15 percentage-point increase. This series is comparable post-1991 (a methodology revision that year makes pre-1992 data not directly comparable with post-1991 data for some breakdowns, but the overall trend is consistent).
+
+A 2023 ACS estimate of 36.2 percent for BA+ attainment differs slightly from the 2023 CPS figure (37.7 percent) because the two surveys use different sampling and interview methods. Both are used in this project: CPS for the national historical trend, ACS for state comparisons.
+
+---
+
+## Income Inequality
+
+::: {.light-content}
+![](figures/light/income_inequality.png)
+:::
+::: {.dark-content}
+![](figures/dark/income_inequality.png)
+:::
+
+::: {.caption-text}
+Census Bureau P60-282, Table A-5. Equivalence-adjusted income shares, 1967–2023.
+:::
+
+The top quintile's share of equivalence-adjusted income rose from 47.9 percent in 1996 to 50.4 percent in 2023 — a 2.5 percentage-point increase. The bottom quintile's share fell from 4.0 to 3.5 percent. The 90/10 ratio (the income at the 90th percentile relative to the 10th) rose from 8.76 to 10.22.
+
+These are equivalence-adjusted figures from P60-282 — they adjust for household size, which matters because household composition has changed over time. The pattern is consistent: a steady widening of income inequality that began well before 1996 and continued through the period. The magnitude is real but not dramatic in percentage-point terms; the cumulative effect over decades is more significant than any single year's change.
+
+Do not conflate household income inequality (shown here) with individual earnings inequality or family wealth concentration (shown in the SCF net worth chart), which reveal more extreme divergence.
+
+---
+
+## Housing Affordability
+
+The absence of a 1996 baseline for state-level housing cost burden is a genuine analytical limitation. The ACS housing variables (B25070 for renters, B25091 for owners) begin in 2005. No equivalent state-level data exists for 1996.
+
+What the 2005–2023 ACS trend does show: renter cost burden has not improved. It rose sharply during the 2008 housing crisis and never fully recovered even as incomes rose.
+
+### Renters
+
+::: {.light-content}
+![](figures/light/renter_burden_map.png)
+:::
+::: {.dark-content}
+![](figures/dark/renter_burden_map.png)
+:::
+
+::: {.caption-text}
+ACS 1-year, table B25070. Renters paying 30%+ of gross income on housing, 2023.
+:::
+
+Nationally, 48.1 percent of renters were cost-burdened in 2023. The range across states runs from about 43 percent (Wyoming, South Dakota) to over 56 percent (California, New York, Florida). There is no state where the majority of renters are comfortably housed by this measure.
+
+The relationship between state income levels and housing affordability is not straightforward:
+
+::: {.light-content}
+![](figures/light/income_housing_scatter.png)
+:::
+::: {.dark-content}
+![](figures/dark/income_housing_scatter.png)
+:::
+
+::: {.caption-text}
+ACS 1-year estimates, 2023. Each point is a state. Dotted lines indicate approximate national averages.
+:::
+
+Higher-income states are not reliably more affordable. California and New York have high median incomes and high cost burden simultaneously. Some lower-income states in the South and Midwest show slightly lower burden rates. The correlation between state income and housing affordability is weak — housing markets respond to local supply constraints and demand pressure more than to aggregate income levels.
+
+---
+
+## Well-Being and Trust
+
+### Happiness
+
+::: {.light-content}
+![](figures/light/happiness_trust.png)
+:::
+::: {.dark-content}
+![](figures/dark/happiness_trust.png)
+:::
+
+::: {.caption-text}
+NORC General Social Survey. WTSSALL for 1972–2018; WTSSPS for 2021–2024.
+:::
+
+The GSS HAPPY variable records whether respondents describe themselves as "very happy" (1), "pretty happy" (2), or "not too happy" (3). The percentage who responded 1 or 2 — the "happy" share — is plotted here.
+
+**Pre-2021 findings** (using WTSSALL weights throughout): The share who reported being happy declined from 89.5 percent in 1996 to 87.1 percent in 2018. This 2.4 percentage-point decline over 22 years is real, consistent, and unaffected by the 2021 redesign. The decline in the "very happy" subcategory (from 32.1% to 31.0%) is smaller than the total happy share suggests.
+
+**2021–2024** (WTSSPS weights): The 2021 redesign introduced panel sampling alongside the cross-sectional design, changed the weighting scheme, and may have altered how respondents interpret and answer questions. The apparent drop from 87.1 percent (2018) to 76.2 percent (2021) is partly — perhaps substantially — a measurement artifact. The 2022 (79.7%) and 2024 (79.6%) values are more stable. The post-2021 series should not be treated as continuous with the pre-2021 series without explicit acknowledgment of the break.
+
+### Social Trust
+
+The GSS TRUST variable ("do you think most people would try to take advantage of you, or would they try to be fair?") shows the fraction saying "most people can be trusted."
+
+The long-term decline in social trust is one of the more robust findings in American social science: from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. Unlike happiness, the trust series extends back to 1972 and shows a half-century of consistent decline. The same GSS redesign caveats apply for 2021 onwards; the pre-2021 trend (1972–2018: 46.3% to 31.8%) is not ambiguous.
+
+No single-cause explanation for the trust decline is established by this data. The trend predates social media, predates the most recent rise in polarization, and has continued across different economic conditions and political administrations.
+
+---
+
+## Geographic Patterns
+
+### State Life Expectancy
+
+::: {.light-content}
+![](figures/light/state_life_exp_map.png)
+:::
+::: {.dark-content}
+![](figures/dark/state_life_exp_map.png)
+:::
+
+::: {.caption-text}
+NCHS NVSR 74-12, 2022. Life expectancy at birth, both sexes.
+:::
+
+The 2022 state life expectancy snapshot reveals a 7.75-year gap between the highest (Hawaii, 79.95 years) and lowest (West Virginia, 72.20 years) states. The Deep South, Appalachia, and parts of the rural Midwest show consistently lower life expectancy than the coasts and Upper Midwest. This is a cross-sectional snapshot, not a trend comparison; 1996 state life tables are not available from this data source.
+
+The geographic gap in life expectancy is comparable in magnitude to the full national improvement over the past three decades, suggesting that *where* you live in the United States predicts your expected lifespan as much as *when*.
+
+### State Income
+
+::: {.light-content}
+![](figures/light/state_income_map.png)
+:::
+::: {.dark-content}
+![](figures/dark/state_income_map.png)
+:::
+
+::: {.caption-text}
+ACS 1-year, table B19013, 2023. Median household income.
+:::
+
+State median household incomes in 2023 ranged from $58,700 (Arkansas) to $95,521 (California), with Maryland, New Jersey, and Massachusetts also above $90,000. The Deep South, Appalachia, and parts of the rural Midwest show the lowest incomes. This pattern has been consistent since the ACS began in 2005, with absolute dollar levels rising across all states.
+
+The SAIPE state comparison (1996 vs. 2023) shows that income grew everywhere, but the percentage increase ranged from 98 percent (Alaska) to 203 percent (DC) in nominal terms — substantial variation even before accounting for inflation differences across regions.

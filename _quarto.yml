@@ -1,0 +1,63 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - reports/overview.qmd
+    - reports/analysis.qmd
+    - reports/methods.qmd
+    - reports/data.qmd
+  resources:
+    - reports/scripts/site.js
+
+website:
+  title: "Life Was Better Back When Things Were Worse"
+  description: "An evidence-based investigation of American life: 1996 versus today."
+  site-url: "https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/"
+  open-graph: true
+  back-to-top-navigation: true
+  navbar:
+    left:
+      - href: reports/overview.qmd
+        text: "Overview"
+      - href: reports/analysis.qmd
+        text: "Analysis"
+      - href: reports/methods.qmd
+        text: "Methods"
+      - href: reports/data.qmd
+        text: "Data"
+    right:
+      - icon: github
+        href: https://github.com/johbry17/Life-Was-Better-Back-When-Things-Were-Worse
+  page-footer:
+    center: "© <span id='copyright-year'>2027</span> Bryan C. Johns"
+    right:
+      - text: Portfolio
+        href: https://informedwanderer.com
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/b-johns/
+      - text: GitHub
+        href: https://github.com/johbry17
+
+format:
+  html:
+    author-meta: "Bryan C. Johns"
+    theme: 
+      light: [cosmo, themes/archipelago-light.scss]
+      dark: [darkly, themes/archipelago-dark.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    # df-print: kable
+    code-fold: true
+    code-tools: false
+    smooth-scroll: true
+    include-after-body: # site.js for copyright year & back-to-top smooth scroll
+      - text: |
+          <script src="scripts/site.js"></script>
+
+execute:
+  warning: false
+  message: false
+
+# editor: source

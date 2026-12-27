@@ -1,14 +1,16 @@
-# Life Was Better Back When Things Were Worse
+﻿# Life Was Better Back When Things Were Worse
 
-**Was life actually better for the average American 30 years ago, or is nostalgia distorting our perception of the past?**
+**Was American life objectively better around 1996, or does nostalgia distort our perception of the past?**
 
-This project investigates changes in American living standards, quality of life, economic security, and geographic inequality through historical comparisons — approximately 1995/1996 versus 2023/2024. The objective is not to prove that life was better or worse in either period: it is to discover what has improved, what has deteriorated, what has remained unchanged, and who has benefited.
+This project investigates twelve indicators of American living standards, health, safety, economic security, and wellbeing — comparing the mid-1990s baseline with the most recently available data. The objective is not to prove that life was better or worse in either period: it is to discover what has genuinely improved, what has deteriorated, what has remained mixed, and where national averages conceal the lived diversity of American experience.
+
+**[Read the full publication →](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/)**
 
 ---
 
-## Indicators and Key Findings
+## Key Findings
 
-### Improvements (things that got better)
+### What improved
 
 | Indicator | 1996 | Recent | Change |
 |-----------|------|--------|--------|
@@ -17,55 +19,127 @@ This project investigates changes in American living standards, quality of life,
 | Traffic fatalities (per VMT) | 1.69/100M | 1.37/100M (2022) | −19% |
 | Life expectancy | 76.1 yrs | 78.4 yrs (2023) | +2.3 yrs |
 | Infant mortality | 7.3/1,000 | 5.6/1,000 (2022) | −23% |
-| Real median HH income (CPS) | ~$47K | $80,610 (2023) | +71% |
-| Family net worth (median, real) | $122K (1995) | $216K (2025) | +77% |
-| Bachelor's degree rate | 23.6% | 38.6% (2024) | +63% |
+| Bachelor's degree rate | 23.6% | 38.6% (2024) | +15 pp |
 | Poverty rate | 13.7% | 11.1% (2023) | −2.6 pp |
+| Family net worth (median, real) | $122K (1995) | $216K (2025) | +77% |
 
-### Deteriorations (things that got worse)
+### What deteriorated or remained mixed
 
 | Indicator | 1996 | Recent | Change |
 |-----------|------|--------|--------|
-| % Reporting happy (GSS) | 89.5% | 79.7% (2022)* | −10 pts* |
-| Social trust (GSS) | 33.6% | 24.8% (2024) | −9 pts |
-| Income inequality (90/10 ratio) | 8.76 | 10.22 (2023) | Worse |
+| % Reporting happy (GSS, pre-2021) | 89.5% | 87.1% (2018) | −2.4 pp |
+| % Reporting happy (GSS, post-redesign) | — | 79.6% (2024) | * |
+| Social trust (GSS) | 33.6% | 24.8% (2024) | −9 pp |
 | Top quintile income share | 47.9% | 50.4% (2023) | +2.5 pp |
+| Renter housing cost burden | — | 48% (2023) | No 1996 baseline |
 
-\* 2021+ GSS uses a redesigned methodology; some decline may reflect the method change. Pre-redesign shows 89.5% (1996) → 87.1% (2018).
+\* The 2021 GSS introduced a major methodological redesign; the post-2021 series is not directly comparable to pre-2021. See Methods.
+
+**The central paradox:** Material conditions improved substantially by almost every standard measure. Yet Americans report being less happy and trusting each other less. That gap is itself a central finding.
 
 ---
 
-## Directory Structure
+## Selected Figures
+
+### Violent victimization fell 65 percent — the most dramatic improvement
+
+![Violent crime rate fell from 64.7 to 22.5 per 1,000 between 1996 and 2023](reports/figures/light/violent_crime_ncvs.png)
+
+### Happiness and social trust declined while material conditions improved
+
+![GSS happiness and social trust have declined since 1996](reports/figures/light/happiness_trust.png)
+
+### Nearly half of all renters are cost-burdened, in every state
+
+![Renter cost burden map 2023](reports/figures/light/renter_burden_map.png)
+
+### Life expectancy rose — then COVID erased a decade of progress
+
+![Life expectancy at birth 1960-2023](reports/figures/light/life_expectancy.png)
+
+### Income and housing: higher incomes don't guarantee affordability
+
+![State income vs renter burden scatter](reports/figures/light/income_housing_scatter.png)
+
+---
+
+## Publication Pages
+
+| Page | Description |
+|------|-------------|
+| [Overview](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/reports/overview.html) | Accessible narrative — the central story and argument |
+| [Analysis](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/reports/analysis.html) | Detailed evidence, all visualizations, indicator-by-indicator findings |
+| [Data](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/reports/data.html) | Sources, variable definitions, coverage, and known limitations |
+| [Methods](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/reports/methods.html) | Research design, analytical decisions, reproducibility |
+
+---
+
+## Data Sources
+
+| Indicator | Source | Table / Dataset |
+|-----------|--------|-----------------|
+| National household income | Census Bureau CPS ASEC | H-05, All Races |
+| State household income | Census Bureau ACS | B19013 |
+| State income, 1996 | Census Bureau SAIPE | est96us |
+| Housing cost burden | Census Bureau ACS | B25070 (renters), B25091 (owners) |
+| Life expectancy (national) | CDC/NCHS | NVSR 74-06 and prior volumes |
+| Life expectancy (state, 2022) | CDC/NCHS | NVSR 74-12 |
+| Violent victimization | BJS NCVS | cv23at01 |
+| Homicide rate | FBI UCR | 1996 annual report; 2019 T1 |
+| Traffic fatalities | NHTSA | Published annual values |
+| Educational attainment | Census Bureau CPS | hst_attain01 |
+| State education | Census Bureau ACS | B15003 |
+| Happiness, social trust | NORC General Social Survey | HAPPY, TRUST variables |
+| Poverty rate | Census Bureau CPS ASEC | hstpov2 |
+| State poverty | Census Bureau SAIPE | est96us / est23us |
+| Income inequality | Census Bureau P60-282 | Table A-5 |
+| Family net worth | Federal Reserve SCF | Table 4, real 2025$ |
+| Infant mortality | NCHS | HUS 2020–21; NCHS data briefs |
+
+---
+
+## Repository Structure
 
 ```
 ├── data/
-│   ├── raw/              # Original source files (not committed; reproduced by scripts)
-│   │   ├── income/       # CPS income tables, SAIPE, SCF, P60-282
-│   │   ├── housing/      # ACS housing cost burden (requires API key)
-│   │   ├── health/       # NCHS life expectancy tables, state life tables
-│   │   ├── safety/       # BJS NCVS tables, FBI UCR files
-│   │   ├── education/    # CPS education attainment tables
+│   ├── raw/              # Original source files (not committed)
+│   │   ├── income/       # CPS, SAIPE, SCF, P60-282
+│   │   ├── housing/      # ACS housing cost burden
+│   │   ├── health/       # NCHS life expectancy, state life tables
+│   │   ├── safety/       # BJS NCVS, FBI UCR
+│   │   ├── education/    # CPS education attainment
 │   │   ├── wellbeing/    # GSS Stata cumulative file
-│   │   └── geography/    # Census TIGER/Line state boundaries
-│   ├── processed/        # Cleaned datasets (committed)
-│   ├── reference/        # FIPS crosswalk, lookup tables
-│   └── metadata/         # Data inventory, indicator registry, acquisition manifest
+│   │   └── geography/    # Census TIGER/Line shapefiles
+│   ├── processed/        # Cleaned datasets (committed; 19 files)
+│   ├── reference/        # FIPS crosswalk
+│   └── metadata/         # Data inventory, indicators, acquisition manifest
 ├── scripts/
-│   ├── acquisition/      # Reproducible download scripts (one per indicator)
+│   ├── acquisition/      # Reproducible download scripts
 │   ├── processing/       # Transform raw → processed
-│   ├── validation/       # Data quality checks
 │   └── utilities/        # Shared functions
-├── analysis/             # Quarto notebooks, visualization
-├── research/             # Research proposal, architecture, validation report
-├── reports/              # Final outputs
-├── requirements.txt
-├── .env.example          # API key template
-└── _quarto.yml
+├── analysis/
+│   └── create_figures.py # Generate all PNG figures (light and dark)
+├── reports/
+│   ├── overview.qmd      # Main narrative publication page
+│   ├── analysis.qmd      # Detailed evidence and visualizations
+│   ├── data.qmd          # Sources and variable definitions
+│   ├── methods.qmd       # Research design and reproducibility
+│   ├── figures/          # Pre-generated PNGs (light/ and dark/)
+│   ├── themes/           # Archipelago SCSS themes
+│   └── scripts/site.js
+├── research/
+│   ├── research_proposal.md
+│   ├── scope_decision_memo.md
+│   ├── architecture.md
+│   └── validation_report.md
+├── docs/                 # Rendered Quarto site (GitHub Pages)
+├── _quarto.yml
+└── requirements.txt
 ```
 
 ---
 
-## Setup
+## Setup and Reproduction
 
 ### 1. Install dependencies
 
@@ -73,111 +147,75 @@ This project investigates changes in American living standards, quality of life,
 pip install -r requirements.txt
 ```
 
-### 2. Configure API keys
+Requires Python 3.x. Key packages: pandas, geopandas, plotly, kaleido, requests, openpyxl.
 
-A free Census Bureau API key is needed for ACS state-level data (income, housing, education by state).
+### 2. Configure API key (for ACS state data)
 
 ```bash
 cp .env.example .env
-# Edit .env and add: CENSUS_API_KEY=your_key_here
+# Edit .env: CENSUS_API_KEY=your_key_here
 ```
 
 Register at: https://api.census.gov/data/key_signup.html
 
-### 3. Download source data
+### 3. Download raw data
 
 ```bash
-# Download all sources (skips existing files)
 python scripts/acquisition/acquire_all.py
-
-# Or download individual indicators:
-python scripts/acquisition/acquire_income.py
-python scripts/acquisition/acquire_health.py
-python scripts/acquisition/acquire_safety.py
-python scripts/acquisition/acquire_education.py
-python scripts/acquisition/acquire_wellbeing.py
-python scripts/acquisition/acquire_geography.py
 ```
 
-**Note:** FBI UCR files require `curl` (Python `requests` returns 403 from fbi.gov). The acquisition scripts handle this automatically via `subprocess.run(["curl", ...])`.
+Skips existing files. FBI UCR downloads use `curl` automatically. The GSS zip (~650 MB) downloads from NORC.
 
-### 4. Build processed datasets
+### 4. Process datasets
 
 ```bash
-python scripts/processing/extract_gss_happiness.py   # ~2 min (reads 598MB GSS file)
-python scripts/processing/process_geography.py       # converts TIGER shapefile to GeoPackage
+python scripts/processing/process_income_national.py
+python scripts/processing/extract_gss_happiness.py   # ~2 min
+python scripts/processing/process_geography.py
 ```
 
----
+### 5. Generate figures
 
-## Processed Datasets
+```bash
+python analysis/create_figures.py
+```
 
-| File | Description |
-|------|-------------|
-| `national_life_expectancy_1900_2023.csv` | National life expectancy at birth (by sex), 1900–2023, including COVID arc |
-| `state_life_expectancy_2022.csv` | State life expectancy at birth, 2022 (all 50 states + DC) |
-| `ncvs_violent_victimization_1993_2023.csv` | NCVS violent victimization rate/1,000 with 95% CI, 1993–2023 |
-| `education_attainment_national_1947_2025.csv` | National BA+ attainment rate for population 25+, 1947–2025 |
-| `gss_happiness_national_1972_2024.csv` | GSS % "happy" (very + pretty) with sample sizes, 1972–2024 |
-| `gss_social_trust_national_1972_2024.csv` | GSS % "can trust most people", 1972–2024 |
-| `poverty_rate_national_1959_2025.csv` | CPS official poverty rate, all persons, 1959–2025 |
-| `income_inequality_quintiles_1967_2023.csv` | Equivalence-adjusted income quintile shares + 90/10 ratio, 1967–2023 |
-| `scf_family_net_worth_1989_2025.csv` | Median and mean family net worth, real 2025 dollars, 1989–2025 (triennial) |
-| `acs_state_income_2005_2024.csv` | ACS state median HH income with MOE, 2005–2024 |
-| `acs_state_renter_burden_2005_2024.csv` | ACS state renter housing cost burden 30%+ and 50%+, 2005–2024 |
-| `acs_state_owner_burden_2005_2024.csv` | ACS state owner housing cost burden 30%+, 2005–2024 |
-| `acs_state_education_2008_2024.csv` | ACS state BA+ attainment rate with MOE, 2008–2024 |
-| `saipe_state_comparison_1996_2023.csv` | State poverty rate + median income comparison, SAIPE 1996 vs. 2023 |
-| `homicide_rate_national_1996_2019.csv` | UCR murder/non-negligent manslaughter rate/100k, 1996–2019 |
-| `infant_mortality_national_1950_2022.csv` | Infant mortality rate/1,000 live births, 1950–2022 |
-| `traffic_fatalities_national_1975_2023.csv` | Traffic fatalities and per-VMT rate, 1975–2023 |
-| `states_2024.gpkg` | State boundaries (GeoPackage, EPSG:4269) |
-| `state_fips_reference.csv` | State FIPS / abbreviation / name crosswalk |
+Outputs 32 PNG files (16 charts × 2 color modes) to `reports/figures/`.
 
----
+### 6. Render site
 
-## Research Documentation
-
-| Document | Description |
-|----------|-------------|
-| `research/scope_decision_memo.md` | Phase 2 scope decisions, what improved/deteriorated, final indicator set |
-| `research/research_proposal.md` | Comprehensive data feasibility assessment and source verification |
-| `research/architecture.md` | Data model, storage organization, extensibility design |
-| `research/validation_report.md` | Acquisition results, year coverage, known limitations, outstanding requirements |
-| `data/metadata/indicators.csv` | Indicator registry — 13 indicators with definitions, sources, comparison years |
-| `data/metadata/data_inventory.csv` | Complete dataset inventory — 28 entries with acquisition status |
-| `data/metadata/acquisition_manifest.csv` | All 112 raw files (path, size, MD5, date) |
-
----
-
-## Data Sources
-
-| Indicator | Source | Table/Dataset |
-|-----------|--------|---------------|
-| Income | Census Bureau CPS ASEC | H-05 (national), H-08 (state), ACS B19013 |
-| Income (state, 1996) | Census Bureau SAIPE | est96us.dat model-based estimates |
-| Housing | Census Bureau ACS | B25070 (renters), B25091 (owners) |
-| Life expectancy | CDC/NCHS | NVSR 74-06 (2023 national), NVSR 74-12 (2022 state) |
-| Violent crime | BJS NCVS + FBI UCR | cv23at01 (national 1993-2023), UCR Table 5 (state 2019) |
-| Education | Census Bureau CPS | hst_attain01 (national 1947-2025), ACS B15003 (state) |
-| Well-being | NORC General Social Survey | HAPPY variable, 1972–2024 |
-| Geography | Census Bureau TIGER/Line | tl_2024_us_state.zip |
-| Wealth (extension) | Federal Reserve SCF | scf2022 public nominal historical |
+```bash
+quarto render
+```
 
 ---
 
 ## Known Limitations
 
-- **Housing (state, historical):** No state-level housing cost burden data for 1995/1996. ACS starts 2005. AHS 1995 is national only, pre-1997 tables are PDF-only.
-- **Life expectancy (state, 1996):** NCHS state life tables available from 2018 only. Historical state comparison requires CDC WONDER mortality data construction.
-- **Well-being (state):** GSS state geocodes are restricted data; state-level happiness not available.
-- **Violent crime (2021+):** FBI transitioned to NIBRS in 2021; not comparable to historical UCR data. Use 2019 as the modern UCR benchmark.
-- **Income (1996 state):** SAIPE model-based estimates; benchmarked to 1990 decennial census. Higher uncertainty than ACS-era estimates.
-
-See `research/validation_report.md` for the complete gap analysis and `research/research_proposal.md` for methodological details.
+- **Housing 1996 baseline:** No state-level ACS housing cost burden data before 2005. The housing analysis uses the 2005–2023 ACS trend only.
+- **Life expectancy (state, historical):** NCHS state life tables available from 2018. No 1996 state comparison.
+- **UCR post-2019:** FBI's NIBRS transition creates a counting discontinuity. UCR analysis ends at 2019.
+- **GSS 2021 redesign:** Panel design and new weight variable create a statistical break. Pre- and post-2021 happiness/trust values are not directly comparable.
+- **SAIPE 1996 uncertainty:** Model-based estimates benchmarked to the 1990 census carry higher uncertainty than post-2005 estimates.
+- **State violent crime (1996):** UCR 1996 state data is PDF-only and was not extracted. UCR 2019 state table is available.
+- **Deferred indicators:** Working hours (BLS blocked), healthcare costs (MEPS inaccessible), intergenerational mobility (different analytical frame).
 
 ---
 
-## Technical Stack
+## Tools and Technologies
 
-Python · Pandas · GeoPandas · Plotly · Quarto
+Python · Pandas · GeoPandas · Plotly · Kaleido · Quarto · SCSS
+
+---
+
+## License
+
+Original written content, documentation, and visualizations: [CC BY 4.0](LICENSE.md)  
+Source code: [MIT License](LICENSE-CODE.md)
+
+Third-party data are subject to their respective licenses. The General Social Survey data are courtesy of NORC at the University of Chicago and are not included in this repository.
+
+## Author
+
+Bryan Johns, January 2027  
+[bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)

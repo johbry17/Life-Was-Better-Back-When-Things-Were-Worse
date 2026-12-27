@@ -1,0 +1,128 @@
+﻿---
+title: "Data"
+subtitle: "Sources, variables, coverage, and known limitations"
+---
+
+## Principal Data Sources
+
+| Indicator | Source | Table / Dataset | Years | Geography |
+|-----------|--------|-----------------|-------|-----------|
+| Median household income (national) | Census Bureau CPS ASEC | H-05, All Races | 1967–2025 | National |
+| Median household income (state) | Census Bureau ACS 1-year | B19013 | 2005–2024 | State |
+| State income comparison | Census Bureau SAIPE | est96us / est23us | 1996, 2023 | State |
+| Renter housing cost burden | Census Bureau ACS 1-year | B25070 | 2005–2024 | State |
+| Owner housing cost burden | Census Bureau ACS 1-year | B25091 | 2005–2024 | State |
+| Life expectancy (national) | CDC/NCHS | NVSR 74-06 (2023), + prior volumes | 1900–2023 | National |
+| Life expectancy (state, 2022) | CDC/NCHS | NVSR 74-12 | 2022 | State |
+| Violent victimization | BJS NCVS | cv23at01 | 1993–2023 | National |
+| Homicide rate | FBI UCR | 1996 annual report; UCR 2019 T1 | 1996–2019 | National |
+| Traffic fatalities | NHTSA | Published NHTSA values | 1975–2023 | National |
+| Educational attainment (national) | Census Bureau CPS | hst_attain01 | 1947–2025 | National |
+| Educational attainment (state) | Census Bureau ACS 1-year | B15003 | 2008–2024 | State |
+| Happiness | NORC GSS | HAPPY, cumulative file gss7224_r3a | 1972–2024 | National |
+| Social trust | NORC GSS | TRUST, cumulative file gss7224_r3a | 1972–2024 | National |
+| Poverty rate (national) | Census Bureau CPS ASEC | hstpov2, all persons | 1959–2025 | National |
+| State poverty comparison | Census Bureau SAIPE | est96us / est23us | 1996, 2023 | State |
+| Income inequality | Census Bureau P60-282 | Table A-5 | 1967–2023 | National |
+| Family net worth | Federal Reserve SCF | Table 4, real 2025$ | 1989–2025 | National |
+| Infant mortality | NCHS | HUS 2020–21; NCHS data briefs | 1950–2022 | National |
+| State boundaries | Census TIGER/Line | tl_2024_us_state | 2024 | State |
+
+## Variable Definitions
+
+### Income
+
+**CPS median household income (H-05):** Money income of all persons in a household, including wages, salaries, business income, transfer payments, and investment income. Does not include in-kind benefits or imputed rent. Reference year for the 2023 survey is calendar year 2023 (collected March 2024). Inflation adjustment uses C-CPI-U for 2000+ and R-CPI-U-RS for pre-2000, expressed in 2025 dollars.
+
+**ACS median household income (B19013):** Income in the 12 months preceding the interview, throughout the survey year. ACS and CPS income estimates for the same year differ due to reference period, collection methodology, and sample design. For 2023: ACS national = $77,719; CPS = $80,610. Use CPS for the national historical trend, ACS for state comparisons.
+
+**SAIPE income:** Model-based estimates combining ACS, administrative tax records, and Census data. 1996 SAIPE estimates are benchmarked to the 1990 decennial census and carry higher uncertainty than post-2005 ACS-based estimates. Use for 1996–2023 state comparison only; not interchangeable with ACS or CPS.
+
+### Housing Cost Burden
+
+**Renter cost burden (B25070):** Households where gross rent (rent + utilities) equals 30% or more of gross household income. "Not computed" observations (income not reported or zero) are excluded from the denominator — the rates reflect only households with reported income. Severe burden (50%+) is also available.
+
+**Owner cost burden (B25091):** Monthly housing costs (mortgage/rent, taxes, insurance, utilities) as a share of household income. Covers both mortgage holders and non-mortgage owners. The 30%+ threshold is applied consistently.
+
+### Life Expectancy
+
+**National (NVSR):** Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female). The 2022 female life expectancy for the national series is not available from the NVSR 74-02 table structure used here.
+
+**State (NVSR 74-12):** 2022 snapshot only. NCHS state life tables are available from 2018. Historical state comparison would require CDC WONDER age-specific mortality data construction and is beyond the scope of this project.
+
+### Violent Victimization
+
+**NCVS rate:** Violent victimization per 1,000 persons age 12+. Violent crime includes rape/sexual assault, robbery, aggravated assault, and simple assault. The survey interviews household members about criminal incidents in the preceding 6 months, capturing both reported and unreported crimes.
+
+**2006 methodological change:** In 2006, the NCVS redesigned its screener questions, resulting in a measured discontinuity. The long-term downward trend is not explained by this change.
+
+**UCR homicide:** Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value ($7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.
+
+### Education
+
+**CPS attainment (hst_attain01):** Share of adults age 25+ with at least a bachelor's degree. Post-1991 methodology (1992+) is comparable with current data; the 1991 revision introduced redesigned questionnaire categories.
+
+**ACS B15003:** Counts by detailed educational attainment level. BA+ calculated as the sum of B15003_022E (bachelor's), B15003_023E (master's), B15003_024E (professional), and B15003_025E (doctorate), divided by B15003_001E (total population 25+). Not available 2005–2007 in the ACS 1-year API.
+
+### Well-Being (GSS)
+
+**HAPPY:** Encoded 1 = "very happy," 2 = "pretty happy," 3 = "not too happy." "Pretty happy or very happy" is the standard summary measure.
+
+**TRUST:** "Generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people?" Encoded 1 = "can trust," 2 = "can't be too careful," 3 = "depends." The figure shown is the share responding "can trust."
+
+**Weight variables:** WTSSALL is populated for 1972–2018 and is used for all pre-2021 calculations. WTSSPS is populated for 2021–2024 and is used for post-2020 calculations. The switch corresponds to the GSS panel + cross-section redesign. The two weight series are not directly comparable. See [Methods](methods.qmd) for discussion of the discontinuity.
+
+### Income Inequality
+
+**P60-282 Table A-5:** Equivalence-adjusted income quintile shares and selected ratios. Equivalence adjustment divides household income by the square root of household size, producing a per-equivalent-adult measure that accounts for household composition changes over time. The 90/10 ratio is income at the 90th percentile divided by income at the 10th percentile.
+
+**Gini coefficient (not shown):** Money income Gini from P60-282 Table A-3 is 0.485 (2023). This is household money income unadjusted for size; it is not directly comparable to the equivalence-adjusted quintile shares.
+
+Do not combine household income inequality, individual earnings inequality (CPS ie2 Gini), and family wealth inequality (SCF) into a single composite measure. They measure different distributions of different units.
+
+### Family Net Worth (SCF)
+
+**SCF Table 4:** Median and mean family net worth in real 2025 dollars. "Family" in the SCF is a broader unit than the Census "household" — it includes financially interdependent persons living together. SCF triennial survey years: 1989, 1992, 1995, 1998, 2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025. Use 1995 as the nearest pre-1996 baseline.
+
+---
+
+## Coverage and Limitations
+
+| Limitation | Detail |
+|------------|--------|
+| Housing 1996 baseline | No state-level ACS housing data before 2005. AHS 1995 national renter burden (~25–27%) is from PDF tables and not extracted. |
+| State life expectancy, historical | NCHS state life tables available from 2018 only. 1996 state comparison would require CDC WONDER construction. |
+| UCR post-2019 | FBI's NIBRS transition in 2021 creates a counting discontinuity. Post-2019 UCR rates are not comparable with the historical SRS series. |
+| GSS 2021 redesign | Panel + cross-section design change and new weight variable (WTSSPS) create a statistical break. Post-2021 and pre-2021 happiness/trust values are not directly comparable. |
+| SAIPE 1996 uncertainty | SAIPE 1996 state estimates are model-based, benchmarked to the 1990 census, and have higher margins of error than post-2005 estimates. |
+| State violent crime | NCVS is national only. UCR 1996 state data is available only as a PDF; not extracted for this project. UCR 2019 state table is available. |
+| State happiness | GSS state geocodes are restricted access data. State-level GSS estimates are not available in this project. |
+| CPS vs. ACS income | CPS (national trend) and ACS (state comparison) are different surveys with different reference periods. Do not combine in a single trend chart. |
+
+## Processed Datasets
+
+All processed datasets are stored in `data/processed/` and committed to this repository.
+
+| File | Rows | Description |
+|------|------|-------------|
+| `national_income_1967_2025.csv` | 59 | National median HH income, real 2025$ |
+| `national_life_expectancy_1900_2023.csv` | 124 | National life expectancy by sex |
+| `state_life_expectancy_2022.csv` | 51 | State life expectancy, 2022 snapshot |
+| `ncvs_violent_victimization_1993_2023.csv` | 30 | NCVS rate with 95% CI |
+| `homicide_rate_national_1996_2019.csv` | 24 | UCR homicide rate |
+| `traffic_fatalities_national_1975_2023.csv` | 15 | NHTSA fatalities and VMT rate |
+| `education_attainment_national_1947_2025.csv` | 70 | CPS BA+ attainment rate |
+| `acs_state_education_2008_2024.csv` | 832 | ACS state BA+ attainment |
+| `gss_happiness_national_1972_2024.csv` | 35 | GSS % happy by year |
+| `gss_social_trust_national_1972_2024.csv` | 30 | GSS % trusting by year |
+| `poverty_rate_national_1959_2025.csv` | 66 | CPS official poverty rate |
+| `saipe_state_comparison_1996_2023.csv` | 52 | State poverty + income, 1996 vs. 2023 |
+| `income_inequality_quintiles_1967_2023.csv` | 57 | Equivalence-adj. income shares + 90/10 |
+| `scf_family_net_worth_1989_2025.csv` | 13 | SCF median/mean net worth |
+| `acs_state_income_2005_2024.csv` | 988 | ACS state median HH income |
+| `acs_state_renter_burden_2005_2024.csv` | 988 | ACS state renter cost burden |
+| `acs_state_owner_burden_2005_2024.csv` | 988 | ACS state owner cost burden |
+| `infant_mortality_national_1950_2022.csv` | 46 | NCHS infant mortality rate |
+| `states_2024.gpkg` | 51 | State boundaries (GeoPackage, EPSG:4269) |
+
+Raw source files are stored in `data/raw/` and are not committed. Run the acquisition scripts to reproduce them (see [Methods](methods.qmd)).

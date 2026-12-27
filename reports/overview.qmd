@@ -1,0 +1,143 @@
+﻿---
+title: "Life Was Better Back When Things Were Worse"
+subtitle: "Was American life objectively better around 1996? The data answer is complicated — and more interesting than the question."
+author: "Bryan Johns"
+date: "2027-01"
+---
+
+Consider 1996. Bill Clinton was midway through his second term. The internet existed but mostly in college computer labs. A new house in the suburbs cost somewhere around $150,000. And 64 out of every thousand Americans were victims of violent crime that year.
+
+That last number is the one worth holding onto.
+
+By 2023, the violent victimization rate had fallen to 22 per thousand — a decline of 65 percent. Homicide rates dropped by roughly a third. Traffic deaths per mile traveled fell by nearly a fifth. Life expectancy rose by more than two years. Infant mortality declined by nearly a quarter. Bachelor's degree attainment grew from 23.6 percent of the adult population to 38.6 percent.
+
+By most objective measures of safety and health, 1996 looks considerably worse than today.
+
+And yet. The share of Americans who describe themselves as happy declined from 89.5 percent to roughly 79 percent. Social trust — the fraction of people who say that "most people can be trusted" — has been falling for more than fifty years and now stands at its lowest recorded level. Housing costs have risen faster than incomes in much of the country. Wealth grew substantially, but it grew much faster at the top than at the middle.
+
+The data do not make a simple argument. The answer to "was life better back then?" turns out to depend entirely on what you mean by "better."
+
+---
+
+
+::: {.light-content}
+![At a glance: selected indicators since 1996. Teal bars are improvements; coral bars are deteriorations.](figures/light/scorecard.png){fig-alt="Horizontal bar chart showing percentage changes for 11 indicators since 1996. Safety, health, education, and income improved; happiness, trust, and inequality worsened."}
+:::
+::: {.dark-content}
+![At a glance: selected indicators since 1996. Teal bars are improvements; coral bars are deteriorations.](figures/dark/scorecard.png){fig-alt="Horizontal bar chart showing percentage changes for 11 indicators since 1996."}
+:::
+
+::: {.caption-text}
+Selected percentage changes since 1996. Units vary by indicator (% change, percentage points, or years). Family net worth: 1995–2025. Happiness: pre-2021 series only (89.5% → 87.1%). Traffic fatalities: per VMT. Life expectancy gain shown as years, not percent.
+:::
+## The safety revolution was real
+
+The decline in violent crime is probably the most dramatic, most defensible, and least appreciated improvement in American life over the past generation.
+
+::: {.light-content}
+![Violent victimization fell 65 percent between 1996 and 2023.](figures/light/violent_crime_ncvs.png){fig-alt="Line chart showing NCVS violent victimization rate per 1,000 falling from 64.7 in 1996 to 22.5 in 2023."}
+:::
+::: {.dark-content}
+![Violent victimization fell 65 percent between 1996 and 2023.](figures/dark/violent_crime_ncvs.png){fig-alt="Line chart showing NCVS violent victimization rate per 1,000 falling from 64.7 in 1996 to 22.5 in 2023."}
+:::
+
+::: {.caption-text}
+Source: Bureau of Justice Statistics, National Crime Victimization Survey. Rate per 1,000 persons age 12+. The 2006 methodological change revised how crimes are categorized but does not account for the magnitude of the decline. The COVID-era uptick partially reversed the long downward trend; victimization remains well below 1996 levels.
+:::
+
+The NCVS is not a police-report tally — it is a household survey that asks people directly about their experiences, including incidents they never reported to police. The 65 percent decline is not an artifact of changing reporting behavior or police practices. It reflects a genuine reduction in violence.
+
+Homicide rates (from FBI Uniform Crime Reports) fell from 7.4 per 100,000 in 1996 to 5.0 per 100,000 in 2019 — a 32 percent decline. Traffic fatalities per mile traveled dropped 19 percent between 1996 and 2022. These are not marginal improvements.
+
+---
+
+## Americans are living longer, and more infants are surviving
+
+Life expectancy at birth rose from 76.1 years in 1996 to 78.4 years in 2023 — a 2.3-year gain over 27 years.
+
+::: {.light-content}
+![Life expectancy rose 2.3 years from 1996 to 2023, with a sharp COVID-era interruption.](figures/light/life_expectancy.png){fig-alt="Line chart of US life expectancy at birth 1960-2023."}
+:::
+::: {.dark-content}
+![Life expectancy rose 2.3 years from 1996 to 2023, with a sharp COVID-era interruption.](figures/dark/life_expectancy.png){fig-alt="Line chart of US life expectancy at birth 1960-2023."}
+:::
+
+::: {.caption-text}
+Source: CDC/NCHS National Vital Statistics Reports. COVID-19 reduced life expectancy by nearly 2.5 years between 2019 and 2021. The 2023 figure represents substantial recovery.
+:::
+
+Infant mortality fell from 7.3 deaths per 1,000 live births in 1996 to 5.6 in 2022 — a 23 percent decline. These are among the clearest, most direct measures of health improvement that exist.
+
+---
+
+## More education, more income
+
+Educational attainment has risen substantially. In 1996, 23.6 percent of adults 25 and older held a bachelor's degree or higher. By 2024, that figure was 38.6 percent — an increase of 15 percentage points, representing tens of millions more Americans with college credentials.
+
+Real household income also grew. Adjusted for inflation using the Census Bureau's preferred chain-weighted measure, median household income rose from about $68,000 to $87,500 (in 2025 dollars) between 1996 and 2025 — a gain of roughly 29 percent over 29 years. In nominal terms, the increase appears larger: from $35,490 to $87,460. The choice of deflator matters more than is usually acknowledged.
+
+The gains were not equally distributed. Median family net worth grew 77 percent from 1995 to 2025 in real terms. Mean net worth grew 173 percent. Wealth concentrated at the top even as the middle rose. The official poverty rate declined from 13.7 to 11.1 percent, modest progress by any reckoning.
+
+---
+
+## The paradox: more progress, less happiness
+
+::: {.light-content}
+![Despite material gains, happiness and social trust have declined for decades.](figures/light/happiness_trust.png){fig-alt="Line chart showing GSS percent happy and social trust declining from 1972 to 2024."}
+:::
+::: {.dark-content}
+![Despite material gains, happiness and social trust have declined for decades.](figures/dark/happiness_trust.png){fig-alt="Line chart showing GSS percent happy and social trust declining from 1972 to 2024."}
+:::
+
+::: {.caption-text}
+Source: NORC General Social Survey. WTSSALL weight used for 1972–2018; WTSSPS for 2021–2024. The 2021 GSS introduced a major design change — panel sampling and new weighting — that creates a statistical discontinuity. Some of the apparent decline after 2018 may reflect this methodological change rather than a real shift in sentiment. The pre-2021 trend alone (89.5% → 87.1%) is directionally clear.
+:::
+
+The General Social Survey has asked Americans since 1972 whether they are "very happy," "pretty happy," or "not too happy." In 1996, 89.5 percent said they were very or pretty happy. By 2018 — the last pre-redesign year — that had fallen to 87.1 percent. Post-2021 surveys show roughly 79–80 percent; some of that additional decline likely reflects the survey's methodological redesign, but the direction is consistent across both series.
+
+Social trust has shown a more dramatic and less ambiguous decline. The fraction of Americans who say "most people can be trusted" fell from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. The country has been losing social trust for a half-century, without any clear turning point or recovery.
+
+What is striking about these findings is not simply that happiness and trust are down. It is that they declined *while* safety improved, health improved, incomes grew, and more people obtained college degrees. The conventional assumption — that material improvement produces wellbeing — does not appear to hold in this period of American history.
+
+---
+
+## Housing and geography: where progress stops
+
+Income may have grown, but in many American cities and regions, housing costs have grown faster.
+
+By 2023, 48 percent of all renters nationwide were spending 30 percent or more of their income on housing — the standard threshold for "cost-burdened." In many coastal states, the figure exceeds 55 percent. These numbers have no meaningful 1996 baseline at the state level (ACS housing data begins in 2005), but the ACS trend since 2005 shows little improvement.
+
+::: {.light-content}
+![In every state, nearly half of renters are cost-burdened.](figures/light/renter_burden_map.png){fig-alt="Choropleth map showing renter cost burden rates by state, 2023."}
+:::
+::: {.dark-content}
+![In every state, nearly half of renters are cost-burdened.](figures/dark/renter_burden_map.png){fig-alt="Choropleth map showing renter cost burden rates by state, 2023."}
+:::
+
+::: {.caption-text}
+Source: Census Bureau ACS 1-year estimates, table B25070. Share of renter households spending 30%+ of gross income on housing, 2023. No comparable state-level data exists for 1996.
+:::
+
+Geography matters broadly. Life expectancy in 2022 ranged from 72.2 years in West Virginia to nearly 80 years in Hawaii. State median household income in 2023 ranged from $58,700 in Arkansas to $95,500 in California. The experience of "American life" is not one experience.
+
+---
+
+## What the data cannot tell us
+
+This project does not answer why Americans are less happy and trusting than they were a generation ago. The data are not designed to establish causation between housing costs, political polarization, social media, economic insecurity, or any other candidate explanation and the decline in subjective wellbeing.
+
+There are plausible hypotheses — inequality widens the subjective distance between people even as average incomes rise; housing insecurity concentrates anxiety even as aggregate wealth grows; a faster-changing world produces stress even as it creates opportunity. But these are interpretations, not findings from this dataset.
+
+---
+
+## The verdict
+
+The title of this project was always a provocation. The evidence says life was not better across the board in 1996. By the most direct measures of physical safety and health, it was considerably worse.
+
+But the evidence also says that the past thirty years of genuine progress on crime, longevity, education, and income have not produced a population that feels more secure, more trusting, or more content. That gap between what can be measured and what can be felt is itself the central finding.
+
+It is possible to live in a country where crime has fallen dramatically, where most children born today will outlive their grandparents by years, where more people than ever hold a college degree — and still feel that something has been lost. The data can document that tension. It cannot resolve it.
+
+---
+
+*All findings are traceable to publicly available data. See the [Analysis](analysis.qmd) page for detailed evidence and visualizations, the [Data](data.qmd) page for sources and definitions, and the [Methods](methods.qmd) page for research design and analytical decisions.*

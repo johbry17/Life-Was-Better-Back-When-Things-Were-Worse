@@ -1,10 +1,13 @@
 """
-Process all preliminary standardized datasets for Life Was Better project.
+Process all standardized datasets for Life Was Better project.
 
 Runs all processing scripts in order. Safe to re-run.
 
 Usage:
   python scripts/processing/process_all.py
+
+Note: extract_gss_happiness.py takes ~2 minutes (reads 598MB GSS file).
+The GSS zip and all raw data must be downloaded first via scripts/acquisition/.
 """
 
 import subprocess, sys
@@ -13,10 +16,9 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parent
 
 SCRIPTS = [
-    ("extract_gss_happiness.py", "Extract GSS happiness and social trust (~2 min)"),
-    ("process_geography.py", "Convert TIGER/Line shapefile to GeoPackage"),
-    ("process_life_expectancy.py", "Build national and state life expectancy CSVs"),
-    ("process_acs.py", "Process ACS income, housing, education into clean tables"),
+    ("process_income_national.py",  "Extract CPS H-05 national income trend"),
+    ("extract_gss_happiness.py",    "Extract GSS happiness and social trust (~2 min)"),
+    ("process_geography.py",        "Convert TIGER/Line shapefile to GeoPackage"),
 ]
 
 
