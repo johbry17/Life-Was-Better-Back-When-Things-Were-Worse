@@ -14,13 +14,18 @@ subtitle: "Sources, variables, coverage, and known limitations"
 | Owner housing cost burden | Census Bureau ACS 1-year | B25091 | 2005–2024 | State |
 | Life expectancy (national) | CDC/NCHS | NVSR 74-06 (2023), + prior volumes | 1900–2023 | National |
 | Life expectancy (state, 2022) | CDC/NCHS | NVSR 74-12 | 2022 | State |
+| Life expectancy (state, historical) | US Mortality Database (USMDB) | USMDB_e0.xlsx | 1991–2022 | State |
+| Drug overdose deaths | CDC WONDER | Multiple Cause of Death | 1999–2025 | National |
+| Suicide deaths | CDC WONDER | Multiple Cause of Death | 1999–2025 | National |
 | Violent victimization | BJS NCVS | cv23at01 | 1993–2023 | National |
 | Homicide rate | FBI UCR | 1996 annual report; UCR 2019 T1 | 1996–2019 | National |
 | Traffic fatalities | NHTSA | Published NHTSA values | 1975–2023 | National |
 | Educational attainment (national) | Census Bureau CPS | hst_attain01 | 1947–2025 | National |
 | Educational attainment (state) | Census Bureau ACS 1-year | B15003 | 2008–2024 | State |
+| Food security | IPUMS CPS Food Security Supplement | FSSTATUS variable | 1998–2024 | National |
 | Happiness | NORC GSS | HAPPY, cumulative file gss7224_r3a | 1972–2024 | National |
 | Social trust | NORC GSS | TRUST, cumulative file gss7224_r3a | 1972–2024 | National |
+| International happiness ranking | World Happiness Report 2026 | WHR26 Figure 2.1 | 2011–2025 | National |
 | Poverty rate (national) | Census Bureau CPS ASEC | hstpov2, all persons | 1959–2025 | National |
 | State poverty comparison | Census Bureau SAIPE | est96us / est23us | 1996, 2023 | State |
 | Income inequality | Census Bureau P60-282 | Table A-5 | 1967–2023 | National |
@@ -46,9 +51,19 @@ subtitle: "Sources, variables, coverage, and known limitations"
 
 ### Life Expectancy
 
-**National (NVSR):** Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female). The 2022 female life expectancy for the national series is not available from the NVSR 74-02 table structure used here.
+**National (NVSR):** Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female).
 
-**State (NVSR 74-12):** 2022 snapshot only. NCHS state life tables are available from 2018. Historical state comparison would require CDC WONDER age-specific mortality data construction and is beyond the scope of this project.
+**State historical (USMDB):** Period life expectancy at birth from the United States Mortality Database (UC Berkeley/UC San Diego), covering all 50 states and DC from 1991 to 2022. All three sex series (both-sex, male, female) are available. The USMDB uses vital statistics deaths and population estimates consistent with NCHS methods; small differences from NVSR state figures may occur in recent years due to population estimate revisions.
+
+**State 2022 snapshot (NVSR 74-12):** 2022 snapshot published by NCHS.
+
+### Drug Overdose Deaths and Suicide
+
+**CDC WONDER Multiple Cause of Death:** Age-adjusted mortality rates per 100,000 population. Drug overdose deaths use ICD-10 codes X40–X44 (accidental poisoning), X60–X64 (intentional self-poisoning), X85 (assault by drugs), and Y10–Y14 (undetermined poisoning). Suicide uses X60–X84 and Y87.0.
+
+**Series construction:** Two CDC WONDER files are used. The 1999–2020 file uses the standard Multiple Cause of Death series. The 2018–2025 file uses Single Race classification, which became standard starting with 2018 data under revised OMB race standards. The overlap period (2018–2020) shows differences of less than 1 per 100,000, confirming series comparability. The 1999–2020 file is used through 2020; the 2018–2025 file covers 2021–2025.
+
+**1996 baseline:** The CDC WONDER series begins at 1999. Published CDC vital statistics reports indicate a drug overdose age-adjusted rate of approximately 4–5 per 100,000 in 1996, suggesting the increase from the 1996 baseline to 2022 is comparable in magnitude to the 1999–2022 increase documented here.
 
 ### Violent Victimization
 
@@ -56,13 +71,21 @@ subtitle: "Sources, variables, coverage, and known limitations"
 
 **2006 methodological change:** In 2006, the NCVS redesigned its screener questions, resulting in a measured discontinuity. The long-term downward trend is not explained by this change.
 
-**UCR homicide:** Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value ($7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.
+**UCR homicide:** Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value (7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.
 
 ### Education
 
 **CPS attainment (hst_attain01):** Share of adults age 25+ with at least a bachelor's degree. Post-1991 methodology (1992+) is comparable with current data; the 1991 revision introduced redesigned questionnaire categories.
 
 **ACS B15003:** Counts by detailed educational attainment level. BA+ calculated as the sum of B15003_022E (bachelor's), B15003_023E (master's), B15003_024E (professional), and B15003_025E (doctorate), divided by B15003_001E (total population 25+). Not available 2005–2007 in the ACS 1-year API.
+
+### Food Security (CPS-FSS)
+
+**FSSTATUS variable (IPUMS CPS):** Household food security status, derived from the USDA Food Security Scale. Values: 1 = food secure; 2 = low food security; 3 = very low food security; 98 = refused; 99 = not in universe. "Food insecure" is defined as FSSTATUS = 2 or 3. Only reference persons (PERNUM = 1) are used to avoid counting households multiple times. Household weight (HWTFINL) is applied.
+
+**Coverage:** December CPS supplement. Data are available from 1995 but the FSSTATUS variable uses a consistent post-1998 methodology; the 1996–97 data use a predecessor measure (FSSTATUS95) that is not directly comparable with the post-1998 series. This project uses 1998 onward.
+
+**USDA consistency check:** USDA-ERS published food insecurity rates use a similar but not identical methodology (they apply a different subset filter and rounding). USDA published 11.1% for 2007, 14.9% for 2011, and 12.8% for 2022, compared with 11.2%, 15.0%, and 12.8% from this IPUMS extract — confirming close agreement.
 
 ### Well-Being (GSS)
 
@@ -71,6 +94,8 @@ subtitle: "Sources, variables, coverage, and known limitations"
 **TRUST:** "Generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people?" Encoded 1 = "can trust," 2 = "can't be too careful," 3 = "depends." The figure shown is the share responding "can trust."
 
 **Weight variables:** WTSSALL is populated for 1972–2018 and is used for all pre-2021 calculations. WTSSPS is populated for 2021–2024 and is used for post-2020 calculations. The switch corresponds to the GSS panel + cross-section redesign. The two weight series are not directly comparable. See [Methods](methods.qmd) for discussion of the discontinuity.
+
+**World Happiness Report:** Annual Cantril ladder score (0–10 scale asking respondents to imagine their life on a ladder from worst to best possible) from the Gallup World Poll. Figures are three-year rolling averages. Source: WHR 2026 (Helliwell et al., 2026), Figure 2.1 data file.
 
 ### Income Inequality
 
@@ -98,6 +123,9 @@ Do not combine household income inequality, individual earnings inequality (CPS 
 | State violent crime | NCVS is national only. UCR 1996 state data is available only as a PDF; not extracted for this project. UCR 2019 state table is available. |
 | State happiness | GSS state geocodes are restricted access data. State-level GSS estimates are not available in this project. |
 | CPS vs. ACS income | CPS (national trend) and ACS (state comparison) are different surveys with different reference periods. Do not combine in a single trend chart. |
+| Drug overdose 1996 baseline | CDC WONDER starts at 1999. The 1996 rate (~4–5/100k) is estimated from published CDC vital statistics reports, not from this series. |
+| Food security 1996–97 | FSSTATUS uses post-1998 methodology; 1996–97 observations use a predecessor variable (FSSTATUS95) with different scale derivation. This series begins at 1998. |
+| State life expectancy source | USMDB estimates may differ slightly from NVSR 74-12 for the 2022 overlap year due to population estimate revisions. For the 2022 snapshot the NVSR 74-12 file is authoritative; USMDB is used for the historical 1996→2022 comparison. |
 
 ## Processed Datasets
 
@@ -107,7 +135,13 @@ All processed datasets are stored in `data/processed/` and committed to this rep
 |------|------|-------------|
 | `national_income_1967_2025.csv` | 59 | National median HH income, real 2025$ |
 | `national_life_expectancy_1900_2023.csv` | 124 | National life expectancy by sex |
-| `state_life_expectancy_2022.csv` | 51 | State life expectancy, 2022 snapshot |
+| `state_life_expectancy_2022.csv` | 51 | State life expectancy, 2022 snapshot (NVSR) |
+| `state_life_expectancy_historical_1991_2022.csv` | 4,182 | State life expectancy 1991–2022 (USMDB) |
+| `drug_overdose_national_1999_2024.csv` | 27 | CDC WONDER drug OD age-adjusted rate |
+| `suicide_national_1999_2024.csv` | 27 | CDC WONDER suicide age-adjusted rate |
+| `deaths_of_despair_national_1999_2024.csv` | 27 | Combined drug OD + suicide |
+| `food_security_national_1996_2024.csv` | 27 | CPS-FSS % food insecure households |
+| `world_happiness_us_2011_2025.csv` | 14 | WHR life evaluation score, US rank |
 | `ncvs_violent_victimization_1993_2023.csv` | 30 | NCVS rate with 95% CI |
 | `homicide_rate_national_1996_2019.csv` | 24 | UCR homicide rate |
 | `traffic_fatalities_national_1975_2023.csv` | 15 | NHTSA fatalities and VMT rate |
@@ -126,3 +160,16 @@ All processed datasets are stored in `data/processed/` and committed to this rep
 | `states_2024.gpkg` | 51 | State boundaries (GeoPackage, EPSG:4269) |
 
 Raw source files are stored in `data/raw/` and are not committed. Run the acquisition scripts to reproduce them (see [Methods](methods.qmd)).
+
+## Acquired but Unused Data
+
+The following datasets were acquired and evaluated but not incorporated into the central analysis:
+
+| Source | Reason deferred |
+|--------|----------------|
+| MEPS healthcare expenditure microdata (AHRQ, 1996–2022) | Complex variable harmonization required; healthcare cost narrative adequately covered by context |
+| FARS microdata 1996 and 2024 (NHTSA) | National traffic fatality trend adequately represented by published NHTSA values; state-level FARS analysis deferred |
+| NDCP childcare prices (DOL, 2008–2022) | No 1996 baseline; covers childcare center costs only from 2008; mentioned as context in Methods |
+| NCES college tuition (tabn330.10, 1963–2024) | Multi-section Excel structure unreliable to parse at the institution-type level needed; mentioned as context |
+| BLS cpsa2025.xlsx (working hours) | Single-year snapshot (2025 only); no historical series in this file |
+| IPUMS CPS HTML/CSS/JS web files | Incidental browser downloads, no data content |

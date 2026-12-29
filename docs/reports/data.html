@@ -320,14 +320,17 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#income" id="toc-income" class="nav-link" data-scroll-target="#income">Income</a></li>
   <li><a href="#housing-cost-burden" id="toc-housing-cost-burden" class="nav-link" data-scroll-target="#housing-cost-burden">Housing Cost Burden</a></li>
   <li><a href="#life-expectancy" id="toc-life-expectancy" class="nav-link" data-scroll-target="#life-expectancy">Life Expectancy</a></li>
+  <li><a href="#drug-overdose-deaths-and-suicide" id="toc-drug-overdose-deaths-and-suicide" class="nav-link" data-scroll-target="#drug-overdose-deaths-and-suicide">Drug Overdose Deaths and Suicide</a></li>
   <li><a href="#violent-victimization" id="toc-violent-victimization" class="nav-link" data-scroll-target="#violent-victimization">Violent Victimization</a></li>
   <li><a href="#education" id="toc-education" class="nav-link" data-scroll-target="#education">Education</a></li>
+  <li><a href="#food-security-cps-fss" id="toc-food-security-cps-fss" class="nav-link" data-scroll-target="#food-security-cps-fss">Food Security (CPS-FSS)</a></li>
   <li><a href="#well-being-gss" id="toc-well-being-gss" class="nav-link" data-scroll-target="#well-being-gss">Well-Being (GSS)</a></li>
   <li><a href="#income-inequality" id="toc-income-inequality" class="nav-link" data-scroll-target="#income-inequality">Income Inequality</a></li>
   <li><a href="#family-net-worth-scf" id="toc-family-net-worth-scf" class="nav-link" data-scroll-target="#family-net-worth-scf">Family Net Worth (SCF)</a></li>
   </ul></li>
   <li><a href="#coverage-and-limitations" id="toc-coverage-and-limitations" class="nav-link" data-scroll-target="#coverage-and-limitations">Coverage and Limitations</a></li>
   <li><a href="#processed-datasets" id="toc-processed-datasets" class="nav-link" data-scroll-target="#processed-datasets">Processed Datasets</a></li>
+  <li><a href="#acquired-but-unused-data" id="toc-acquired-but-unused-data" class="nav-link" data-scroll-target="#acquired-but-unused-data">Acquired but Unused Data</a></li>
   </ul>
 </nav>
     </div>
@@ -425,39 +428,67 @@ ul.task-list li input[type="checkbox"] {
 <td>State</td>
 </tr>
 <tr class="even">
+<td>Life expectancy (state, historical)</td>
+<td>US Mortality Database (USMDB)</td>
+<td>USMDB_e0.xlsx</td>
+<td>1991–2022</td>
+<td>State</td>
+</tr>
+<tr class="odd">
+<td>Drug overdose deaths</td>
+<td>CDC WONDER</td>
+<td>Multiple Cause of Death</td>
+<td>1999–2025</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Suicide deaths</td>
+<td>CDC WONDER</td>
+<td>Multiple Cause of Death</td>
+<td>1999–2025</td>
+<td>National</td>
+</tr>
+<tr class="odd">
 <td>Violent victimization</td>
 <td>BJS NCVS</td>
 <td>cv23at01</td>
 <td>1993–2023</td>
 <td>National</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Homicide rate</td>
 <td>FBI UCR</td>
 <td>1996 annual report; UCR 2019 T1</td>
 <td>1996–2019</td>
 <td>National</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Traffic fatalities</td>
 <td>NHTSA</td>
 <td>Published NHTSA values</td>
 <td>1975–2023</td>
 <td>National</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Educational attainment (national)</td>
 <td>Census Bureau CPS</td>
 <td>hst_attain01</td>
 <td>1947–2025</td>
 <td>National</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Educational attainment (state)</td>
 <td>Census Bureau ACS 1-year</td>
 <td>B15003</td>
 <td>2008–2024</td>
 <td>State</td>
+</tr>
+<tr class="even">
+<td>Food security</td>
+<td>IPUMS CPS Food Security Supplement</td>
+<td>FSSTATUS variable</td>
+<td>1998–2024</td>
+<td>National</td>
 </tr>
 <tr class="odd">
 <td>Happiness</td>
@@ -474,41 +505,48 @@ ul.task-list li input[type="checkbox"] {
 <td>National</td>
 </tr>
 <tr class="odd">
+<td>International happiness ranking</td>
+<td>World Happiness Report 2026</td>
+<td>WHR26 Figure 2.1</td>
+<td>2011–2025</td>
+<td>National</td>
+</tr>
+<tr class="even">
 <td>Poverty rate (national)</td>
 <td>Census Bureau CPS ASEC</td>
 <td>hstpov2, all persons</td>
 <td>1959–2025</td>
 <td>National</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>State poverty comparison</td>
 <td>Census Bureau SAIPE</td>
 <td>est96us / est23us</td>
 <td>1996, 2023</td>
 <td>State</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Income inequality</td>
 <td>Census Bureau P60-282</td>
 <td>Table A-5</td>
 <td>1967–2023</td>
 <td>National</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Family net worth</td>
 <td>Federal Reserve SCF</td>
 <td>Table 4, real 2025$</td>
 <td>1989–2025</td>
 <td>National</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Infant mortality</td>
 <td>NCHS</td>
 <td>HUS 2020–21; NCHS data briefs</td>
 <td>1950–2022</td>
 <td>National</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>State boundaries</td>
 <td>Census TIGER/Line</td>
 <td>tl_2024_us_state</td>
@@ -533,25 +571,39 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="life-expectancy" class="level3">
 <h3 class="anchored" data-anchor-id="life-expectancy">Life Expectancy</h3>
-<p><strong>National (NVSR):</strong> Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female). The 2022 female life expectancy for the national series is not available from the NVSR 74-02 table structure used here.</p>
-<p><strong>State (NVSR 74-12):</strong> 2022 snapshot only. NCHS state life tables are available from 2018. Historical state comparison would require CDC WONDER age-specific mortality data construction and is beyond the scope of this project.</p>
+<p><strong>National (NVSR):</strong> Life expectancy at birth from period life tables — the expected years a newborn would live if subject to current age-specific mortality rates. Not a cohort measure. National figures from NVSR tables 1 (both sexes) and 2 (male/female).</p>
+<p><strong>State historical (USMDB):</strong> Period life expectancy at birth from the United States Mortality Database (UC Berkeley/UC San Diego), covering all 50 states and DC from 1991 to 2022. All three sex series (both-sex, male, female) are available. The USMDB uses vital statistics deaths and population estimates consistent with NCHS methods; small differences from NVSR state figures may occur in recent years due to population estimate revisions.</p>
+<p><strong>State 2022 snapshot (NVSR 74-12):</strong> 2022 snapshot published by NCHS.</p>
+</section>
+<section id="drug-overdose-deaths-and-suicide" class="level3">
+<h3 class="anchored" data-anchor-id="drug-overdose-deaths-and-suicide">Drug Overdose Deaths and Suicide</h3>
+<p><strong>CDC WONDER Multiple Cause of Death:</strong> Age-adjusted mortality rates per 100,000 population. Drug overdose deaths use ICD-10 codes X40–X44 (accidental poisoning), X60–X64 (intentional self-poisoning), X85 (assault by drugs), and Y10–Y14 (undetermined poisoning). Suicide uses X60–X84 and Y87.0.</p>
+<p><strong>Series construction:</strong> Two CDC WONDER files are used. The 1999–2020 file uses the standard Multiple Cause of Death series. The 2018–2025 file uses Single Race classification, which became standard starting with 2018 data under revised OMB race standards. The overlap period (2018–2020) shows differences of less than 1 per 100,000, confirming series comparability. The 1999–2020 file is used through 2020; the 2018–2025 file covers 2021–2025.</p>
+<p><strong>1996 baseline:</strong> The CDC WONDER series begins at 1999. Published CDC vital statistics reports indicate a drug overdose age-adjusted rate of approximately 4–5 per 100,000 in 1996, suggesting the increase from the 1996 baseline to 2022 is comparable in magnitude to the 1999–2022 increase documented here.</p>
 </section>
 <section id="violent-victimization" class="level3">
 <h3 class="anchored" data-anchor-id="violent-victimization">Violent Victimization</h3>
 <p><strong>NCVS rate:</strong> Violent victimization per 1,000 persons age 12+. Violent crime includes rape/sexual assault, robbery, aggravated assault, and simple assault. The survey interviews household members about criminal incidents in the preceding 6 months, capturing both reported and unreported crimes.</p>
 <p><strong>2006 methodological change:</strong> In 2006, the NCVS redesigned its screener questions, resulting in a measured discontinuity. The long-term downward trend is not explained by this change.</p>
-<p><strong>UCR homicide:</strong> Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value ($7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.</p>
+<p><strong>UCR homicide:</strong> Murder and non-negligent manslaughter (UCR Part I crime), rate per 100,000 population. The 1996 value (7.4) comes from the published UCR annual report; digital tables begin at 1997. UCR-to-NIBRS transition in 2021 makes post-2019 rates not directly comparable with the historical series. Use 2019 as the endpoint.</p>
 </section>
 <section id="education" class="level3">
 <h3 class="anchored" data-anchor-id="education">Education</h3>
 <p><strong>CPS attainment (hst_attain01):</strong> Share of adults age 25+ with at least a bachelor’s degree. Post-1991 methodology (1992+) is comparable with current data; the 1991 revision introduced redesigned questionnaire categories.</p>
 <p><strong>ACS B15003:</strong> Counts by detailed educational attainment level. BA+ calculated as the sum of B15003_022E (bachelor’s), B15003_023E (master’s), B15003_024E (professional), and B15003_025E (doctorate), divided by B15003_001E (total population 25+). Not available 2005–2007 in the ACS 1-year API.</p>
 </section>
+<section id="food-security-cps-fss" class="level3">
+<h3 class="anchored" data-anchor-id="food-security-cps-fss">Food Security (CPS-FSS)</h3>
+<p><strong>FSSTATUS variable (IPUMS CPS):</strong> Household food security status, derived from the USDA Food Security Scale. Values: 1 = food secure; 2 = low food security; 3 = very low food security; 98 = refused; 99 = not in universe. “Food insecure” is defined as FSSTATUS = 2 or 3. Only reference persons (PERNUM = 1) are used to avoid counting households multiple times. Household weight (HWTFINL) is applied.</p>
+<p><strong>Coverage:</strong> December CPS supplement. Data are available from 1995 but the FSSTATUS variable uses a consistent post-1998 methodology; the 1996–97 data use a predecessor measure (FSSTATUS95) that is not directly comparable with the post-1998 series. This project uses 1998 onward.</p>
+<p><strong>USDA consistency check:</strong> USDA-ERS published food insecurity rates use a similar but not identical methodology (they apply a different subset filter and rounding). USDA published 11.1% for 2007, 14.9% for 2011, and 12.8% for 2022, compared with 11.2%, 15.0%, and 12.8% from this IPUMS extract — confirming close agreement.</p>
+</section>
 <section id="well-being-gss" class="level3">
 <h3 class="anchored" data-anchor-id="well-being-gss">Well-Being (GSS)</h3>
 <p><strong>HAPPY:</strong> Encoded 1 = “very happy,” 2 = “pretty happy,” 3 = “not too happy.” “Pretty happy or very happy” is the standard summary measure.</p>
 <p><strong>TRUST:</strong> “Generally speaking, would you say that most people can be trusted, or that you can’t be too careful in dealing with people?” Encoded 1 = “can trust,” 2 = “can’t be too careful,” 3 = “depends.” The figure shown is the share responding “can trust.”</p>
 <p><strong>Weight variables:</strong> WTSSALL is populated for 1972–2018 and is used for all pre-2021 calculations. WTSSPS is populated for 2021–2024 and is used for post-2020 calculations. The switch corresponds to the GSS panel + cross-section redesign. The two weight series are not directly comparable. See <a href="../reports/methods.html">Methods</a> for discussion of the discontinuity.</p>
+<p><strong>World Happiness Report:</strong> Annual Cantril ladder score (0–10 scale asking respondents to imagine their life on a ladder from worst to best possible) from the Gallup World Poll. Figures are three-year rolling averages. Source: WHR 2026 (Helliwell et al., 2026), Figure 2.1 data file.</p>
 </section>
 <section id="income-inequality" class="level3">
 <h3 class="anchored" data-anchor-id="income-inequality">Income Inequality</h3>
@@ -611,6 +663,18 @@ ul.task-list li input[type="checkbox"] {
 <td>CPS vs.&nbsp;ACS income</td>
 <td>CPS (national trend) and ACS (state comparison) are different surveys with different reference periods. Do not combine in a single trend chart.</td>
 </tr>
+<tr class="odd">
+<td>Drug overdose 1996 baseline</td>
+<td>CDC WONDER starts at 1999. The 1996 rate (~4–5/100k) is estimated from published CDC vital statistics reports, not from this series.</td>
+</tr>
+<tr class="even">
+<td>Food security 1996–97</td>
+<td>FSSTATUS uses post-1998 methodology; 1996–97 observations use a predecessor variable (FSSTATUS95) with different scale derivation. This series begins at 1998.</td>
+</tr>
+<tr class="odd">
+<td>State life expectancy source</td>
+<td>USMDB estimates may differ slightly from NVSR 74-12 for the 2022 overlap year due to population estimate revisions. For the 2022 snapshot the NVSR 74-12 file is authoritative; USMDB is used for the historical 1996→2022 comparison.</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -644,7 +708,37 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>state_life_expectancy_2022.csv</code></td>
 <td>51</td>
-<td>State life expectancy, 2022 snapshot</td>
+<td>State life expectancy, 2022 snapshot (NVSR)</td>
+</tr>
+<tr class="even">
+<td><code>state_life_expectancy_historical_1991_2022.csv</code></td>
+<td>4,182</td>
+<td>State life expectancy 1991–2022 (USMDB)</td>
+</tr>
+<tr class="odd">
+<td><code>drug_overdose_national_1999_2024.csv</code></td>
+<td>27</td>
+<td>CDC WONDER drug OD age-adjusted rate</td>
+</tr>
+<tr class="even">
+<td><code>suicide_national_1999_2024.csv</code></td>
+<td>27</td>
+<td>CDC WONDER suicide age-adjusted rate</td>
+</tr>
+<tr class="odd">
+<td><code>deaths_of_despair_national_1999_2024.csv</code></td>
+<td>27</td>
+<td>Combined drug OD + suicide</td>
+</tr>
+<tr class="even">
+<td><code>food_security_national_1996_2024.csv</code></td>
+<td>27</td>
+<td>CPS-FSS % food insecure households</td>
+</tr>
+<tr class="odd">
+<td><code>world_happiness_us_2011_2025.csv</code></td>
+<td>14</td>
+<td>WHR life evaluation score, US rank</td>
 </tr>
 <tr class="even">
 <td><code>ncvs_violent_victimization_1993_2023.csv</code></td>
@@ -729,6 +823,48 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Raw source files are stored in <code>data/raw/</code> and are not committed. Run the acquisition scripts to reproduce them (see <a href="../reports/methods.html">Methods</a>).</p>
+</section>
+<section id="acquired-but-unused-data" class="level2">
+<h2 class="anchored" data-anchor-id="acquired-but-unused-data">Acquired but Unused Data</h2>
+<p>The following datasets were acquired and evaluated but not incorporated into the central analysis:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Reason deferred</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MEPS healthcare expenditure microdata (AHRQ, 1996–2022)</td>
+<td>Complex variable harmonization required; healthcare cost narrative adequately covered by context</td>
+</tr>
+<tr class="even">
+<td>FARS microdata 1996 and 2024 (NHTSA)</td>
+<td>National traffic fatality trend adequately represented by published NHTSA values; state-level FARS analysis deferred</td>
+</tr>
+<tr class="odd">
+<td>NDCP childcare prices (DOL, 2008–2022)</td>
+<td>No 1996 baseline; covers childcare center costs only from 2008; mentioned as context in Methods</td>
+</tr>
+<tr class="even">
+<td>NCES college tuition (tabn330.10, 1963–2024)</td>
+<td>Multi-section Excel structure unreliable to parse at the institution-type level needed; mentioned as context</td>
+</tr>
+<tr class="odd">
+<td>BLS cpsa2025.xlsx (working hours)</td>
+<td>Single-year snapshot (2025 only); no historical series in this file</td>
+</tr>
+<tr class="even">
+<td>IPUMS CPS HTML/CSS/JS web files</td>
+<td>Incidental browser downloads, no data content</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

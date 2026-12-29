@@ -95,7 +95,7 @@ The initial phase produced:
 
 | Indicator | 1996 | Recent | Improvement? |
 |-----------|------|--------|-------------|
-| Median HH income (real) | ~$47K | $80,610 (2023 CPS) | ✅ +71% |
+| Median HH income (real) | $67,980 (2025$) | $87,460 (2025 CPS) | ✅ +29% (chain-weighted) / +20% (CPI-U) |
 | Life expectancy | 76.1 yrs | 78.4 yrs (2023) | ✅ +2.3 yrs |
 | Violent victimization (NCVS) | 64.7/1,000 | 22.5/1,000 (2023) | ✅ –65% |
 | Bachelor's degree rate | 23.6% | 38.6% (2024) | ✅ +63% |
@@ -186,7 +186,7 @@ Based on all validated data, the indicators separate into three clear groups:
 **What genuinely improved:**
 - Safety (dramatic: crime –65%, traffic fatalities –19%, homicide –32%)
 - Health (life expectancy +2.3 yrs, infant mortality –23%)
-- Material living standards (income +71%, education +63%, poverty down modestly)
+- Material living standards (income +29% real, education +63%, poverty down modestly)
 - Wealth (net worth median up 77% in real terms)
 
 **What genuinely deteriorated:**
@@ -199,18 +199,39 @@ Based on all validated data, the indicators separate into three clear groups:
 - Poverty: improved nationally but several states worsened
 - Traffic fatalities: per-VMT rate improved significantly, but raw deaths are similar to 1996 levels due to increased driving
 
-**The core paradox:** Material conditions improved substantially by almost every standard measure. Yet Americans report being less happy and trusting each other less. This gap between objective conditions and subjective experience is itself a central finding worth examining.
+**The core paradox (revised after Phase 3):** The original framing — "material conditions improved but people feel worse" — is now understood to be incomplete. Drug overdose deaths increased fivefold from 1999 to 2022, and 13 states saw life expectancy decline since 1996. The "paradox" isn't simply that people feel worse than the statistics suggest; for a substantial minority of Americans in specific communities and regions, the statistics themselves are worse. The more accurate framing is: national averages improved substantially, but those averages mask profound geographic and social divergence.
 
 ---
 
-## 8. Unresolved Methodological Decisions
+## 8. Unresolved Methodological Decisions (Updated)
 
-1. **Which income measure to lead with?** CPS P60-282 ($80,610) or ACS B19013 ($77,719) for the 2023 comparison? Recommend CPS for the temporal comparison (CPS has 1967+ history) and ACS for the state comparison (better state-level precision). Do not mix them in a single trend chart.
+1. **Which income measure to lead with?** CPS P60-282 ($80,610) or ACS B19013 ($77,719) for the 2023 comparison? **Resolved:** CPS for the national historical trend; ACS for state comparisons. Do not mix in a single trend chart.
 
-2. **GSS happiness 2021+ methodological break.** The 2021 GSS redesign introduced panel sampling and changed the weight variable. The decline from ~87% (2018) to ~76% (2021) could partly reflect methodological changes. Recommend showing both the pre- and post-2021 series clearly labeled, and noting that pre-2021 data alone show a real decline from 89.5% (1996) to 87.1% (2018).
+2. **GSS happiness 2021+ methodological break.** **Resolved:** The defensible pre-2021 decline is 2.4pp (89.5%→87.1%). Post-2021 figures are presented with explicit redesign labeling and not combined with pre-2021 for magnitude claims.
 
-3. **Traffic fatality denominator.** Per-VMT rate (best measure of safety per exposure) vs. per-capita rate (better for social burden) vs. raw count. Recommend per-VMT as primary, per-capita as supplementary.
+3. **Traffic fatality denominator.** **Resolved:** Per-VMT as primary measure.
 
-4. **Housing 1996 baseline.** No state-level 1996 ACS equivalent exists. Recommend presenting housing as a 2005–2023 trend (showing direction and geographic distribution) with an explicit note that the 1996 baseline is not available at state level.
+4. **Housing 1996 baseline.** **Resolved:** Present as 2005–2023 trend only, with explicit limitation note.
 
-5. **Homicide: UCR (police-reported) or CDC NVSS (death certificates)?** UCR measures reported crimes; CDC measures cause-of-death. UCR rate 1996 = 7.4/100k; CDC NVSS rate 1996 ≈ 9.0/100k (broader ICD-9 definition). They tell the same directional story. Recommend UCR for consistency with other UCR safety indicators, with a note on the two sources.
+5. **Homicide: UCR or CDC NVSS?** **Resolved:** UCR for consistency with safety indicators.
+
+6. **Income deflator (new).** **Resolved:** Chain-weighted C-CPI-U/R-CPI-U-RS gives +29% real gain 1996→2025. CPI-U gives approximately +20%. Both are presented in Methods. The previously cited 71% figure was an error.
+
+7. **Drug overdose 1996 baseline (new).** The CDC WONDER series starts at 1999. The 1996 rate is estimated from published CDC reports (~4–5/100k). This limitation is documented explicitly.
+
+---
+
+## 9. Phase 3 New Indicators (Added December 2026)
+
+| Indicator | Decision | Reason |
+|-----------|----------|--------|
+| Drug overdose deaths | **Added** | Fundamental counterpoint to safety narrative; fivefold increase 1999–2022 is the most significant deterioration in any indicator |
+| Suicide rate | **Added (supporting)** | Complements drug overdose in "deaths of despair" framing |
+| State life expectancy change (USMDB) | **Added** | Fills the critical state-level historical gap; reveals 13 states with declining LE |
+| Food security (CPS-FSS) | **Added** | Objective indicator with 1998 baseline; shows cyclical pattern, not simple improvement |
+| World Happiness Report ranking | **Added (supporting)** | Corroborates GSS happiness trend; US fell from #11 to #23 in international ranking |
+| NDCP childcare prices | **Context only** | No 1996 baseline; covers 2008–2022; mentioned in text but no chart |
+| College tuition (NCES) | **Context only** | Multi-section Excel too complex to parse reliably; mentioned in text but no chart |
+| MEPS healthcare costs | **Deferred** | Very complex microdata; not proportionate to analytical value given existing evidence |
+| FARS state traffic data | **Deferred** | National trend sufficient; state-level adds marginal value |
+| BLS working hours | **Deferred** | Only single-year snapshot available in acquired file |

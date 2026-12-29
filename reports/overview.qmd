@@ -11,14 +11,15 @@ That last number is the one worth holding onto.
 
 By 2023, the violent victimization rate had fallen to 22 per thousand — a decline of 65 percent. Homicide rates dropped by roughly a third. Traffic deaths per mile traveled fell by nearly a fifth. Life expectancy rose by more than two years. Infant mortality declined by nearly a quarter. Bachelor's degree attainment grew from 23.6 percent of the adult population to 38.6 percent.
 
-By most objective measures of safety and health, 1996 looks considerably worse than today.
+By most measures of safety and health, 1996 looks considerably worse than today.
 
-And yet. The share of Americans who describe themselves as happy declined from 89.5 percent to roughly 79 percent. Social trust — the fraction of people who say that "most people can be trusted" — has been falling for more than fifty years and now stands at its lowest recorded level. Housing costs have risen faster than incomes in much of the country. Wealth grew substantially, but it grew much faster at the top than at the middle.
+There is one major exception: drug overdose deaths. The age-adjusted rate was approximately 6 per 100,000 in 1999 — close to the 1996 level — and reached 32.6 per 100,000 in 2022, an increase of more than fivefold. The opioid epidemic killed more Americans in 2022 than all violent crime combined. That story does not fit the same headline as the crime decline.
 
-The data do not make a simple argument. The answer to "was life better back then?" turns out to depend entirely on what you mean by "better."
+The data do not make a simple argument. The national averages that show broad improvement conceal profound geographic divergence: thirteen states had *lower* life expectancy in 2022 than they did in 1996. Social trust has been declining for half a century and now stands at its lowest recorded level. Housing costs have risen faster than incomes in most of the country.
+
+The answer to "was life better back then?" turns out to depend on where you live, what you measure, and whose experience you're counting.
 
 ---
-
 
 ::: {.light-content}
 ![At a glance: selected indicators since 1996. Teal bars are improvements; coral bars are deteriorations.](figures/light/scorecard.png){fig-alt="Horizontal bar chart showing percentage changes for 11 indicators since 1996. Safety, health, education, and income improved; happiness, trust, and inequality worsened."}
@@ -28,9 +29,10 @@ The data do not make a simple argument. The answer to "was life better back then
 :::
 
 ::: {.caption-text}
-Selected percentage changes since 1996. Units vary by indicator (% change, percentage points, or years). Family net worth: 1995–2025. Happiness: pre-2021 series only (89.5% → 87.1%). Traffic fatalities: per VMT. Life expectancy gain shown as years, not percent.
+Selected percentage changes since 1996. Units vary by indicator (% change, percentage points, or years). Family net worth: 1995–2025. Happiness: pre-2021 series only (89.5% → 87.1%). Traffic fatalities: per VMT. Life expectancy gain shown as years, not percent. Drug overdose deaths are not shown here because the magnitude (~430% since 1999) would overwhelm the other bars; see the Analysis page.
 :::
-## The safety revolution was real
+
+## The safety revolution — with one catastrophic exception
 
 The decline in violent crime is probably the most dramatic, most defensible, and least appreciated improvement in American life over the past generation.
 
@@ -47,11 +49,28 @@ Source: Bureau of Justice Statistics, National Crime Victimization Survey. Rate 
 
 The NCVS is not a police-report tally — it is a household survey that asks people directly about their experiences, including incidents they never reported to police. The 65 percent decline is not an artifact of changing reporting behavior or police practices. It reflects a genuine reduction in violence.
 
-Homicide rates (from FBI Uniform Crime Reports) fell from 7.4 per 100,000 in 1996 to 5.0 per 100,000 in 2019 — a 32 percent decline. Traffic fatalities per mile traveled dropped 19 percent between 1996 and 2022. These are not marginal improvements.
+Homicide rates fell from 7.4 per 100,000 in 1996 to 5.0 in 2019. Traffic fatalities per mile traveled dropped 19 percent between 1996 and 2022. These are not marginal improvements.
+
+But those same years saw drug overdose deaths increase from roughly 6 per 100,000 in 1999 to more than 32 per 100,000 in 2022 — a fivefold increase in a single generation. This is the worst drug mortality epidemic in American history, concentrated especially in Appalachia and the rural Midwest.
+
+::: {.light-content}
+![Drug overdose deaths increased fivefold while violent crime fell.](figures/light/deaths_of_despair.png){fig-alt="Line chart showing drug overdose deaths per 100,000 rising dramatically from 1999 to 2022, then declining."}
+:::
+::: {.dark-content}
+![Drug overdose deaths increased fivefold while violent crime fell.](figures/dark/deaths_of_despair.png){fig-alt="Line chart showing drug overdose deaths per 100,000 rising dramatically from 1999 to 2022, then declining."}
+:::
+
+::: {.caption-text}
+Source: CDC WONDER Multiple Cause of Death database. Age-adjusted rates per 100,000. The sharp decline from 2022 to 2024 reflects reduced fentanyl supply, expanded naloxone access, and harm reduction programs. Drug overdoses: X40–X44, X60–X64, X85, Y10–Y14. Suicide: X60–X84, Y87.0.
+:::
+
+Drug overdose deaths began declining notably in 2024 — real progress, attributable in part to naloxone access, drug checking services, and reduced fentanyl supply — but the death toll over twenty-five years is enormous. Suicide rates rose more modestly, from about 10.5 to 14.2 per 100,000.
+
+The decline in violent crime and the rise in drug deaths happened simultaneously, in some of the same communities. Calling the safety record "dramatically improved" requires holding both facts at once.
 
 ---
 
-## Americans are living longer, and more infants are surviving
+## Americans are living longer — on average
 
 Life expectancy at birth rose from 76.1 years in 1996 to 78.4 years in 2023 — a 2.3-year gain over 27 years.
 
@@ -66,7 +85,22 @@ Life expectancy at birth rose from 76.1 years in 1996 to 78.4 years in 2023 — 
 Source: CDC/NCHS National Vital Statistics Reports. COVID-19 reduced life expectancy by nearly 2.5 years between 2019 and 2021. The 2023 figure represents substantial recovery.
 :::
 
-Infant mortality fell from 7.3 deaths per 1,000 live births in 1996 to 5.6 in 2022 — a 23 percent decline. These are among the clearest, most direct measures of health improvement that exist.
+That national average conceals a profound geographic story. Using the US Mortality Database, which provides state-level life tables back to 1991, thirteen states had lower life expectancy in 2022 than they did in 1996. West Virginia declined 2.4 years. Kentucky, Oklahoma, Tennessee, New Mexico, and Arkansas all went backwards.
+
+::: {.light-content}
+![Thirteen states had lower life expectancy in 2022 than in 1996.](figures/light/state_le_change_map.png){fig-alt="Choropleth map showing life expectancy change by state from 1996 to 2022. Rust Belt and Appalachian states in red indicate decline."}
+:::
+::: {.dark-content}
+![Thirteen states had lower life expectancy in 2022 than in 1996.](figures/dark/state_le_change_map.png){fig-alt="Choropleth map showing life expectancy change by state from 1996 to 2022."}
+:::
+
+::: {.caption-text}
+Source: US Mortality Database (USMDB), both sexes combined, 1996 and 2022. Thirteen states recorded lower life expectancy in 2022 than 1996. The pattern overlaps substantially with areas most affected by the opioid crisis.
+:::
+
+The overlap between declining life expectancy and the opioid epidemic is not coincidental. Where drug overdose deaths are highest, life expectancy has fallen most. For West Virginia, the national average improvement of 2.3 years exists in a different country.
+
+Infant mortality fell from 7.3 deaths per 1,000 live births in 1996 to 5.6 in 2022 — a 23 percent decline. This improvement is real and consistent across geographies.
 
 ---
 
@@ -74,13 +108,13 @@ Infant mortality fell from 7.3 deaths per 1,000 live births in 1996 to 5.6 in 20
 
 Educational attainment has risen substantially. In 1996, 23.6 percent of adults 25 and older held a bachelor's degree or higher. By 2024, that figure was 38.6 percent — an increase of 15 percentage points, representing tens of millions more Americans with college credentials.
 
-Real household income also grew. Adjusted for inflation using the Census Bureau's preferred chain-weighted measure, median household income rose from about $68,000 to $87,500 (in 2025 dollars) between 1996 and 2025 — a gain of roughly 29 percent over 29 years. In nominal terms, the increase appears larger: from $35,490 to $87,460. The choice of deflator matters more than is usually acknowledged.
+Real household income also grew. Adjusted for inflation using the Census Bureau's preferred chain-weighted measure, median household income rose from about $68,000 to $87,500 (in 2025 dollars) between 1996 and 2025 — a gain of roughly 29 percent over 29 years. Using the traditional fixed-basket CPI-U instead produces a more modest estimate of approximately 20 percent real growth. Both measures show genuine improvement; neither shows the 71 percent increase that sometimes circulates in comparison with these years.
 
-The gains were not equally distributed. Median family net worth grew 77 percent from 1995 to 2025 in real terms. Mean net worth grew 173 percent. Wealth concentrated at the top even as the middle rose. The official poverty rate declined from 13.7 to 11.1 percent, modest progress by any reckoning.
+The gains were not equally distributed. Median family net worth grew 77 percent from 1995 to 2025 in real terms. Mean net worth grew 173 percent. Wealth concentrated at the top even as the middle rose. The official poverty rate declined from 13.7 to 11.1 percent — real progress, though it left 36.8 million people below the poverty line in 2023.
 
 ---
 
-## The paradox: more progress, less happiness
+## The paradox: progress and declining trust
 
 ::: {.light-content}
 ![Despite material gains, happiness and social trust have declined for decades.](figures/light/happiness_trust.png){fig-alt="Line chart showing GSS percent happy and social trust declining from 1972 to 2024."}
@@ -90,14 +124,14 @@ The gains were not equally distributed. Median family net worth grew 77 percent 
 :::
 
 ::: {.caption-text}
-Source: NORC General Social Survey. WTSSALL weight used for 1972–2018; WTSSPS for 2021–2024. The 2021 GSS introduced a major design change — panel sampling and new weighting — that creates a statistical discontinuity. Some of the apparent decline after 2018 may reflect this methodological change rather than a real shift in sentiment. The pre-2021 trend alone (89.5% → 87.1%) is directionally clear.
+Source: NORC General Social Survey. WTSSALL weight used for 1972–2018; WTSSPS for 2021–2024. The 2021 GSS introduced a major design change that creates a statistical discontinuity. The pre-2021 trend alone (89.5% → 87.1% from 1996 to 2018) shows a modest but consistent decline; post-2021 figures should not be compared directly with pre-2021 values.
 :::
 
-The General Social Survey has asked Americans since 1972 whether they are "very happy," "pretty happy," or "not too happy." In 1996, 89.5 percent said they were very or pretty happy. By 2018 — the last pre-redesign year — that had fallen to 87.1 percent. Post-2021 surveys show roughly 79–80 percent; some of that additional decline likely reflects the survey's methodological redesign, but the direction is consistent across both series.
+The General Social Survey has asked Americans since 1972 whether they are "very happy," "pretty happy," or "not too happy." Before the 2021 survey redesign, the share saying they were happy declined from 89.5 percent in 1996 to 87.1 percent in 2018 — a real but modest 2.4 percentage-point decline over 22 years. The post-2021 figures (around 79–80 percent) may partly reflect a methodological discontinuity and should be interpreted cautiously.
 
-Social trust has shown a more dramatic and less ambiguous decline. The fraction of Americans who say "most people can be trusted" fell from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. The country has been losing social trust for a half-century, without any clear turning point or recovery.
+Social trust has shown a more dramatic and less ambiguous decline. The fraction of Americans who say "most people can be trusted" fell from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. This trend predates social media, predates the most visible rise in polarization, and has continued across different economic conditions and political administrations. It is one of the more robust findings in American social science.
 
-What is striking about these findings is not simply that happiness and trust are down. It is that they declined *while* safety improved, health improved, incomes grew, and more people obtained college degrees. The conventional assumption — that material improvement produces wellbeing — does not appear to hold in this period of American history.
+Meanwhile, the United States has fallen from 11th in the World Happiness Report rankings in 2011 to 23rd in 2025. Measured against comparable wealthy nations, American self-reported wellbeing has declined both in absolute terms and relative standing.
 
 ---
 
@@ -105,7 +139,7 @@ What is striking about these findings is not simply that happiness and trust are
 
 Income may have grown, but in many American cities and regions, housing costs have grown faster.
 
-By 2023, 48 percent of all renters nationwide were spending 30 percent or more of their income on housing — the standard threshold for "cost-burdened." In many coastal states, the figure exceeds 55 percent. These numbers have no meaningful 1996 baseline at the state level (ACS housing data begins in 2005), but the ACS trend since 2005 shows little improvement.
+By 2023, 48 percent of all renters nationwide were spending 30 percent or more of their income on housing — the standard threshold for "cost-burdened." In many coastal states, the figure exceeds 55 percent. The ACS trend since 2005 shows little improvement.
 
 ::: {.light-content}
 ![In every state, nearly half of renters are cost-burdened.](figures/light/renter_burden_map.png){fig-alt="Choropleth map showing renter cost burden rates by state, 2023."}
@@ -118,25 +152,19 @@ By 2023, 48 percent of all renters nationwide were spending 30 percent or more o
 Source: Census Bureau ACS 1-year estimates, table B25070. Share of renter households spending 30%+ of gross income on housing, 2023. No comparable state-level data exists for 1996.
 :::
 
-Geography matters broadly. Life expectancy in 2022 ranged from 72.2 years in West Virginia to nearly 80 years in Hawaii. State median household income in 2023 ranged from $58,700 in Arkansas to $95,500 in California. The experience of "American life" is not one experience.
-
----
-
-## What the data cannot tell us
-
-This project does not answer why Americans are less happy and trusting than they were a generation ago. The data are not designed to establish causation between housing costs, political polarization, social media, economic insecurity, or any other candidate explanation and the decline in subjective wellbeing.
-
-There are plausible hypotheses — inequality widens the subjective distance between people even as average incomes rise; housing insecurity concentrates anxiety even as aggregate wealth grows; a faster-changing world produces stress even as it creates opportunity. But these are interpretations, not findings from this dataset.
+Geography matters broadly. Life expectancy in 2022 ranged from 72.2 years in West Virginia to nearly 80 years in Hawaii — a gap larger than the full national improvement since 1996. State median household income ranged from $58,700 in Arkansas to $95,500 in California. For the people on the wrong side of these gaps, national averages are a statistical fiction.
 
 ---
 
 ## The verdict
 
-The title of this project was always a provocation. The evidence says life was not better across the board in 1996. By the most direct measures of physical safety and health, it was considerably worse.
+The title of this project was always a provocation. The evidence says life was not better across the board in 1996. By most measures of physical safety, health, education, and income, it was worse.
 
-But the evidence also says that the past thirty years of genuine progress on crime, longevity, education, and income have not produced a population that feels more secure, more trusting, or more content. That gap between what can be measured and what can be felt is itself the central finding.
+But the national averages that support that conclusion conceal a more divided picture. The drug overdose crisis — the worst in American history — unfolded while violent crime was falling. Thirteen states have lower life expectancy today than a generation ago. Social trust has been declining for fifty years and shows no sign of reversing. And a generation of income growth has not kept pace with housing costs in most of the country.
 
-It is possible to live in a country where crime has fallen dramatically, where most children born today will outlive their grandparents by years, where more people than ever hold a college degree — and still feel that something has been lost. The data can document that tension. It cannot resolve it.
+The question was never "are the numbers better or worse?" It was always "whose numbers, and for what?"
+
+The national statistics improved. The national experience did not, uniformly. Those are both true, and holding them together is a more accurate answer than either one alone.
 
 ---
 

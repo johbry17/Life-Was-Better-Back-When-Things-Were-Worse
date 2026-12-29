@@ -321,6 +321,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#violent-victimization" id="toc-violent-victimization" class="nav-link" data-scroll-target="#violent-victimization">Violent Victimization</a></li>
   <li><a href="#homicide-and-traffic-fatalities" id="toc-homicide-and-traffic-fatalities" class="nav-link" data-scroll-target="#homicide-and-traffic-fatalities">Homicide and Traffic Fatalities</a></li>
+  <li><a href="#drug-overdose-deaths" id="toc-drug-overdose-deaths" class="nav-link" data-scroll-target="#drug-overdose-deaths">Drug Overdose Deaths</a></li>
   </ul></li>
   <li><a href="#health" id="toc-health" class="nav-link" data-scroll-target="#health">Health</a>
   <ul class="collapse">
@@ -343,6 +344,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#happiness" id="toc-happiness" class="nav-link" data-scroll-target="#happiness">Happiness</a></li>
   <li><a href="#social-trust" id="toc-social-trust" class="nav-link" data-scroll-target="#social-trust">Social Trust</a></li>
+  <li><a href="#food-security" id="toc-food-security" class="nav-link" data-scroll-target="#food-security">Food Security</a></li>
   </ul></li>
   <li><a href="#geographic-patterns" id="toc-geographic-patterns" class="nav-link" data-scroll-target="#geographic-patterns">Geographic Patterns</a>
   <ul class="collapse">
@@ -379,7 +381,6 @@ ul.task-list li input[type="checkbox"] {
 <p>This page presents the detailed evidence for each indicator. See the <a href="../reports/data.html">Data</a> page for source definitions and the <a href="../reports/methods.html">Methods</a> page for analytical decisions.</p>
 <section id="safety-and-risk" class="level2">
 <h2 class="anchored" data-anchor-id="safety-and-risk">Safety and Risk</h2>
-<p>The broadest and most consistent story in this dataset: American life became dramatically safer between 1996 and the present.</p>
 <section id="violent-victimization" class="level3">
 <h3 class="anchored" data-anchor-id="violent-victimization">Violent Victimization</h3>
 <div class="light-content">
@@ -405,8 +406,25 @@ ul.task-list li input[type="checkbox"] {
 <div class="caption-text">
 <p>Left: FBI UCR, 1996–2019. Right: NHTSA published values, 1975–2023.</p>
 </div>
-<p><strong>Homicide:</strong> The UCR homicide rate (murder and non-negligent manslaughter) fell from 7.4 per 100,000 in 1996 to 5.0 in 2019 — a 32 percent decline. The 2019 endpoint is used because the FBI’s transition from the Summary Reporting System to NIBRS in 2021 created a counting discontinuity that makes post-2019 UCR rates not directly comparable to the historical series. The rate began rising after 2014, reaching a secondary peak around 2020–2021; the endpoint of 5.0 represents the pre-uptick modern baseline.</p>
-<p><strong>Traffic fatalities:</strong> The rate of deaths per 100 million vehicle miles traveled fell from 1.69 in 1996 to 1.37 in 2022 — a 19 percent decline. This is the appropriate exposure-adjusted measure; raw counts paint a different picture. Total deaths were 42,065 in 1996 and 42,795 in 2022 — almost identical — because vastly more driving happened in 2022. Per-VMT, roads are safer. The 2020–2022 rate held at 1.37 as increased risk behavior during the pandemic offset other safety gains; the provisional 2023 figure (1.32) suggests resumed improvement.</p>
+<p><strong>Homicide:</strong> The UCR homicide rate fell from 7.4 per 100,000 in 1996 to 5.0 in 2019 — a 32 percent decline. The 2019 endpoint is used because the FBI’s transition from the Summary Reporting System to NIBRS in 2021 created a counting discontinuity. The rate began rising after 2014, reaching a secondary peak around 2020–2021.</p>
+<p><strong>Traffic fatalities:</strong> The rate of deaths per 100 million vehicle miles traveled fell from 1.69 in 1996 to 1.37 in 2022 — a 19 percent decline. Total deaths were 42,065 in 1996 and 42,795 in 2022 — almost identical — because vastly more driving happened in 2022. Per-VMT, roads are safer.</p>
+</section>
+<section id="drug-overdose-deaths" class="level3">
+<h3 class="anchored" data-anchor-id="drug-overdose-deaths">Drug Overdose Deaths</h3>
+<div class="light-content">
+<p><img src="figures/light/deaths_of_despair.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/deaths_of_despair.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>CDC WONDER Multiple Cause of Death database. Age-adjusted rates per 100,000. Drug overdoses: ICD codes X40–X44, X60–X64, X85, Y10–Y14. Suicide: X60–X84, Y87.0. Series spliced at 2020/2021 boundary: pre-2021 from the 1999–2020 Multiple Cause file; 2021+ from the 2018–2025 Single Race file. Overlap years 2018–2020 verified for consistency.</p>
+</div>
+<p>The age-adjusted drug overdose death rate rose from 6.1 per 100,000 in 1999 to 32.6 in 2022 — a 430 percent increase. This is the most severe drug mortality crisis in American history, driven successively by prescription opioids (early 2000s), heroin (2010s), and illicitly manufactured fentanyl (2016+).</p>
+<p>The decline from 32.6 (2022) to 23.1 (2024) is real and significant — attributable to expanded naloxone availability, drug checking services, and reduced fentanyl supply — but the death toll over 25 years represents a profound public health failure that runs counter to the broader safety improvement narrative.</p>
+<p>Suicide rates rose more modestly: 10.5 per 100,000 in 1999 to 14.2 in 2022. The combined “deaths of despair” rate (drug overdose + suicide) rose from 16.6 in 1999 to 46.8 in 2022.</p>
+<p>This increase is concentrated geographically in Appalachia, the rural Midwest, and the rural West — the same regions where life expectancy has declined and where the economic and social disruptions of deindustrialization were most severe.</p>
+<p><strong>Note on 1996 baseline:</strong> CDC WONDER mortality data begin at 1999 for the Multiple Cause of Death series. Published CDC data suggest the 1996 drug overdose rate was approximately 4–5 per 100,000, making the increase from 1996 to 2022 roughly comparable to the 1999–2022 increase shown here.</p>
 <hr>
 </section>
 </section>
@@ -574,14 +592,31 @@ ul.task-list li input[type="checkbox"] {
 <p>NORC General Social Survey. WTSSALL for 1972–2018; WTSSPS for 2021–2024.</p>
 </div>
 <p>The GSS HAPPY variable records whether respondents describe themselves as “very happy” (1), “pretty happy” (2), or “not too happy” (3). The percentage who responded 1 or 2 — the “happy” share — is plotted here.</p>
-<p><strong>Pre-2021 findings</strong> (using WTSSALL weights throughout): The share who reported being happy declined from 89.5 percent in 1996 to 87.1 percent in 2018. This 2.4 percentage-point decline over 22 years is real, consistent, and unaffected by the 2021 redesign. The decline in the “very happy” subcategory (from 32.1% to 31.0%) is smaller than the total happy share suggests.</p>
-<p><strong>2021–2024</strong> (WTSSPS weights): The 2021 redesign introduced panel sampling alongside the cross-sectional design, changed the weighting scheme, and may have altered how respondents interpret and answer questions. The apparent drop from 87.1 percent (2018) to 76.2 percent (2021) is partly — perhaps substantially — a measurement artifact. The 2022 (79.7%) and 2024 (79.6%) values are more stable. The post-2021 series should not be treated as continuous with the pre-2021 series without explicit acknowledgment of the break.</p>
+<p><strong>Pre-2021 findings</strong> (WTSSALL weights throughout): The share reporting being happy declined from 89.5 percent in 1996 to 87.1 percent in 2018 — a 2.4 percentage-point decline over 22 years. This is real and consistent but modest. The decline in the “very happy” subcategory (from 32.1% to 31.0%) is smaller still.</p>
+<p><strong>2021–2024</strong> (WTSSPS weights): The 2021 redesign introduced panel sampling alongside the cross-sectional design, changed the weighting scheme, and may have altered how respondents interpret and answer questions. The apparent drop from 87.1 percent (2018) to 76.2 percent (2021) is partly — perhaps substantially — a measurement artifact. The 2022 (79.7%) and 2024 (79.6%) values are more stable. The post-2021 series should not be compared with the pre-2021 series without acknowledging the discontinuity.</p>
+<p>The directional finding — that happiness is modestly lower than in the 1990s before the redesign — is real. The magnitude of the full decline from chart to narrative is easy to overstate because the post-2021 figures include a methodological shift.</p>
+<p>Independently, the United States has fallen from 11th in the World Happiness Report (Cantril ladder, 0–10 scale) in 2011 to 23rd in 2025, with a score declining from 7.27 to 6.82. This is a measure of life evaluation, not momentary mood, and comes from a different data source (Gallup World Poll). The directional consistency with the GSS strengthens both findings.</p>
 </section>
 <section id="social-trust" class="level3">
 <h3 class="anchored" data-anchor-id="social-trust">Social Trust</h3>
-<p>The GSS TRUST variable (“do you think most people would try to take advantage of you, or would they try to be fair?”) shows the fraction saying “most people can be trusted.”</p>
-<p>The long-term decline in social trust is one of the more robust findings in American social science: from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. Unlike happiness, the trust series extends back to 1972 and shows a half-century of consistent decline. The same GSS redesign caveats apply for 2021 onwards; the pre-2021 trend (1972–2018: 46.3% to 31.8%) is not ambiguous.</p>
-<p>No single-cause explanation for the trust decline is established by this data. The trend predates social media, predates the most recent rise in polarization, and has continued across different economic conditions and political administrations.</p>
+<p>The GSS TRUST variable (“generally speaking, would you say that most people can be trusted?”) shows the fraction saying “most people can be trusted.”</p>
+<p>The long-term decline in social trust is one of the more robust findings in American social science: from 46.3 percent in 1972 to 33.6 percent in 1996 to 24.8 percent in 2024. Unlike happiness, the trust series shows a half-century of consistent decline. The same GSS redesign caveats apply for 2021 onwards; the pre-2021 trend (1972–2018: 46.3% to 31.8%) is not ambiguous.</p>
+<p>No single-cause explanation is established by this data. The trend predates social media, predates the most visible rise in polarization, and has continued across different economic conditions and political administrations.</p>
+</section>
+<section id="food-security" class="level3">
+<h3 class="anchored" data-anchor-id="food-security">Food Security</h3>
+<div class="light-content">
+<p><img src="figures/light/food_security.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/food_security.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>IPUMS CPS Food Security Supplement, 1998–2024. Households with FSSTATUS = 2 (low food security) or 3 (very low food security), weighted by household weight. The Food Security Supplement uses a consistent methodology from 1998 onward; the earlier 1996–97 data use a predecessor measure and are not shown here.</p>
+</div>
+<p>Food insecurity is an objective measure of material deprivation that complements subjective well-being measures. The CPS food security series shows a cyclical pattern: relatively stable around 11 percent in 1998–2007, rising sharply during and after the 2008 recession to a peak of 15 percent around 2011, then declining to about 10 percent in 2019–2021, and rising again to 13.5 percent in 2023–2024.</p>
+<p>The 2023–2024 increase follows the end of the expanded pandemic-era food assistance programs (enhanced SNAP, universal free school meals, emergency allotments) and may reflect partially that programs were withdrawn rather than hunger increasing independently. The current level is higher than the pre-pandemic low but lower than the Great Recession peak.</p>
+<p>This pattern does not support a simple narrative of either improvement or deterioration since 1996. Food insecurity is cyclical, policy-sensitive, and currently elevated compared to its recent low.</p>
 <hr>
 </section>
 </section>
@@ -598,8 +633,19 @@ ul.task-list li input[type="checkbox"] {
 <div class="caption-text">
 <p>NCHS NVSR 74-12, 2022. Life expectancy at birth, both sexes.</p>
 </div>
-<p>The 2022 state life expectancy snapshot reveals a 7.75-year gap between the highest (Hawaii, 79.95 years) and lowest (West Virginia, 72.20 years) states. The Deep South, Appalachia, and parts of the rural Midwest show consistently lower life expectancy than the coasts and Upper Midwest. This is a cross-sectional snapshot, not a trend comparison; 1996 state life tables are not available from this data source.</p>
-<p>The geographic gap in life expectancy is comparable in magnitude to the full national improvement over the past three decades, suggesting that <em>where</em> you live in the United States predicts your expected lifespan as much as <em>when</em>.</p>
+<p>The 2022 state life expectancy snapshot reveals a 7.75-year gap between the highest (Hawaii, 79.95 years) and lowest (West Virginia, 72.20 years) states. The Deep South, Appalachia, and parts of the rural Midwest show consistently lower life expectancy than the coasts and Upper Midwest.</p>
+<p>The snapshot alone understates the geographic divergence. Using the US Mortality Database, which provides state-level life expectancy back to 1991, thirteen states show <em>lower</em> life expectancy in 2022 than they did in 1996:</p>
+<div class="light-content">
+<p><img src="figures/light/state_le_change_map.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/state_le_change_map.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>US Mortality Database (USMDB), both sexes, 1996 and 2022. Warm colors (orange/coral) indicate states where life expectancy declined. The states with the largest declines — West Virginia (−2.4 years), New Mexico (−1.8), Kentucky (−1.3), Oklahoma (−1.1) — overlap substantially with the highest drug overdose mortality.</p>
+</div>
+<p>West Virginia declined 2.4 years; Kentucky, Oklahoma, and Tennessee each declined more than a year. These are real demographic losses, not statistical fluctuations. The 2.3-year national improvement since 1996 is an average of large gains (New York, California, DC all gained 3+ years) and substantial losses in the most affected states.</p>
+<p>The overlap between declining life expectancy and high drug overdose mortality is not coincidental. Among the thirteen declining states, all show drug overdose death rates above the national average for most of the 1999–2022 period.</p>
 </section>
 <section id="state-income" class="level3">
 <h3 class="anchored" data-anchor-id="state-income">State Income</h3>

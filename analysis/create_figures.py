@@ -985,7 +985,210 @@ def fig_scorecard(pal, pal_name):
     save_tall(fig, "scorecard", pal_name, height=520)
 
 
-# ── Main ──────────────────────────────────────────────────────────────────────
+# ── 17. Deaths of despair: drug overdoses and suicide ─────────────────────────
+
+def fig_deaths_of_despair(pal, pal_name):
+    """
+    Dual-line chart showing drug overdose and suicide age-adjusted mortality rates
+    per 100,000 population, 1999-2025.
+
+    Drug overdose deaths rose more than 5x from 1999 to 2022, then began
+    declining as fentanyl test strips, naloxone, and reduced fentanyl supply
+    took effect. Suicide rates have risen modestly. Together, these represent
+    a major counterpoint to the broader safety improvements.
+    """
+    drug = pd.read_csv(PROC / "drug_overdose_national_1999_2024.csv")
+    sui = pd.read_csv(PROC / "suicide_national_1999_2024.csv")
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=drug["year"], y=drug["age_adjusted_rate"],
+        mode="lines",
+        name="Drug overdose",
+        line=dict(color=pal["series3"], width=2.5),
+        hovertemplate="%{x}: %{y:.1f}/100k<extra></extra>",
+    ))
+
+    fig.add_trace(go.Scatter(
+        x=sui["year"], y=sui["age_adjusted_rate"],
+        mode="lines",
+        name="Suicide",
+        line=dict(color=pal["series2"], width=2, dash="dot"),
+        hovertemplate="%{x}: %{y:.1f}/100k<extra></extra>",
+    ))
+
+    # Annotate peak drug overdose
+    peak_year = drug.loc[drug["age_adjusted_rate"].idxmax(), "year"]
+    peak_rate = drug["age_adjusted_rate"].max()
+    fig.add_annotation(
+        x=peak_year, y=peak_rate,
+        text=f"Peak: {peak_rate:.0f}/100k<br>({peak_year})",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=9, color=pal["series3"]),
+        ax=30, ay=-25,
+        arrowcolor=pal["series3"],
+    )
+
+    # Annotate 1999 baseline for drug
+    r1999 = drug.loc[drug["year"] == 1999, "age_adjusted_rate"].values[0]
+    fig.add_annotation(
+        x=1999, y=r1999,
+        text=f"1999: {r1999:.0f}",
+        showarrow=False,
+        font=dict(size=9, color=pal["series3"]),
+        xanchor="left",
+        yanchor="bottom",
+    )
+
+    layout = base_layout(
+        pal,
+        "Deaths of Despair: Drug Overdose and Suicide, 1999\u20132025",
+        "Age-adjusted rate per 100,000. Source: CDC WONDER Multiple Cause of Death.",
+    )
+    layout["yaxis_title"] = "Per 100,000 (age-adjusted)"
+    layout["legend"] = dict(
+        orientation="h", yanchor="bottom", y=0.02,
+        xanchor="left", x=0.01,
+        bgcolor="rgba(0,0,0,0)",
+        font=dict(size=9, color=pal["text"]),
+    )
+    fig.update_layout(**layout)
+    save(fig, "deaths_of_despair", pal_name)
+
+
+# ── 18. State life expectancy change map (1996→2022) ─────────────────────────
+
+def fig_state_le_change_map(pal, pal_name):
+    """
+    Choropleth showing the change in life expectancy at birth from 1996 to 2022
+    by state. While the national average improved 2.3 years, 13 states saw
+    life expectancy decline.
+
+    Source: US Mortality Database (USMDB), both sexes combined.
+    """
+    df = pd.read_csv(PROC / "state_life_expectancy_historical_1991_2022.csv")
+
+    pivot = df[df["year"].isin([1996, 2022])].pivot(
+        index="state_abbr", columns="year", values="life_expectancy_both"
+    ).reset_index()
+    pivot.columns = ["state_abbr", "le_1996", "le_2022"]
+    pivot["change"] = pivot["le_2022"] - pivot["le_1996"]
+    pivot = pivot.dropna(subset=["change"])
+
+    # Diverging color scale centered at 0 (national average ~+2.3 years)
+    # Coral for decline, teal for improvement
+    colorscale = [
+        [0.0, pal["series3"]],       # largest decline → coral/warm
+        [0.35, pal["muted"]],        # near-zero change → neutral
+        [0.65, pal["muted"]],
+        [1.0, pal["series1"]],       # largest gain → navy/teal
+    ] if pal_name == "light" else [
+        [0.0, pal["series2"]],
+        [0.35, pal["muted"]],
+        [0.65, pal["muted"]],
+        [1.0, pal["series1"]],
+    ]
+
+    fig = go.Figure(go.Choropleth(
+        locations=pivot["state_abbr"],
+        z=pivot["change"],
+        locationmode="USA-states",
+        colorscale=colorscale,
+        zmid=0,
+        colorbar=dict(
+            title=dict(text="Years", font=dict(color=pal["text"])),
+            tickfont=dict(color=pal["text"]),
+            len=0.7,
+            tickformat="+.1f",
+        ),
+        hovertemplate="%{location}: %{z:+.1f} yrs<extra></extra>",
+        marker_line_color=pal["bg"],
+        marker_line_width=0.5,
+    ))
+
+    layout = base_layout(
+        pal,
+        "Change in Life Expectancy at Birth, 1996 to 2022",
+        "Years gained or lost. Source: US Mortality Database (USMDB).",
+        height=500,
+        margin=dict(l=0, r=0, t=80, b=20),
+    )
+    layout["geo"] = dict(
+        scope="usa",
+        bgcolor=pal["bg"],
+        landcolor=pal["plot_bg"],
+        lakecolor=pal["bg"],
+        subunitcolor=pal["bg"],
+        showlakes=True,
+    )
+    fig.update_layout(**layout)
+    save(fig, "state_le_change_map", pal_name)
+
+
+# ── 19. Food security ──────────────────────────────────────────────────────────
+
+def fig_food_security(pal, pal_name):
+    """
+    National food insecurity rate (% of households) 1998-2024.
+    Shows that food insecurity worsened during the Great Recession,
+    improved 2015-2021, and has risen again since 2022.
+
+    Source: IPUMS CPS Food Security Supplement, 1998-2025.
+    Note: 1996-97 data use an earlier measure (FSSTATUS95) with different
+    methodology; this series begins at 1998 for consistency.
+    """
+    df = pd.read_csv(PROC / "food_security_national_1996_2024.csv")
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=df["year"], y=df["pct_food_insecure"],
+        mode="lines", fill="tozeroy",
+        fillcolor=pal["ci_fill"],
+        line=dict(color=pal["series1"], width=2.5),
+        name="% Food insecure",
+        hovertemplate="%{x}: %{y:.1f}%<extra></extra>",
+    ))
+
+    # Annotate Great Recession peak
+    peak_yr = int(df.loc[df["pct_food_insecure"].idxmax(), "year"])
+    peak_val = df["pct_food_insecure"].max()
+    fig.add_annotation(
+        x=peak_yr, y=peak_val,
+        text=f"Recession peak<br>{peak_val:.1f}% ({peak_yr})",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=9, color=pal["text_muted"]),
+        ax=35, ay=-25,
+        arrowcolor=pal["reference"],
+    )
+
+    # Annotate most recent year
+    r_recent = df["pct_food_insecure"].iloc[-1]
+    yr_recent = int(df["year"].iloc[-1])
+    fig.add_annotation(
+        x=yr_recent, y=r_recent,
+        text=f"{yr_recent}: {r_recent:.1f}%",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=10, color=pal["text"]),
+        ax=-40, ay=-20,
+        arrowcolor=pal["series1"],
+    )
+
+    fig.update_layout(
+        **base_layout(
+            pal,
+            "Food Insecurity Rate, 1998\u20132024",
+            "Share of households with low or very low food security. Source: IPUMS CPS Food Security Supplement.",
+        ),
+        yaxis_title="Percent of households",
+        xaxis_title=None,
+        showlegend=False,
+    )
+    save(fig, "food_security", pal_name)
+
+
+
 
 FIGURES = [
     fig_income_trend,
@@ -1004,6 +1207,9 @@ FIGURES = [
     fig_renter_burden_map,
     fig_saipe_poverty,
     fig_scorecard,
+    fig_deaths_of_despair,
+    fig_state_le_change_map,
+    fig_food_security,
 ]
 
 

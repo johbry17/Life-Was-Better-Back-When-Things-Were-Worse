@@ -184,7 +184,7 @@ Per-VMT rate is the appropriate normalized measure.
 | Victimization (NCVS) | ✅ 64.7 | ✅ 22.5 | ❌ | ❌ |
 | Violent crime (UCR) | ✅ 506 | ✅ 2019 | PDF ⚠️ | ✅ 2019 |
 | Education | ✅ 23.6% | ✅ 38.6% | ❌ | ACS 2008+ ✅ |
-| Happiness (GSS) | ✅ 89.5% | ✅ 79.7% | ❌ | ❌ |
+| Happiness (GSS) | ✅ 89.5% | ✅ 87.1% (pre-2021) | ❌ | ❌ |
 | Poverty | ✅ 13.7% | ✅ 11.1% | SAIPE ✅ | SAIPE ✅ |
 | Inequality | ✅ 8.76 | ✅ 10.22 | ❌ | ❌ |
 | Net worth (SCF) | ✅ $122K | ✅ $216K | ❌ | ❌ |
@@ -192,16 +192,41 @@ Per-VMT rate is the appropriate normalized measure.
 | Infant mortality | ✅ 7.3 | ✅ 5.6 | ❌ | ❌ |
 | Homicide | ✅ 7.4 | ✅ 5.0 | PDF ⚠️ | ✅ 2019 |
 | Traffic fatalities | ✅ 1.69 | ✅ 1.37 | ❌ | ❌ |
+| Drug overdose deaths | 1999 baseline: 6.1/100k | ✅ 32.6 (2022); 23.1 (2024) | ❌ | ❌ |
+| Suicide | 1999 baseline: 10.5/100k | ✅ 14.2 (2022) | ❌ | ❌ |
+| State life expectancy | ✅ USMDB (est. ~75.8 national avg) | ✅ USMDB 2022 | ✅ USMDB 1991-2022 | ✅ USMDB 2022 |
+| Food security | 1998 baseline: 11.8% (FSSTATUS not available 1996-97) | ✅ 13.5% (2023-24) | ❌ | ❌ |
+| World Happiness | 2011 baseline: 7.27 (rank 11) | ✅ 6.82 (2025, rank 23) | ❌ | ❌ |
 
 ---
 
-## 4. Outstanding Requirements
+## 4. Phase 3 Additions (2026-12-29)
 
-1. **UCR 1996 state data** — PDF extraction (pdfplumber)
-2. **CDC WONDER 1996 state life expectancy** — requires interactive query tool
-3. **AHS 1995 housing** — PDF-only pre-1997 tables; legacy microdata format
-4. **Working hours** — BLS.gov blocked; FRED requires API key
-5. **MEPS healthcare costs** — domain not resolvable in this environment
-6. **FARS state traffic** — microdata available but 34MB; not extracted
+### New Processed Datasets
 
-*Report prepared: 2026-11-29. All files verified readable and non-empty.*
+| Dataset | Key 1996/1999 value | Key Recent value | Notes |
+|---------|--------------------|-----------------:|-------|
+| `drug_overdose_national_1999_2024.csv` | 1999: 6.1/100k | 2022: 32.6; 2024: 23.1/100k | CDC WONDER, age-adjusted |
+| `suicide_national_1999_2024.csv` | 1999: 10.5/100k | 2022: 14.2/100k | CDC WONDER, age-adjusted |
+| `deaths_of_despair_national_1999_2024.csv` | 1999: 16.6/100k combined | 2022: 46.8/100k combined | Additive approximation |
+| `state_life_expectancy_historical_1991_2022.csv` | 1996: varies by state | 2022: varies (13 states declined) | USMDB, 51 geographies |
+| `food_security_national_1996_2024.csv` | 1998: 11.8% | 2023: 13.5% | IPUMS CPS-FSS; 1996-97 excluded (methodology change) |
+| `world_happiness_us_2011_2025.csv` | 2011: 7.27 (rank 11) | 2025: 6.82 (rank 23) | WHR 2026 Cantril ladder, 3yr avg |
+
+### Key Validation Findings
+
+- **Income deflator corrected:** The previously reported 71% real income gain was an error from mixing nominal and real values across different years. Corrected to 29% (chain-weighted C-CPI-U) or 20% (CPI-U), both measured 1996→2025 in 2025 dollars.
+- **State life expectancy gap confirmed:** 13 states had lower life expectancy in 2022 than in 1996 per USMDB. West Virginia: −2.4 years. The national +2.3 year improvement masks substantial geographic divergence.
+- **Drug overdose magnitude:** From ~6/100k (1999) to 32.6/100k (2022) — the largest single deterioration in any indicator in this dataset. The opioid epidemic killed over 100,000 Americans annually at peak.
+- **Food security cyclical, not improving:** 2023–2024 rates (13.5%) higher than pre-pandemic low (10%) and comparable to 1998–2000 baseline; not a simple improvement story.
+- **GSS happiness pre-2021 reframed:** The defensible pre-2021 decline is 2.4pp (89.5%→87.1%), not the ~10pp implied by showing pre- and post-redesign data as continuous.
+
+### Outstanding Requirements (Revised)
+
+1. **UCR 1996 state data** — PDF extraction still pending; not material to central findings
+2. **AHS 1995 housing** — PDF-only; not extracted; documented as limitation
+3. **MEPS healthcare costs** — Deferred; complex microdata harmonization
+4. **FARS state traffic** — Deferred; national trend adequate for central argument
+5. **State drug overdose by state** — Would strengthen geographic analysis but not critical for current publication
+
+*Phase 2 report: 2026-11-29. Phase 3 revisions: 2026-12-29.*
