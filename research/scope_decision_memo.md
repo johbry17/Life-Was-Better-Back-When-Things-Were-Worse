@@ -232,6 +232,20 @@ Based on all validated data, the indicators separate into three clear groups:
 | World Happiness Report ranking | **Added (supporting)** | Corroborates GSS happiness trend; US fell from #11 to #23 in international ranking |
 | NDCP childcare prices | **Context only** | No 1996 baseline; covers 2008–2022; mentioned in text but no chart |
 | College tuition (NCES) | **Context only** | Multi-section Excel too complex to parse reliably; mentioned in text but no chart |
-| MEPS healthcare costs | **Deferred** | Very complex microdata; not proportionate to analytical value given existing evidence |
+| MEPS healthcare costs | **Documented and preserved** | Microdata (codebooks + PUFID) preserved in `data/raw/healthcare_cost/meps_docs/`; macro story captured by CMS NHE25 |
 | FARS state traffic data | **Deferred** | National trend sufficient; state-level adds marginal value |
-| BLS working hours | **Deferred** | Only single-year snapshot available in acquired file |
+| BLS working hours | **Added (FRED series)** | AWHNONAG and CEU0500000007 historical series 1964–2026 acquired from FRED and preserved |
+
+---
+
+## 10. Phase 4 Final Publication Decisions (Added December 2026)
+
+| Indicator | Decision | Reason |
+|-----------|----------|--------|
+| NHE healthcare spending | **Added** | CMS NHE25 aggregate: 89% real per capita growth 1996–2023; share of GDP 13.3% → 17.6% |
+| OECD working hours international | **Added** | US works 466 hrs/yr more than Germany; important context for well-being paradox |
+| MEPS out-of-pocket costs | **Preserved, deferred** | Microdata documented; full extraction requires fixed-width parsing of 1996 ASCII PUF; macro story covered |
+| State LE change map | **Fixed** | Colorscale bug corrected: zmid=0 caused neutral zone to swallow all data; fixed with explicit zmin=-3, zmax=9 |
+| Food security | **Retained as supporting** | Cyclical pattern noted; not presented as either improvement or deterioration |
+| Working hours national trend | **Processed, not featured** | Minimal change (-0.6 hrs/wk 1996–2024) insufficient for main narrative; OECD international gap is the story |
+

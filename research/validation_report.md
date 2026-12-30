@@ -229,4 +229,60 @@ Per-VMT rate is the appropriate normalized measure.
 4. **FARS state traffic** — Deferred; national trend adequate for central argument
 5. **State drug overdose by state** — Would strengthen geographic analysis but not critical for current publication
 
-*Phase 2 report: 2026-11-29. Phase 3 revisions: 2026-12-29.*
+*Phase 2 report: 2026-11-29. Phase 3 revisions: 2026-12-29. Phase 4 (publication) revisions: 2026-12-29.*
+
+---
+
+## 5. Phase 4 Final Publication Additions (2026-12-29)
+
+### New Processed Datasets
+
+| Dataset | Key 1996 value | Key Recent value | Notes |
+|---------|----------------|-----------------|-------|
+| `national_healthcare_expenditure_1960_2025.csv` | 1996: $3,966/capita nominal; 13.3% GDP | 2023: $14,540/capita nominal; 17.6% GDP | CMS NHE25; real 2023$ using CPI-U |
+| `working_hours_national_1964_2026.csv` | 1996: 34.30 hrs/wk (AWHNONAG) | 2024: 33.72 hrs/wk | BLS/FRED monthly series → annual averages |
+| `working_hours_oecd_2023.csv` | — | 2023: US 1,805 hrs/yr vs Germany 1,339 | OECD 10-country snapshot |
+
+### New Figures
+
+| Figure | Description | Status |
+|--------|-------------|--------|
+| `healthcare_spending.png` | NHE as % of GDP, 1960–2025 | New |
+| `working_hours_oecd.png` | OECD bar chart, 10 countries, 2023 | New |
+
+### State LE Change Map Bug Fix (Critical)
+
+**Root cause identified:** The `zmid=0` parameter in `go.Choropleth` with no explicit zmin/zmax forces a symmetric colorscale range around 0. With data spanning -2.4 (WV) to +8.4 (DC), the range was set to ±8.4. The neutral (grey) zone covered changes from −2.52 to +2.52 years, placing WV's −2.43 year decline inside the neutral zone. Only NY (+3.9) and NJ (+3.5) showed non-neutral colors.
+
+**Fix applied:** Removed `zmid=0`. Set `zmin=-3, zmax=9`. Positioned the neutral point at the correct colorscale fraction: 3/12 = 0.25 (corresponding to 0 change). This gives:
+- WV (−2.43 yrs): position=0.048 → deep coral ✓
+- KY (−1.30 yrs): position=0.142 → coral ✓
+- Average improvement (+2.3 yrs): position=0.44 → moderate blue ✓
+- DC (+8.36 yrs): position=0.947 → deep navy ✓
+
+**Data was correct throughout.** The bug was entirely in colorscale parameterization.
+
+### MEPS Data Preservation
+
+The MEPS full-year consolidated household component PUF files (1996–2024, ~900 MB total) were inventoried, documented, and preserved:
+- Codebooks and documentation PDFs (61 files) copied to `data/raw/healthcare_cost/meps_docs/`
+- PUFID reference files (CSV and XLSX) preserved
+- NHE25 Summary (CMS aggregate data) extracted from zip and preserved in `data/raw/healthcare_cost/nhe25_summary/`
+- Full microdata files preserved in `data/raw/manual_extract/meps/` pending owner review and deletion decision
+
+MEPS microdata extraction deferred due to complexity of parsing the 1996 ASCII fixed-width format. Aggregate healthcare cost story covered by CMS NHE25 data.
+
+### Working Hours Data Preservation
+
+- `AWHNONAG.csv` → `data/raw/labor/`
+- `CEU0500000007.csv` → `data/raw/labor/`
+- `oecd_avg_annual_hours_worked_1988_2024.csv` → `data/raw/labor/`
+
+### Key Validation Findings (Phase 4)
+
+- **State LE map data confirmed**: 51 states with valid 1996 and 2022 observations, 13 declined, 38 improved. Pivot produces correct output. Bug was visualization-only.
+- **NHE real per capita growth**: 1996 $7,702 → 2023 $14,540 (2023$) = 89% real increase. Healthcare grew ~3× faster than real median HH income (29%).
+- **Working hours minimal change**: AWHNONAG 1996: 34.30 hrs/wk → 2024: 33.72 hrs/wk (−0.58 hrs). OECD US: 1887 hrs/yr (1996) → 1805 hrs/yr (2023) (−4.3%).
+- **US vs Germany gap**: 1,805 − 1,339 = 466 hours more per year (nearly 12 extra 40-hour weeks).
+- **Income deflator note**: The 71% figure in earlier documentation was an error (mixing nominal and real values). Corrected to 29% (chain-weighted) or 20% (CPI-U).
+

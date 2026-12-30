@@ -234,8 +234,22 @@ cp .env.example .env
 
 # 3. Download all source data
 python scripts/acquisition/acquire_all.py
+# USMDB, CDC WONDER, IPUMS CPS-FSS require manual download; see data/raw/manual_extract/data_sources.md
 
 # 4. Build processed datasets
 python scripts/processing/extract_gss_happiness.py
 python scripts/processing/process_geography.py
+python scripts/processing/process_income_national.py
+python scripts/processing/process_deaths_of_despair.py
+python scripts/processing/process_state_life_expectancy.py
+python scripts/processing/process_food_security.py
+python scripts/processing/process_world_happiness.py
+python scripts/processing/process_labor_hours.py
+python scripts/processing/process_healthcare_costs.py
+
+# 5. Generate figures (21 charts × 2 themes = 42 PNGs)
+python analysis/create_figures.py
+
+# 6. Render site
+quarto render
 ```

@@ -132,6 +132,9 @@ python scripts/processing/process_deaths_of_despair.py    # CDC WONDER drug OD +
 python scripts/processing/process_state_life_expectancy.py  # USMDB state LE (~2 min)
 python scripts/processing/process_food_security.py        # IPUMS CPS-FSS (~2 min)
 python scripts/processing/process_world_happiness.py      # WHR US data
+python scripts/processing/process_labor_hours.py          # BLS + OECD working hours
+python scripts/processing/process_healthcare_costs.py     # CMS NHE25 aggregate spending
+python scripts/processing/process_meps_healthcare.py         # MEPS OOP + uninsured (requires internet; downloads Stata format programs from AHRQ)
 
 # 5. Generate figures
 python analysis/create_figures.py
@@ -144,15 +147,40 @@ The acquisition scripts skip files that already exist. Processing scripts are sa
 
 ## Deferred Indicators
 
-The following data were acquired and evaluated but not incorporated:
+The following data were acquired and evaluated but not incorporated into the central analysis:
 
 | Indicator | Status |
 |-----------|--------|
-| Healthcare out-of-pocket (MEPS, 1996–2022) | Acquired; harmonization required; deferred |
+| Healthcare out-of-pocket (MEPS, 1996–2022) | Acquired and documented in `data/raw/healthcare_cost/`; full extraction requires fixed-width parsing of 1996 ASCII PUF; macro story captured by CMS NHE aggregate data |
 | Childcare prices (NDCP, 2008–2022) | Acquired; no 1996 baseline; mentioned in context |
 | College tuition (NCES tabn330.10) | Acquired; multi-section table complex to parse; mentioned in context |
 | State-level FARS traffic data | National trend sufficient; microdata deferred |
-| Working hours (BLS cpsa2025) | Single-year snapshot only; historical series not in this file |
+
+### Healthcare spending approach
+
+This project uses two complementary healthcare cost measures:
+
+**CMS National Health Expenditure Accounts (NHE25):** Total national health expenditures as a percentage of GDP and per capita in inflation-adjusted dollars. This is the most authoritative aggregate accounting of all healthcare payments in the economy. Used for the economy-wide story (13.3% → 17.6% of GDP).
+
+**MEPS (Medical Expenditure Panel Survey):** Full-year consolidated household component data for all 28 annual files (1996–2023). Provides population-weighted national estimates of:
+- Mean total healthcare expenditure per person
+- Mean out-of-pocket (OOP) expenditure per person
+- Percent uninsured all year (INSCOV=3)
+- Percent with any private insurance (INSCOV=1)
+
+**Extraction method:** For 1996–2016 (ASCII fixed-width .dat format), column positions were obtained by fetching AHRQ's published Stata format programs from `meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp` and parsing with `pandas.read_fwf`. For 2017–2023 (Excel .xlsx format), direct XML parsing using `lxml.etree.iterparse` on `xl/worksheets/sheet1.xml` inside the xlsx zip was necessary because `openpyxl`/`pandas.read_excel` are prohibitively slow on 90–150 MB files.
+
+**CPI-U deflation:** All expenditure figures deflated to 2023 dollars using BLS CPI-U annual averages (1982–84 = 100). Base year CPI-U 2023 = 304.7.
+
+**INSCOV interpretation:** INSCOV=3 identifies persons uninsured throughout the entire reference year. This differs from point-in-time or any-time-during-year estimates used by CPS/NHIS (which report ~15–16% for 1996). The MEPS full-year uninsured rate (~12% for 1996) is the more conservative and consistent measure across the 1996–2023 series.
+
+The MEPS annual PUF files are preserved in `data/raw/manual_extract/meps/` (codebooks and documentation in `data/raw/healthcare_cost/meps_docs/`). See `scripts/processing/process_meps_healthcare.py` for the full extraction workflow.
+
+### Working hours data decisions
+
+The BLS AWHNONAG series (average weekly hours for production and nonsupervisory employees, total private sector) is used as the primary national working hours indicator. This series begins in 1964 and extends to present. The companion series CEU0500000007 (all employees, same sector) tracks closely and is preserved for reference.
+
+For the international comparison, the OECD average annual hours actually worked per worker series is used. This measures actual hours worked — accounting for vacations, sick leave, and part-time — which is not equivalent to the BLS weekly hours series. These series should not be combined into a single trend chart or compared numerically. The BLS series is used for the domestic trend (which shows minimal change); the OECD series is used for the international comparison (which shows the US working substantially more than European peers). The OECD series covers 10 peer nations from 1988 to 2024.
 
 ## Software
 

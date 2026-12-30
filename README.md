@@ -43,12 +43,20 @@ This project investigates fifteen indicators of American living standards, healt
 | Housing cost burden | No 1996 baseline; 48% of renters cost-burdened in 2023 |
 | Food security | Cyclical; 2023–24 rate (13.5%) above pre-pandemic low, below recession peak |
 | Income distribution | Median up 29%; mean wealth up 173%; concentration at top |
+| Healthcare spending | NHE per capita grew 89% in real terms (1996–2023), 3× faster than household income |
+| Working hours | Minimal change since 1996; US works 466 hrs/yr more than Germany |
 
 **The central finding:** National averages improved substantially, but those averages mask profound geographic divergence. The drug overdose crisis killed more Americans in 2022 than all violent crime combined, concentrated in the same rural and Appalachian communities where life expectancy has declined. The "paradox" between improving statistics and declining wellbeing is partly real: for a substantial minority of Americans, the statistics themselves are worse.
 
 ---
 
 ## Selected Figures
+
+### Thirteen states had lower life expectancy in 2022 than in 1996
+
+![State life expectancy change 1996 to 2022](reports/figures/light/state_le_change_map.png)
+
+*Coral/warm = life expectancy declined since 1996. West Virginia (−2.4 yrs), New Mexico (−1.8 yrs), and Kentucky (−1.3 yrs) show the steepest declines. DC (+8.4 yrs), New York (+3.9 yrs), and New Jersey (+3.5 yrs) improved most.*
 
 ### Drug overdose deaths increased fivefold while violent crime fell
 
@@ -109,6 +117,10 @@ This project investigates fifteen indicators of American living standards, healt
 | Income inequality | Census Bureau P60-282 | Table A-5 |
 | Family net worth | Federal Reserve SCF | Table 4, real 2025$ |
 | Infant mortality | NCHS | HUS 2020–21; NCHS data briefs |
+| National healthcare expenditure | CMS National Health Expenditure Accounts | NHE25 Summary (Table 1) |
+| Personal healthcare costs (OOP, insured) | AHRQ MEPS | FYC Full-Year Consolidated, 1996–2023 (28 annual files) |
+| Avg weekly hours (national, historical) | BLS / FRED | AWHNONAG, CEU0500000007 |
+| Avg annual hours worked (international) | OECD | DSD_HW@DF_AVG_ANN_HRS_WKD (10 countries) |
 
 ---
 
@@ -124,6 +136,8 @@ This project investigates fifteen indicators of American living standards, healt
 │   │   ├── education/    # CPS attainment, NCES tuition
 │   │   ├── wellbeing/    # GSS Stata file, CPS-FSS, WHR
 │   │   ├── childcare/    # NDCP childcare prices (deferred)
+│   │   ├── healthcare_cost/  # CMS NHE25; MEPS documentation + raw extract
+│   │   ├── labor/        # BLS FRED series; OECD working hours
 │   │   └── geography/    # Census TIGER/Line shapefiles
 │   ├── processed/        # Cleaned datasets (committed; 25 files)
 │   ├── reference/        # FIPS crosswalk
@@ -191,6 +205,9 @@ python scripts/processing/process_deaths_of_despair.py
 python scripts/processing/process_state_life_expectancy.py   # ~2 min
 python scripts/processing/process_food_security.py           # ~2 min
 python scripts/processing/process_world_happiness.py
+python scripts/processing/process_labor_hours.py             # BLS + OECD working hours
+python scripts/processing/process_healthcare_costs.py        # CMS NHE25 aggregate spending
+python scripts/processing/process_meps_healthcare.py         # MEPS OOP + uninsured (fetches AHRQ Stata format programs)
 ```
 
 ### 5. Generate figures
@@ -199,7 +216,7 @@ python scripts/processing/process_world_happiness.py
 python analysis/create_figures.py
 ```
 
-Outputs 38 PNG files (19 charts × 2 color modes) to `reports/figures/`.
+Outputs 44 PNG files (22 charts × 2 color modes) to `reports/figures/`.
 
 ### 6. Render site
 
@@ -218,7 +235,7 @@ quarto render
 - **SAIPE 1996 uncertainty:** Model-based estimates benchmarked to the 1990 census carry higher uncertainty than post-2005 estimates.
 - **State violent crime (1996):** UCR 1996 state data is PDF-only and was not extracted.
 - **Food security 1996–97:** The standard FSSTATUS variable uses a post-1998 methodology. This series begins at 1998.
-- **Deferred indicators:** Healthcare costs (MEPS complex microdata), intergenerational mobility (different analytical frame), state-level FARS traffic (national sufficient).
+- **Deferred indicators:** Intergenerational mobility (different analytical frame), state-level FARS traffic (national sufficient), state-level drug overdose (would strengthen geographic analysis but CDC WONDER requires additional queries).
 
 ---
 

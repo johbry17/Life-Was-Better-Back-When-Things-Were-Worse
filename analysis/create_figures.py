@@ -1076,31 +1076,46 @@ def fig_state_le_change_map(pal, pal_name):
     pivot["change"] = pivot["le_2022"] - pivot["le_1996"]
     pivot = pivot.dropna(subset=["change"])
 
-    # Diverging color scale centered at 0 (national average ~+2.3 years)
-    # Coral for decline, teal for improvement
-    colorscale = [
-        [0.0, pal["series3"]],       # largest decline → coral/warm
-        [0.35, pal["muted"]],        # near-zero change → neutral
-        [0.65, pal["muted"]],
-        [1.0, pal["series1"]],       # largest gain → navy/teal
-    ] if pal_name == "light" else [
-        [0.0, pal["series2"]],
-        [0.35, pal["muted"]],
-        [0.65, pal["muted"]],
-        [1.0, pal["series1"]],
-    ]
+    # Diverging color scale with 0 as the true neutral point.
+    # Bug note: zmid=0 with no explicit zmin/zmax forces a symmetric range
+    # around 0, which — given DC's +8.4 outlier — stretches to ±8.4.
+    # This places every state with a change between ±2.5 years into the
+    # neutral grey zone, leaving only NY, NJ, MD, CA with visible color.
+    # Fix: set zmin/zmax explicitly and position the neutral point manually.
+    #
+    # Data range: −2.4 (WV) to +8.4 (DC).
+    # We set zmin=−3, zmax=9; neutral at 3/(3+9)=0.25 of the scale.
+    # This gives every state a distinguishable color relative to zero change.
+    ZMIN, ZMAX = -3.0, 9.0
+    # Neutral at 0: fraction = (0 − zmin) / (zmax − zmin) = 3/12 = 0.25
+    ZNEUTRAL = (0.0 - ZMIN) / (ZMAX - ZMIN)
+
+    if pal_name == "light":
+        colorscale = [
+            [0.0,      pal["series3"]],   # largest decline → coral
+            [ZNEUTRAL, pal["muted"]],     # zero change → neutral grey
+            [1.0,      pal["series1"]],   # largest gain → navy
+        ]
+    else:
+        colorscale = [
+            [0.0,      pal["series2"]],   # largest decline → warm coral
+            [ZNEUTRAL, pal["muted"]],
+            [1.0,      pal["series1"]],   # largest gain → teal
+        ]
 
     fig = go.Figure(go.Choropleth(
         locations=pivot["state_abbr"],
         z=pivot["change"],
         locationmode="USA-states",
         colorscale=colorscale,
-        zmid=0,
+        zmin=ZMIN,
+        zmax=ZMAX,
         colorbar=dict(
             title=dict(text="Years", font=dict(color=pal["text"])),
             tickfont=dict(color=pal["text"]),
             len=0.7,
             tickformat="+.1f",
+            tickvals=[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8],
         ),
         hovertemplate="%{location}: %{z:+.1f} yrs<extra></extra>",
         marker_line_color=pal["bg"],
@@ -1188,6 +1203,200 @@ def fig_food_security(pal, pal_name):
     save(fig, "food_security", pal_name)
 
 
+# ── 20. Healthcare spending as % of GDP ───────────────────────────────────────
+
+def fig_healthcare_spending(pal, pal_name):
+    """
+    National health expenditure as a percentage of GDP, 1960-2025.
+    Shows the dramatic rise in healthcare's share of the economy.
+    Source: CMS National Health Expenditure Accounts (NHE25).
+    """
+    df = pd.read_csv(PROC / "national_healthcare_expenditure_1960_2025.csv")
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=df["year"], y=df["nhe_pct_gdp"],
+        mode="lines", fill="tozeroy",
+        fillcolor=pal["ci_fill"],
+        line=dict(color=pal["series1"], width=2.5),
+        hovertemplate="%{x}: %{y:.1f}%<extra></extra>",
+        name="NHE % of GDP",
+    ))
+
+    # 1996 reference
+    v1996 = df.loc[df["year"] == 1996, "nhe_pct_gdp"].values[0]
+    v2023 = df.loc[df["year"] == 2023, "nhe_pct_gdp"].values[0]
+    fig.add_vline(x=1996, line_dash="dot", line_color=pal["reference"], line_width=1)
+    fig.add_annotation(
+        x=1996, y=v1996,
+        text=f"1996: {v1996:.1f}%",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=10, color=pal["text"]),
+        ax=30, ay=-25,
+        arrowcolor=pal["reference"],
+    )
+    fig.add_annotation(
+        x=2023, y=v2023,
+        text=f"2023: {v2023:.1f}%",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=10, color=pal["text"]),
+        ax=-40, ay=-25,
+        arrowcolor=pal["series1"],
+    )
+
+    fig.update_layout(
+        **base_layout(
+            pal,
+            "Healthcare Spending as a Share of the Economy, 1960\u20132025",
+            "National Health Expenditures as % of GDP. Source: CMS National Health Expenditure Accounts.",
+        ),
+        yaxis_title="Percent of GDP",
+        xaxis_title=None,
+        showlegend=False,
+    )
+    save(fig, "healthcare_spending", pal_name)
+
+
+# ── 21. OECD working hours: international comparison ─────────────────────────
+
+def fig_working_hours_oecd(pal, pal_name):
+    """
+    Average annual hours actually worked per worker, selected countries, 2023.
+    Source: OECD Average Annual Hours Worked dataset.
+    Shows US working substantially more than most European peers.
+    """
+    df = pd.read_csv(PROC / "working_hours_oecd_2023.csv")
+    df = df.dropna(subset=["annual_hours_2023"]).sort_values("annual_hours_2023")
+
+    colors = [pal["series3"] if c == "United States" else pal["series1"] for c in df["country"]]
+
+    fig = go.Figure(go.Bar(
+        x=df["annual_hours_2023"],
+        y=df["country"],
+        orientation="h",
+        marker_color=colors,
+        hovertemplate="%{y}: %{x:,.0f} hrs/year<extra></extra>",
+    ))
+
+    # Reference line at US value
+    us_val = df.loc[df["country"] == "United States", "annual_hours_2023"].values[0]
+    fig.add_vline(
+        x=us_val, line_dash="dot",
+        line_color=pal["series3"] if pal_name == "light" else pal["series2"],
+        line_width=1.5,
+    )
+
+    layout = base_layout(
+        pal,
+        "Annual Hours Worked per Worker, 2023",
+        "Average actual hours worked per employed person. Source: OECD Average Annual Hours Worked.",
+        height=380,
+        margin=dict(l=120, r=60, t=90, b=60),
+    )
+    layout["xaxis"] = dict(
+        title="Hours per year",
+        gridcolor=pal["grid"],
+        tickfont=dict(color=pal["text_muted"]),
+        range=[1200, 2000],
+    )
+    layout["yaxis"] = dict(
+        gridcolor="rgba(0,0,0,0)",
+        tickfont=dict(color=pal["text"], size=10),
+    )
+    layout["showlegend"] = False
+    fig.update_layout(**layout)
+    save_tall(fig, "working_hours_oecd", pal_name, height=380)
+
+
+# ── 22. MEPS healthcare costs: out-of-pocket and uninsured ──────────────────
+
+def fig_meps_healthcare(pal, pal_name):
+    """
+    Two-panel chart from MEPS FYC microdata (1996-2023):
+      Left:  Mean OOP spending per person (real 2023 dollars)
+      Right: Percent uninsured all year (INSCOV=3)
+
+    Key findings:
+      Real OOP grew +43% (1996: $701 -> 2023: $1,001 in 2023$)
+      Uninsured rate (all-year) fell from 12.2% to 6.3% -- ACA effect visible
+
+    Source: AHRQ MEPS Full-Year Consolidated files, weighted estimates.
+    """
+    df = pd.read_csv(PROC / "healthcare_cost_meps_1996_2023.csv")
+
+    fig = make_subplots(
+        rows=1, cols=2,
+        subplot_titles=[
+            "Out-of-Pocket Spending per Person",
+            "Uninsured All Year (INSCOV = 3)",
+        ],
+        horizontal_spacing=0.14,
+    )
+
+    fig.add_trace(go.Scatter(
+        x=df["year"], y=df["mean_totslf_2023usd"],
+        mode="lines+markers",
+        line=dict(color=pal["series1"], width=2.5),
+        marker=dict(size=4),
+        hovertemplate="%{x}: $%{y:,.0f}<extra></extra>",
+        showlegend=False,
+    ), row=1, col=1)
+
+    fig.add_trace(go.Scatter(
+        x=df["year"], y=df["pct_uninsured"],
+        mode="lines+markers",
+        line=dict(color=pal["series3"], width=2.5),
+        marker=dict(size=4),
+        hovertemplate="%{x}: %{y:.1f}%<extra></extra>",
+        showlegend=False,
+    ), row=1, col=2)
+
+    # Annotate 1996 and 2023 on OOP panel
+    r96 = df.loc[df["year"] == 1996, "mean_totslf_2023usd"].values[0]
+    r23 = df.loc[df["year"] == 2023, "mean_totslf_2023usd"].values[0]
+    fig.add_annotation(
+        x=1996, y=r96, text=f"1996: ${r96:,.0f}",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=9, color=pal["text_muted"]), ax=25, ay=-20,
+        arrowcolor=pal["reference"], row=1, col=1,
+    )
+    fig.add_annotation(
+        x=2023, y=r23, text=f"2023: ${r23:,.0f}",
+        showarrow=True, arrowhead=2, arrowsize=0.8,
+        font=dict(size=9, color=pal["text"]), ax=-40, ay=-20,
+        arrowcolor=pal["series1"], row=1, col=1,
+    )
+
+    # ACA annotation on uninsured panel
+    fig.add_vline(x=2014, line_dash="dot", line_color=pal["muted"], line_width=1, row=1, col=2)
+    fig.add_annotation(
+        x=2015, y=df["pct_uninsured"].max() * 0.9,
+        text="ACA",
+        showarrow=False, font=dict(size=8, color=pal["text_muted"]),
+        xanchor="left", row=1, col=2,
+    )
+
+    fig.update_annotations(font=dict(color=pal["text"]))
+
+    layout = base_layout(
+        pal,
+        "Personal Healthcare Costs, 1996\u20132023",
+        "MEPS FYC microdata, population-weighted estimates. Left: real 2023 USD. Right: INSCOV=3 (uninsured all year).",
+    )
+    for axis_key in ["xaxis", "yaxis", "xaxis2", "yaxis2"]:
+        layout[axis_key] = dict(
+            gridcolor=pal["grid"],
+            linecolor=pal["grid"],
+            tickfont=dict(color=pal["text_muted"]),
+        )
+    layout["yaxis"]["title_text"] = "2023 dollars"
+    layout["yaxis"]["tickprefix"] = "$"
+    layout["yaxis2"]["title_text"] = "Percent"
+    layout["yaxis2"]["ticksuffix"] = "%"
+
+    fig.update_layout(**layout)
+    save(fig, "meps_healthcare", pal_name)
 
 
 FIGURES = [
@@ -1210,6 +1419,9 @@ FIGURES = [
     fig_deaths_of_despair,
     fig_state_le_change_map,
     fig_food_security,
+    fig_healthcare_spending,
+    fig_working_hours_oecd,
+    fig_meps_healthcare,
 ]
 
 

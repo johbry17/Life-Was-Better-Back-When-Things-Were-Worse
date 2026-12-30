@@ -553,6 +553,41 @@ ul.task-list li input[type="checkbox"] {
 <td>2024</td>
 <td>State</td>
 </tr>
+<tr class="even">
+<td>National healthcare expenditure</td>
+<td>CMS National Health Expenditure Accounts</td>
+<td>NHE25_Summary (Table 1)</td>
+<td>1960–2025</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Avg weekly hours (production workers)</td>
+<td>BLS / FRED</td>
+<td>AWHNONAG</td>
+<td>1964–2026</td>
+<td>National</td>
+</tr>
+<tr class="even">
+<td>Avg weekly hours (all employees)</td>
+<td>BLS / FRED</td>
+<td>CEU0500000007</td>
+<td>1964–2026</td>
+<td>National</td>
+</tr>
+<tr class="odd">
+<td>Avg annual hours worked (international)</td>
+<td>OECD</td>
+<td>DSD_HW@DF_AVG_ANN_HRS_WKD</td>
+<td>1988–2024</td>
+<td>Country</td>
+</tr>
+<tr class="even">
+<td>MEPS healthcare micro-data (extracted)</td>
+<td>AHRQ MEPS</td>
+<td>Full-Year Consolidated FY HC files</td>
+<td>1996–2023</td>
+<td>National</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -816,6 +851,26 @@ ul.task-list li input[type="checkbox"] {
 <td>NCHS infant mortality rate</td>
 </tr>
 <tr class="odd">
+<td><code>national_healthcare_expenditure_1960_2025.csv</code></td>
+<td>66</td>
+<td>CMS NHE per capita, % GDP, real 2023$</td>
+</tr>
+<tr class="even">
+<td><code>healthcare_cost_meps_1996_2023.csv</code></td>
+<td>28</td>
+<td>MEPS weighted estimates: OOP, total expenditure, uninsured rate by year</td>
+</tr>
+<tr class="odd">
+<td><code>working_hours_national_1964_2026.csv</code></td>
+<td>63</td>
+<td>BLS AWHNONAG and CEU0500000007 annual averages</td>
+</tr>
+<tr class="even">
+<td><code>working_hours_oecd_2023.csv</code></td>
+<td>10</td>
+<td>OECD average annual hours, 10 countries, 2023</td>
+</tr>
+<tr class="odd">
 <td><code>states_2024.gpkg</code></td>
 <td>51</td>
 <td>State boundaries (GeoPackage, EPSG:4269)</td>
@@ -840,8 +895,8 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>MEPS healthcare expenditure microdata (AHRQ, 1996–2022)</td>
-<td>Complex variable harmonization required; healthcare cost narrative adequately covered by context</td>
+<td>MEPS healthcare micro-data (extracted)</td>
+<td>Microdata extracted for all 28 FYC files 1996–2023; <code>data/raw/healthcare_cost/meps_extract_1996_2023.csv</code> and <code>data/processed/healthcare_cost_meps_1996_2023.csv</code></td>
 </tr>
 <tr class="even">
 <td>FARS microdata 1996 and 2024 (NHTSA)</td>

@@ -397,7 +397,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
   <li><a href="#execution-order" id="toc-execution-order" class="nav-link" data-scroll-target="#execution-order">Execution Order</a></li>
-  <li><a href="#deferred-indicators" id="toc-deferred-indicators" class="nav-link" data-scroll-target="#deferred-indicators">Deferred Indicators</a></li>
+  <li><a href="#deferred-indicators" id="toc-deferred-indicators" class="nav-link" data-scroll-target="#deferred-indicators">Deferred Indicators</a>
+  <ul class="collapse">
+  <li><a href="#healthcare-spending-approach" id="toc-healthcare-spending-approach" class="nav-link" data-scroll-target="#healthcare-spending-approach">Healthcare spending approach</a></li>
+  <li><a href="#working-hours-data-decisions" id="toc-working-hours-data-decisions" class="nav-link" data-scroll-target="#working-hours-data-decisions">Working hours data decisions</a></li>
+  </ul></li>
   <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">Software</a></li>
   </ul>
 </nav>
@@ -527,17 +531,20 @@ window.Quarto = {
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_state_life_expectancy.py  <span class="co"># USMDB state LE (~2 min)</span></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_food_security.py        <span class="co"># IPUMS CPS-FSS (~2 min)</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_world_happiness.py      <span class="co"># WHR US data</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Generate figures</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> analysis/create_figures.py</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_labor_hours.py          <span class="co"># BLS + OECD working hours</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_healthcare_costs.py     <span class="co"># CMS NHE25 aggregate spending</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_meps_healthcare.py         <span class="co"># MEPS OOP + uninsured (requires internet; downloads Stata format programs from AHRQ)</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Render site</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Generate figures</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> analysis/create_figures.py</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Render site</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The acquisition scripts skip files that already exist. Processing scripts are safe to re-run. Figure generation overwrites existing PNG files.</p>
 </section>
 <section id="deferred-indicators" class="level2">
 <h2 class="anchored" data-anchor-id="deferred-indicators">Deferred Indicators</h2>
-<p>The following data were acquired and evaluated but not incorporated:</p>
+<p>The following data were acquired and evaluated but not incorporated into the central analysis:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 57%">
@@ -552,7 +559,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Healthcare out-of-pocket (MEPS, 1996–2022)</td>
-<td>Acquired; harmonization required; deferred</td>
+<td>Acquired and documented in <code>data/raw/healthcare_cost/</code>; full extraction requires fixed-width parsing of 1996 ASCII PUF; macro story captured by CMS NHE aggregate data</td>
 </tr>
 <tr class="even">
 <td>Childcare prices (NDCP, 2008–2022)</td>
@@ -566,12 +573,23 @@ window.Quarto = {
 <td>State-level FARS traffic data</td>
 <td>National trend sufficient; microdata deferred</td>
 </tr>
-<tr class="odd">
-<td>Working hours (BLS cpsa2025)</td>
-<td>Single-year snapshot only; historical series not in this file</td>
-</tr>
 </tbody>
 </table>
+<section id="healthcare-spending-approach" class="level3">
+<h3 class="anchored" data-anchor-id="healthcare-spending-approach">Healthcare spending approach</h3>
+<p>This project uses two complementary healthcare cost measures:</p>
+<p><strong>CMS National Health Expenditure Accounts (NHE25):</strong> Total national health expenditures as a percentage of GDP and per capita in inflation-adjusted dollars. This is the most authoritative aggregate accounting of all healthcare payments in the economy. Used for the economy-wide story (13.3% → 17.6% of GDP).</p>
+<p><strong>MEPS (Medical Expenditure Panel Survey):</strong> Full-year consolidated household component data for all 28 annual files (1996–2023). Provides population-weighted national estimates of: - Mean total healthcare expenditure per person - Mean out-of-pocket (OOP) expenditure per person - Percent uninsured all year (INSCOV=3) - Percent with any private insurance (INSCOV=1)</p>
+<p><strong>Extraction method:</strong> For 1996–2016 (ASCII fixed-width .dat format), column positions were obtained by fetching AHRQ’s published Stata format programs from <code>meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp</code> and parsing with <code>pandas.read_fwf</code>. For 2017–2023 (Excel .xlsx format), direct XML parsing using <code>lxml.etree.iterparse</code> on <code>xl/worksheets/sheet1.xml</code> inside the xlsx zip was necessary because <code>openpyxl</code>/<code>pandas.read_excel</code> are prohibitively slow on 90–150 MB files.</p>
+<p><strong>CPI-U deflation:</strong> All expenditure figures deflated to 2023 dollars using BLS CPI-U annual averages (1982–84 = 100). Base year CPI-U 2023 = 304.7.</p>
+<p><strong>INSCOV interpretation:</strong> INSCOV=3 identifies persons uninsured throughout the entire reference year. This differs from point-in-time or any-time-during-year estimates used by CPS/NHIS (which report ~15–16% for 1996). The MEPS full-year uninsured rate (~12% for 1996) is the more conservative and consistent measure across the 1996–2023 series.</p>
+<p>The MEPS annual PUF files are preserved in <code>data/raw/manual_extract/meps/</code> (codebooks and documentation in <code>data/raw/healthcare_cost/meps_docs/</code>). See <code>scripts/processing/process_meps_healthcare.py</code> for the full extraction workflow.</p>
+</section>
+<section id="working-hours-data-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="working-hours-data-decisions">Working hours data decisions</h3>
+<p>The BLS AWHNONAG series (average weekly hours for production and nonsupervisory employees, total private sector) is used as the primary national working hours indicator. This series begins in 1964 and extends to present. The companion series CEU0500000007 (all employees, same sector) tracks closely and is preserved for reference.</p>
+<p>For the international comparison, the OECD average annual hours actually worked per worker series is used. This measures actual hours worked — accounting for vacations, sick leave, and part-time — which is not equivalent to the BLS weekly hours series. These series should not be combined into a single trend chart or compared numerically. The BLS series is used for the domestic trend (which shows minimal change); the OECD series is used for the international comparison (which shows the US working substantially more than European peers). The OECD series covers 10 peer nations from 1988 to 2024.</p>
+</section>
 </section>
 <section id="software" class="level2">
 <h2 class="anchored" data-anchor-id="software">Software</h2>

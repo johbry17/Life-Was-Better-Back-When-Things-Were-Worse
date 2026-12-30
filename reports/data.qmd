@@ -32,6 +32,11 @@ subtitle: "Sources, variables, coverage, and known limitations"
 | Family net worth | Federal Reserve SCF | Table 4, real 2025$ | 1989–2025 | National |
 | Infant mortality | NCHS | HUS 2020–21; NCHS data briefs | 1950–2022 | National |
 | State boundaries | Census TIGER/Line | tl_2024_us_state | 2024 | State |
+| National healthcare expenditure | CMS National Health Expenditure Accounts | NHE25_Summary (Table 1) | 1960–2025 | National |
+| Avg weekly hours (production workers) | BLS / FRED | AWHNONAG | 1964–2026 | National |
+| Avg weekly hours (all employees) | BLS / FRED | CEU0500000007 | 1964–2026 | National |
+| Avg annual hours worked (international) | OECD | DSD_HW@DF_AVG_ANN_HRS_WKD | 1988–2024 | Country |
+| MEPS healthcare micro-data (extracted) | AHRQ MEPS | Full-Year Consolidated FY HC files | 1996–2023 | National |
 
 ## Variable Definitions
 
@@ -157,6 +162,10 @@ All processed datasets are stored in `data/processed/` and committed to this rep
 | `acs_state_renter_burden_2005_2024.csv` | 988 | ACS state renter cost burden |
 | `acs_state_owner_burden_2005_2024.csv` | 988 | ACS state owner cost burden |
 | `infant_mortality_national_1950_2022.csv` | 46 | NCHS infant mortality rate |
+| `national_healthcare_expenditure_1960_2025.csv` | 66 | CMS NHE per capita, % GDP, real 2023$ |
+| `healthcare_cost_meps_1996_2023.csv` | 28 | MEPS weighted estimates: OOP, total expenditure, uninsured rate by year |
+| `working_hours_national_1964_2026.csv` | 63 | BLS AWHNONAG and CEU0500000007 annual averages |
+| `working_hours_oecd_2023.csv` | 10 | OECD average annual hours, 10 countries, 2023 |
 | `states_2024.gpkg` | 51 | State boundaries (GeoPackage, EPSG:4269) |
 
 Raw source files are stored in `data/raw/` and are not committed. Run the acquisition scripts to reproduce them (see [Methods](methods.qmd)).
@@ -167,7 +176,7 @@ The following datasets were acquired and evaluated but not incorporated into the
 
 | Source | Reason deferred |
 |--------|----------------|
-| MEPS healthcare expenditure microdata (AHRQ, 1996–2022) | Complex variable harmonization required; healthcare cost narrative adequately covered by context |
+| MEPS healthcare micro-data (extracted) | Microdata extracted for all 28 FYC files 1996–2023; `data/raw/healthcare_cost/meps_extract_1996_2023.csv` and `data/processed/healthcare_cost_meps_1996_2023.csv` |
 | FARS microdata 1996 and 2024 (NHTSA) | National traffic fatality trend adequately represented by published NHTSA values; state-level FARS analysis deferred |
 | NDCP childcare prices (DOL, 2008–2022) | No 1996 baseline; covers childcare center costs only from 2008; mentioned as context in Methods |
 | NCES college tuition (tabn330.10, 1963–2024) | Multi-section Excel structure unreliable to parse at the institution-type level needed; mentioned as context |

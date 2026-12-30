@@ -351,6 +351,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#state-life-expectancy" id="toc-state-life-expectancy" class="nav-link" data-scroll-target="#state-life-expectancy">State Life Expectancy</a></li>
   <li><a href="#state-income" id="toc-state-income" class="nav-link" data-scroll-target="#state-income">State Income</a></li>
   </ul></li>
+  <li><a href="#healthcare-spending" id="toc-healthcare-spending" class="nav-link" data-scroll-target="#healthcare-spending">Healthcare Spending</a></li>
+  <li><a href="#working-hours-in-international-context" id="toc-working-hours-in-international-context" class="nav-link" data-scroll-target="#working-hours-in-international-context">Working Hours in International Context</a></li>
   </ul>
 </nav>
     </div>
@@ -473,7 +475,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Census Bureau CPS ASEC, Table H-05, All Races. Real 2025 dollars using C-CPI-U (2000+) and R-CPI-U-RS (pre-2000).</p>
 </div>
 <p>Nominal median household income rose from $35,490 in 1996 to $80,610 in 2023 and $87,460 in 2025. Adjusted to real 2025 dollars using the Census Bureau’s chain-weighted price index, the same comparison is $67,980 (1996) to $87,460 (2025) — a 29 percent real gain over 29 years.</p>
-<p>The choice of deflator significantly affects this comparison. The chain-weighted C-CPI-U accounts for substitution effects (people switch to cheaper goods when prices rise) and shows less inflation than the traditional fixed-basket CPI-U. Using the conventional CPI-U, the same nominal income gain appears larger in real terms — roughly 71 percent, as reported in some published comparisons. Neither is “wrong”; they answer slightly different questions. The Census Bureau’s preferred measure is the chain-weighted series used here.</p>
+<p>The choice of deflator significantly affects this comparison. The chain-weighted C-CPI-U accounts for substitution effects (people switch to cheaper goods when prices rise) and shows less inflation than the traditional fixed-basket CPI-U. Using the conventional CPI-U, the same nominal income gain appears smaller in real terms — roughly 20 percent, compared with 29 percent from the chain-weighted index. Neither is “wrong”; they answer slightly different questions. The Census Bureau’s preferred measure is the chain-weighted series used here.</p>
+<p><strong>Note on published figures:</strong> Some sources cite approximately 71 percent real income growth from 1996 to 2023. This figure is an error — typically arising from comparing 1996 nominal mean income with 2023 median or real income, or from using a nominal comparison without proper inflation adjustment. Neither the chain-weighted (29%) nor the CPI-U (20%) real estimate supports a 71 percent claim.</p>
 <p>The income trend shows strong real growth in the late 1990s boom, stagnation through the 2000s and early 2010s, and renewed growth after 2015. COVID temporarily disrupted the trend in 2020.</p>
 <p>This series (CPS ASEC All Races) measures national household income and is distinct from the ACS state-level income series. The 2023 ACS estimate for the US is $77,719 — different from the CPS $80,610 because the two surveys use different reference periods and methodologies.</p>
 </section>
@@ -660,9 +663,56 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>State median household incomes in 2023 ranged from $58,700 (Arkansas) to $95,521 (California), with Maryland, New Jersey, and Massachusetts also above $90,000. The Deep South, Appalachia, and parts of the rural Midwest show the lowest incomes. This pattern has been consistent since the ACS began in 2005, with absolute dollar levels rising across all states.</p>
 <p>The SAIPE state comparison (1996 vs.&nbsp;2023) shows that income grew everywhere, but the percentage increase ranged from 98 percent (Alaska) to 203 percent (DC) in nominal terms — substantial variation even before accounting for inflation differences across regions.</p>
-
-
+<hr>
 </section>
+</section>
+<section id="healthcare-spending" class="level2">
+<h2 class="anchored" data-anchor-id="healthcare-spending">Healthcare Spending</h2>
+<p>National health expenditure provides context for why income gains translated imperfectly into improved living standards. Healthcare is not an optional purchase — it absorbs a rising share of household and government budgets regardless of whether individuals choose to engage with the system.</p>
+<div class="light-content">
+<p><img src="figures/light/healthcare_spending.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/healthcare_spending.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>CMS National Health Expenditure Accounts (NHE25). National health expenditures as a percentage of gross domestic product, 1960–2025.</p>
+</div>
+<p>National health expenditures rose from 13.3 percent of GDP in 1996 to 17.6 percent in 2023 — a 4.3 percentage-point increase in a single generation. Per capita, spending rose from $3,966 (nominal) to $14,540, or from approximately $7,700 to $14,500 in 2023 dollars — an 89 percent real increase. Over the same period, real median household income grew 29 percent.</p>
+<p>Healthcare spending thus grew three times faster than household income. This macro-level divergence explains part of the well-being paradox: even households whose nominal income grew substantially may feel financially stressed because an increasing share of that income — directly through premiums, deductibles, and copays, or indirectly through taxes, suppressed wages, and reduced employer benefits — flows to healthcare.</p>
+<p>The CMS aggregate figures measure total national expenditure from all payers (Medicare, Medicaid, private insurance, and out-of-pocket payments). The sharp spike to 19.7 percent in 2020 reflects reduced GDP during the COVID pandemic rather than increased healthcare activity.</p>
+<p><strong>Data note:</strong> The Medical Expenditure Panel Survey (MEPS) provides household-level data on out-of-pocket spending and insurance coverage. Full microdata extraction across all 28 annual FYC files (1996–2023) was completed for this project. See below for MEPS findings.</p>
+<div class="light-content">
+<p><img src="figures/light/meps_healthcare.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/meps_healthcare.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>AHRQ MEPS Full-Year Consolidated files, all 28 years 1996–2023. Population-weighted national estimates. Left: mean out-of-pocket spending per person in real 2023 dollars. Right: share of persons uninsured throughout the entire year (INSCOV=3). The ACA took effect in 2014.</p>
+</div>
+<p><strong>MEPS findings:</strong> Mean out-of-pocket spending per person grew from $701 (1996) to $1,001 (2023) in 2023 dollars — a <strong>43 percent real increase</strong>, significantly slower than total healthcare spending growth (+89%). The difference reflects expanded insurance coverage absorbing costs: the share of persons uninsured all year fell from 12.2 percent in 1996 to 6.3 percent in 2023, a reduction driven primarily by the Affordable Care Act. Private insurance coverage fell from 73.3 to 64.5 percent over the same period, while public coverage expanded correspondingly.</p>
+<p><strong>Measurement note:</strong> MEPS INSCOV=3 identifies persons uninsured throughout the entire reference year — a stricter measure than the commonly cited CPS or NHIS uninsured estimates (~15–16% for 1996), which capture persons uninsured at any point during the year or at the survey date.</p>
+<hr>
+</section>
+<section id="working-hours-in-international-context" class="level2">
+<h2 class="anchored" data-anchor-id="working-hours-in-international-context">Working Hours in International Context</h2>
+<p>National working hours have changed little since 1996. The average weekly hours for production and nonsupervisory employees in the private sector (BLS series AWHNONAG) was 34.3 hours in 1996 and 33.7 in 2024 — a 0.6-hour reduction over 28 years. By this measure, the amount of time Americans spend working has been essentially stable.</p>
+<p>What has changed significantly is the gap between American working hours and those of peer nations:</p>
+<div class="light-content">
+<p><img src="figures/light/working_hours_oecd.png" class="img-fluid"></p>
+</div>
+<div class="dark-content">
+<p><img src="figures/dark/working_hours_oecd.png" class="img-fluid"></p>
+</div>
+<div class="caption-text">
+<p>OECD Average Annual Hours Actually Worked per Worker, 2023. Actual hours worked, not hours paid. Source: OECD.Stat, DSD_HW@DF_AVG_ANN_HRS_WKD.</p>
+</div>
+<p>Americans worked an average of 1,805 hours in 2023, compared with 1,338 hours in Germany (a gap of 467 hours — nearly 12 extra 40-hour weeks per year), 1,503 hours in France (302 hours more), and 1,524 hours in the United Kingdom (281 hours more). South Korea (1,872 hours) is the only peer nation with comparable hours.</p>
+<p>This comparison uses OECD’s measure of <strong>actual hours worked</strong> — which accounts for vacations, sick leave, and part-time work — rather than contractual or paid hours. These are not interchangeable with the BLS weekly hours series, which measures scheduled hours for production workers. The OECD series shows the aggregate labor-time commitment of employed workers in each economy.</p>
+<p>The working-hours gap matters for the well-being paradox. Longer hours mean less time for leisure, family, and civic participation — all of which correlate with subjective well-being. The United States has a distinctive combination of high GDP per capita, long working hours, relatively limited statutory vacation time, and declining social trust. Whether this represents a revealed preference or a structural constraint is a question the data cannot answer, but it is part of the full picture of American life.</p>
+
+
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
