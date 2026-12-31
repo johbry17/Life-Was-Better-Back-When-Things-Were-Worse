@@ -38,6 +38,7 @@ state_fips,state_abbr,state_name
 40,OK,Oklahoma
 41,OR,Oregon
 42,PA,Pennsylvania
+72,PR,Puerto Rico
 44,RI,Rhode Island
 45,SC,South Carolina
 46,SD,South Dakota
@@ -50,3 +51,7 @@ state_fips,state_abbr,state_name
 55,WI,Wisconsin
 54,WV,West Virginia
 56,WY,Wyoming
+60,AS,American Samoa
+66,GU,Guam
+69,MP,Northern Mariana Islands
+78,VI,U.S. Virgin Islands

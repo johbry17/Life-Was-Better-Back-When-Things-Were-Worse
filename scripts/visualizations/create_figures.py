@@ -527,7 +527,7 @@ def fig_inequality(pal, pal_name):
 
     fig = make_subplots(
         rows=1, cols=2,
-        subplot_titles=["Top Quintile Income Share", "90/10 Income Ratio"],
+        subplot_titles=["Top Quintile Income Share", "90th-to-10th Percentile Income Ratio"],
         horizontal_spacing=0.12,
     )
 
@@ -558,7 +558,7 @@ def fig_inequality(pal, pal_name):
 
     layout = base_layout(
         pal,
-        "Income Inequality, 1967–2023",
+        "The gap between higher- and lower-income households widened, 1967–2023",
         "Equivalence-adjusted income shares (P60-282 Table A-5). Dashed = 1996.",
     )
     layout["height"] = EXPORT_H
@@ -570,6 +570,7 @@ def fig_inequality(pal, pal_name):
             tickfont=dict(color=pal["text_muted"]),
         )
     layout["yaxis"]["ticksuffix"] = "%"
+    layout["yaxis2"]["ticksuffix"] = "x"
 
     fig.update_layout(**layout)
     save(fig, "income_inequality", pal_name)
@@ -689,10 +690,6 @@ def fig_state_income(pal, pal_name):
         [0.0, pal["series3"]],
         [0.5, pal["muted"]],
         [1.0, pal["series1"]],
-    ] if pal_name == "light" else [
-        [0.0, pal["series2"]],
-        [0.5, pal["muted"]],
-        [1.0, pal["series1"]],
     ]
 
     fig = go.Figure(go.Choropleth(
@@ -738,10 +735,6 @@ def fig_state_life_exp(pal, pal_name):
 
     colorscale = [
         [0.0, pal["series3"]],
-        [0.5, pal["muted"]],
-        [1.0, pal["series1"]],
-    ] if pal_name == "light" else [
-        [0.0, pal["series2"]],
         [0.5, pal["muted"]],
         [1.0, pal["series1"]],
     ]
@@ -849,9 +842,9 @@ def fig_renter_burden_map(pal, pal_name):
     df23 = df23.merge(ref[["state_name", "state_abbr"]], left_on="NAME", right_on="state_name", how="left")
 
     colorscale = [
-        [0.0, pal["series2"] if pal_name == "dark" else pal["series1"]],
+        [0.0, pal["series1"]],
         [0.5, pal["muted"]],
-        [1.0, pal["series3"] if pal_name == "light" else pal["series2"]],
+        [1.0, pal["series3"]],
     ]
 
     fig = go.Figure(go.Choropleth(
@@ -1090,18 +1083,11 @@ def fig_state_le_change_map(pal, pal_name):
     # Neutral at 0: fraction = (0 − zmin) / (zmax − zmin) = 3/12 = 0.25
     ZNEUTRAL = (0.0 - ZMIN) / (ZMAX - ZMIN)
 
-    if pal_name == "light":
-        colorscale = [
-            [0.0,      pal["series3"]],   # largest decline → coral
-            [ZNEUTRAL, pal["muted"]],     # zero change → neutral grey
-            [1.0,      pal["series1"]],   # largest gain → navy
-        ]
-    else:
-        colorscale = [
-            [0.0,      pal["series2"]],   # largest decline → warm coral
-            [ZNEUTRAL, pal["muted"]],
-            [1.0,      pal["series1"]],   # largest gain → teal
-        ]
+    colorscale = [
+        [0.0,      pal["series3"]],   # largest decline → coral / warm coral
+        [ZNEUTRAL, pal["muted"]],     # zero change → neutral grey
+        [1.0,      pal["series1"]],   # largest gain → navy / teal
+    ]
 
     fig = go.Figure(go.Choropleth(
         locations=pivot["state_abbr"],
