@@ -15,7 +15,7 @@ directly comparable across years. The USDA/ERS defines:
 Uses household-level weight (HWTFINL) for the reference person (PERNUM=1)
 to avoid double-counting households.
 
-Output: data/processed/food_security_national_1996_2024.csv
+Output: data/processed/food_security_national_1998_2024.csv
 """
 
 from pathlib import Path
@@ -71,7 +71,7 @@ def main() -> None:
     for _, row in out_df.iterrows():
         print(f"  {int(row['year'])} | {row['pct_food_insecure']:.1f}% | {row['pct_very_low_food_security']:.1f}%")
 
-    out = PROC / "food_security_national_1996_2024.csv"
+    out = PROC / "food_security_national_1998_2024.csv"
     out_df.to_csv(out, index=False)
     print(f"\n  Saved: {out.name} ({len(out_df)} rows)")
     r1996 = out_df.loc[out_df["year"] == 1996, "pct_food_insecure"].values[0]

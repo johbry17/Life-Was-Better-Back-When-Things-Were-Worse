@@ -145,9 +145,9 @@ This project investigates fifteen indicators of American living standards, healt
 ├── scripts/
 │   ├── acquisition/      # Reproducible download scripts
 │   ├── processing/       # Transform raw → processed
-│   └── utilities/        # Shared functions
-├── analysis/
-│   └── create_figures.py # Generate all PNG figures (light and dark)
+│   ├── utilities/        # Shared functions
+│   └── visualizations/
+│       └── create_figures.py # Generate all PNG figures (light and dark)
 ├── reports/
 │   ├── overview.qmd      # Main narrative publication page
 │   ├── analysis.qmd      # Detailed evidence and visualizations
@@ -207,13 +207,13 @@ python scripts/processing/process_food_security.py           # ~2 min
 python scripts/processing/process_world_happiness.py
 python scripts/processing/process_labor_hours.py             # BLS + OECD working hours
 python scripts/processing/process_healthcare_costs.py        # CMS NHE25 aggregate spending
-python scripts/processing/process_meps_healthcare.py         # MEPS OOP + uninsured (fetches AHRQ Stata format programs)
+python scripts/processing/process_meps_healthcare.py         # MEPS OOP + uninsured (uses local AHRQ format files)
 ```
 
 ### 5. Generate figures
 
 ```bash
-python analysis/create_figures.py
+python scripts/visualizations/create_figures.py
 ```
 
 Outputs 44 PNG files (22 charts × 2 color modes) to `reports/figures/`.

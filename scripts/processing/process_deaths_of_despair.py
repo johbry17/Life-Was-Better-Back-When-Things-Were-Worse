@@ -15,9 +15,9 @@ Suicide ICD codes:
   X60-X84, Y87.0
 
 Outputs:
-  data/processed/drug_overdose_national_1999_2024.csv
-  data/processed/suicide_national_1999_2024.csv
-  data/processed/deaths_of_despair_national_1999_2024.csv
+  data/processed/drug_overdose_national_1999_2025.csv
+  data/processed/suicide_national_1999_2025.csv
+  data/processed/deaths_of_despair_national_1999_2025.csv
 
 The overlap year 2018-2020 is used to verify series consistency before splicing.
 """
@@ -79,7 +79,7 @@ def main() -> None:
     drug_recent = read_wonder(RAW / "drug_overdose_2018_2025.tsv")
     drug = splice_series(drug_early, drug_recent, "drug_overdose")
     drug["cause"] = "drug_overdose"
-    out_drug = PROC / "drug_overdose_national_1999_2024.csv"
+    out_drug = PROC / "drug_overdose_national_1999_2025.csv"
     drug.to_csv(out_drug, index=False)
     print(f"  Saved: {out_drug.name} ({len(drug)} rows)")
     print(f"  Range: {drug['year'].min()}-{drug['year'].max()}")
@@ -92,7 +92,7 @@ def main() -> None:
     sui_recent = read_wonder(RAW / "suicide_2018_2025.tsv")
     suicide = splice_series(sui_early, sui_recent, "suicide")
     suicide["cause"] = "suicide"
-    out_sui = PROC / "suicide_national_1999_2024.csv"
+    out_sui = PROC / "suicide_national_1999_2025.csv"
     suicide.to_csv(out_sui, index=False)
     print(f"\n  Saved: {out_sui.name} ({len(suicide)} rows)")
     print(f"  1999 rate: {suicide.loc[suicide['year']==1999,'age_adjusted_rate'].values[0]:.1f}/100k")
@@ -114,7 +114,7 @@ def main() -> None:
         "age_adjusted_rate_drug": "drug_overdose_rate",
         "age_adjusted_rate_suicide": "suicide_rate",
     })
-    out_comb = PROC / "deaths_of_despair_national_1999_2024.csv"
+    out_comb = PROC / "deaths_of_despair_national_1999_2025.csv"
     combined.to_csv(out_comb, index=False)
     print(f"\n  Saved: {out_comb.name} ({len(combined)} rows)")
     print(f"  1999 combined rate: {combined.loc[combined['year']==1999,'age_adjusted_rate_combined'].values[0]:.1f}/100k")

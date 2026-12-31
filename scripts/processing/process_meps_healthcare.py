@@ -43,24 +43,23 @@ Output:
 """
 
 import io
-import os
 import re
 import sys
 import zipfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import requests
-import openpyxl
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-BASE_DIR = r"C:\Users\johbr\Data-Analyst\Projects\Life-Was-Better-Back-When-Things-Were-Worse"
-MEPS_DIR = os.path.join(BASE_DIR, r"data\raw\manual_extract\meps")
-RAW_OUT  = os.path.join(BASE_DIR, r"data\raw\healthcare_cost\meps_extract_1996_2023.csv")
-PROC_OUT = os.path.join(BASE_DIR, r"data\processed\healthcare_cost_meps_1996_2023.csv")
+BASE_DIR = Path(__file__).resolve().parents[2]
+MEPS_DIR = BASE_DIR / "data" / "raw" / "manual_extract" / "meps"
+RAW_OUT  = BASE_DIR / "data" / "raw" / "healthcare_cost" / "meps_extract_1996_2023.csv"
+PROC_OUT = BASE_DIR / "data" / "processed" / "healthcare_cost_meps_1996_2023.csv"
 
 # MEPS FYC file numbers by year (from PUFID.csv filtered to ABBREV='FYC')
 # Format: year -> (file_num_str, format)
@@ -128,7 +127,15 @@ AHRQ_STA_BASE = "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/{fn
 # ---------------------------------------------------------------------------
 
 def fetch_stata_format(file_name: str) -> str:
-    """Download the AHRQ Stata format file for a given MEPS FYC file."""
+    """
+    Return the AHRQ Stata format file text for a given MEPS FYC file.
+
+    Checks for a locally cached copy at MEPS_DIR/{file_name}stu.txt first;
+    falls back to downloading from AHRQ if not found.
+    """
+    local_path = MEPS_DIR / f"{file_name}stu.txt"
+    if local_path.exists():
+        return local_path.read_text(encoding="utf-8", errors="replace")
     url = AHRQ_STA_BASE.format(fn=file_name)
     resp = requests.get(url, timeout=60)
     resp.raise_for_status()
@@ -245,10 +252,10 @@ def process_xlsx_year(year: int, file_name: str) -> dict:
     perwt_col  = f"PERWT{yy}F".upper()
     wanted     = {totexp_col, totslf_col, inscov_col, perwt_col}
 
-    zip_path   = os.path.join(MEPS_DIR, f"{file_name}xlsx.zip")
+    zip_path   = MEPS_DIR / f"{file_name}xlsx.zip"
     inner_name = get_xlsx_inner_name(file_name)
 
-    print(f"  Reading {year} from {zip_path} (lxml XML parse)...")
+    print(f"  Reading {year} from {zip_path.name} (lxml XML parse)...")
 
     with zipfile.ZipFile(zip_path) as oz:
         xlsx_bytes = oz.read(inner_name)
@@ -313,11 +320,12 @@ def process_dat_year(year: int, file_name: str) -> dict:
     # Weight variable: PERWT{yy}F for most years; WTDPER{yy} for some older files
     perwt_candidates = [f"PERWT{yy}F", f"WTDPER{yy}", f"PERWT{yy}"]
 
-    zip_path = os.path.join(MEPS_DIR, f"{file_name}dat.zip")
-    print(f"  Reading {year} from {zip_path}...")
-
-    # Fetch Stata format file to get column positions
-    print(f"    Fetching Stata format from AHRQ website...")
+    print(f"  Reading {year} from {zip_path.name}...")
+    local_format_path = MEPS_DIR / f"{file_name}stu.txt"
+    if local_format_path.exists():
+        print(f"    Reading local Stata format file: {local_format_path.name}")
+    else:
+        print(f"    Fetching Stata format from AHRQ website...")
     try:
         stata_text = fetch_stata_format(file_name)
     except Exception as e:
@@ -374,13 +382,22 @@ def _calc_stats(df: pd.DataFrame, year: int,
 
     mean_totexp = weighted_mean(df[totexp_col], w)
     mean_totslf = weighted_mean(df[totslf_col], w)
-    pct_uninsured = weighted_pct(df[inscov_col] == INSCOV_UNINSURED, w)
-    pct_private   = weighted_pct(df[inscov_col] == INSCOV_PRIVATE, w)
-    n_persons     = len(df)
-    n_weighted    = w[w > 0].sum() if w is not None else np.nan
 
-    print(f"    n={n_persons:,}, mean_totexp=${mean_totexp:,.0f}, "
-          f"mean_totslf=${mean_totslf:,.0f}, "
+    # Restrict insurance calculations to observations with valid INSCOV (not NaN).
+    # df[inscov_col] == CODE returns False for NaN values (NaN comparisons are False
+    # in pandas), so without this mask those observations would enter the denominator
+    # as "not uninsured", understating the uninsured rate.
+    valid_inscov = df[inscov_col].notna()
+    pct_uninsured = weighted_pct(df.loc[valid_inscov, inscov_col] == INSCOV_UNINSURED,
+                                  w[valid_inscov])
+    pct_private   = weighted_pct(df.loc[valid_inscov, inscov_col] == INSCOV_PRIVATE,
+                                  w[valid_inscov])
+    n_persons  = len(df)
+    n_valid_inscov = int(valid_inscov.sum())
+    n_weighted = float(w[w > 0].sum()) if w is not None else np.nan
+
+    print(f"    n={n_persons:,}, n_valid_inscov={n_valid_inscov:,}, "
+          f"mean_totexp=${mean_totexp:,.0f}, mean_totslf=${mean_totslf:,.0f}, "
           f"pct_uninsured={pct_uninsured:.1f}%, pct_private={pct_private:.1f}%")
 
     return {
@@ -390,6 +407,7 @@ def _calc_stats(df: pd.DataFrame, year: int,
         "pct_uninsured": pct_uninsured,
         "pct_private_insurance": pct_private,
         "n_persons": n_persons,
+        "n_valid_inscov": n_valid_inscov,
         "n_weighted_approx_millions": round(n_weighted / 1e6, 2) if not np.isnan(n_weighted) else np.nan,
         "source": source,
         "totexp_var": totexp_col,
@@ -423,6 +441,7 @@ def _fallback_published(year: int) -> dict:
             "pct_uninsured": est["pct_uninsured"],
             "pct_private_insurance": est["pct_private_insurance"],
             "n_persons": np.nan,
+            "n_valid_inscov": np.nan,
             "n_weighted_approx_millions": np.nan,
             "source": "published_summary",
             "totexp_var": "published",
@@ -465,8 +484,14 @@ def main():
     df_raw = pd.DataFrame(results)
     df_raw = df_raw.sort_values("year").reset_index(drop=True)
 
+    # Warn if any years fell back to published summaries
+    fallback_years = df_raw.loc[df_raw["source"] == "published_summary", "year"].tolist()
+    if fallback_years:
+        print(f"\n  WARNING: {len(fallback_years)} year(s) used published fallback: {fallback_years}")
+        print("  These rows do not come from microdata and must not be treated as microdata.")
+
     # Save raw extract
-    os.makedirs(os.path.dirname(RAW_OUT), exist_ok=True)
+    RAW_OUT.parent.mkdir(parents=True, exist_ok=True)
     df_raw.to_csv(RAW_OUT, index=False)
     print(f"\nRaw extract saved: {RAW_OUT}")
 
@@ -479,7 +504,6 @@ def main():
     df_proc["mean_totexp_2023usd"] = df_proc["mean_totexp_nominal"] * df_proc["inflation_factor"]
     df_proc["mean_totslf_2023usd"] = df_proc["mean_totslf_nominal"] * df_proc["inflation_factor"]
 
-    # Round dollar amounts
     for col in ["mean_totexp_nominal", "mean_totslf_nominal",
                 "mean_totexp_2023usd", "mean_totslf_2023usd"]:
         df_proc[col] = df_proc[col].round(0)
@@ -489,18 +513,17 @@ def main():
 
     df_proc["inflation_factor"] = df_proc["inflation_factor"].round(4)
 
-    # Reorder columns
     cols_order = [
         "year", "cpi_u", "inflation_factor",
         "mean_totexp_nominal", "mean_totslf_nominal",
         "mean_totexp_2023usd", "mean_totslf_2023usd",
         "pct_uninsured", "pct_private_insurance",
-        "n_persons", "n_weighted_approx_millions",
+        "n_persons", "n_valid_inscov", "n_weighted_approx_millions",
         "source", "totexp_var", "totslf_var", "inscov_var", "perwt_var",
     ]
     df_proc = df_proc[cols_order]
 
-    os.makedirs(os.path.dirname(PROC_OUT), exist_ok=True)
+    PROC_OUT.parent.mkdir(parents=True, exist_ok=True)
     df_proc.to_csv(PROC_OUT, index=False)
     print(f"Processed dataset saved: {PROC_OUT}")
 

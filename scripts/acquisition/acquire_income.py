@@ -51,7 +51,7 @@ DOWNLOADS = [
      "CPS H-05: Median HH income by race/Hispanic origin, 1967-2025 (current and CPI-U-RS adjusted)"),
     (f"{CPS_BASE}h08.xlsx", RAW / "cps_h08_hh_income_by_state.xlsx",
      "CPS H-08: Median HH income by state, nominal, 1984-2025"),
-    (f"{CPS_BASE}h08b.xlsx", RAW / "cps_h08b_hh_income_state_3yr.xlsx",
+    (f"{CPS_BASE}h08b.xlsx", RAW / "cps_h08b_state_income_3yr.xlsx",
      "CPS H-08B: State median HH income 3-year moving average, 1986-2024"),
     (f"{CPS_BASE}h11ar.xlsx", RAW / "cps_h11ar_income_quintiles_real.xlsx",
      "CPS H-11AR: Income quintile shares, real (CPI-U-RS adjusted), 1967-2023"),

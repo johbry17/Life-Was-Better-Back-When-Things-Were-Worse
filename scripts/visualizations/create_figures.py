@@ -6,7 +6,7 @@ reports/figures/dark/. All figures use the Archipelago color palette matching
 the site's CSS theme.
 
 Run this script before rendering the Quarto site:
-  python analysis/create_figures.py
+  python visualizations/create_figures.py
 
 Dependencies: pandas, plotly, geopandas, kaleido
 """
@@ -19,7 +19,7 @@ import plotly.io as pio
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PROC = ROOT / "data" / "processed"
 OUT_LIGHT = ROOT / "reports" / "figures" / "light"
 OUT_DARK = ROOT / "reports" / "figures" / "dark"
@@ -52,8 +52,8 @@ DARK = dict(
     text_muted="#8b8077",
     grid="#1f3348",
     series1="#5bbcc9",   # sea-glass teal
-    series2="#d4845e",   # warm coral
-    series3="#7ab8c8",   # lighter teal
+    series2="#7ab8c8",   # lighter teal
+    series3="#d4845e",   # warm coral
     muted="#7a7068",
     reference="#5a5248",
     accent="#d4845e",
@@ -997,8 +997,8 @@ def fig_deaths_of_despair(pal, pal_name):
     took effect. Suicide rates have risen modestly. Together, these represent
     a major counterpoint to the broader safety improvements.
     """
-    drug = pd.read_csv(PROC / "drug_overdose_national_1999_2024.csv")
-    sui = pd.read_csv(PROC / "suicide_national_1999_2024.csv")
+    drug = pd.read_csv(PROC / "drug_overdose_national_1999_2025.csv")
+    sui = pd.read_csv(PROC / "suicide_national_1999_2025.csv")
 
     fig = go.Figure()
 
@@ -1153,7 +1153,7 @@ def fig_food_security(pal, pal_name):
     Note: 1996-97 data use an earlier measure (FSSTATUS95) with different
     methodology; this series begins at 1998 for consistency.
     """
-    df = pd.read_csv(PROC / "food_security_national_1996_2024.csv")
+    df = pd.read_csv(PROC / "food_security_national_1998_2024.csv")
 
     fig = go.Figure()
 

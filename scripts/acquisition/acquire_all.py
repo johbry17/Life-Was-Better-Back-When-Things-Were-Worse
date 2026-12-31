@@ -10,6 +10,16 @@ Usage:
 Environment:
   CENSUS_API_KEY  — required for ACS state-level data (B19013, B25070, B25091, B15003)
   Copy .env.example to .env and add your key (free from api.census.gov/data/key_signup.html)
+
+Manual acquisitions (not automated):
+  - BLS/FRED working hours (AWHNONAG, CEU0500000007): download from fred.stlouisfed.org
+  - OECD average annual hours worked: download from stats.oecd.org
+  - GSS Stata file (~650 MB): requires free registration at gss.norc.org
+  - CDC WONDER mortality: interactive query at wonder.cdc.gov
+  - IPUMS CPS Food Security Supplement: requires IPUMS account at cps.ipums.org
+  - USMDB state life expectancy: download from mortality.org
+  - MEPS FYC files (1996-2023): download from meps.ahrq.gov/mepsweb/data_stats/
+  See data/raw/manual_extract/data_sources.md for instructions.
 """
 
 import subprocess, sys
@@ -24,6 +34,7 @@ SCRIPTS = [
     "acquire_education.py",
     "acquire_wellbeing.py",
     "acquire_geography.py",
+    "acquire_housing.py",
 ]
 
 
