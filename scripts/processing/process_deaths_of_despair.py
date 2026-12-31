@@ -83,6 +83,7 @@ def main() -> None:
     drug.to_csv(out_drug, index=False)
     print(f"  Saved: {out_drug.name} ({len(drug)} rows)")
     print(f"  Range: {drug['year'].min()}-{drug['year'].max()}")
+    print(f"  Note: {drug['year'].max()} data may be provisional (CDC WONDER most recent year)")
     print(f"  1999 rate: {drug.loc[drug['year']==1999,'age_adjusted_rate'].values[0]:.1f}/100k")
     print(f"  2022 rate: {drug.loc[drug['year']==2022,'age_adjusted_rate'].values[0]:.1f}/100k")
     print(f"  2024 rate: {drug.loc[drug['year']==2024,'age_adjusted_rate'].values[0]:.1f}/100k")

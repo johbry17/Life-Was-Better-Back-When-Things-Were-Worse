@@ -61,7 +61,7 @@ But those same years saw drug overdose deaths increase from roughly 6 per 100,00
 :::
 
 ::: {.caption-text}
-Source: CDC WONDER Multiple Cause of Death database. Age-adjusted rates per 100,000. The sharp decline from 2022 to 2024 reflects reduced fentanyl supply, expanded naloxone access, and harm reduction programs. Drug overdoses: X40–X44, X60–X64, X85, Y10–Y14. Suicide: X60–X84, Y87.0.
+Source: CDC WONDER Multiple Cause of Death database. Age-adjusted rates per 100,000. The sharp decline from 2022 to 2024 has been attributed by public health researchers to reduced fentanyl supply, expanded naloxone access, and harm reduction programs. Drug overdoses: X40–X44, X60–X64, X85, Y10–Y14. Suicide: X60–X84, Y87.0.
 :::
 
 Drug overdose deaths began declining notably in 2024 — real progress, attributable in part to naloxone access, drug checking services, and reduced fentanyl supply — but the death toll over twenty-five years is enormous. Suicide rates rose more modestly, from about 10.5 to 14.2 per 100,000.
@@ -160,7 +160,7 @@ Geography matters broadly. Life expectancy in 2022 ranged from 72.2 years in Wes
 
 The title of this project was always a provocation. The evidence says life was not better across the board in 1996. By most measures of physical safety, health, education, and income, it was worse.
 
-But the national averages that support that conclusion conceal a more divided picture. The drug overdose crisis — the worst in American history — unfolded while violent crime was falling. Thirteen states have lower life expectancy today than a generation ago. Social trust has been declining for fifty years and shows no sign of reversing. And a generation of income growth has not kept pace with housing costs in most of the country.
+But the national averages that support that conclusion conceal a more divided picture. The drug overdose crisis — the worst in American history — unfolded while violent crime was falling. Thirteen states have lower life expectancy in 2022 than a generation ago. Social trust has been declining for fifty years and shows no sign of reversing. And a generation of income growth has not kept pace with housing costs in most of the country.
 
 The question was never "are the numbers better or worse?" It was always "whose numbers, and for what?"
 
