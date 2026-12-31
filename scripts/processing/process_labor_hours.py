@@ -88,10 +88,10 @@ def main():
     # Key comparison
     us = awn_ann[awn_ann.year == 1996].avg_weekly_hours_nonsupervisory.values[0]
     us2 = awn_ann[awn_ann.year == 2024].avg_weekly_hours_nonsupervisory.values[0]
-    print(f"\nAWHNONAG: 1996={us:.2f} hrs/wk → 2024={us2:.2f} hrs/wk")
+    print(f"\nAWHNONAG: 1996={us:.2f} hrs/wk -> 2024={us2:.2f} hrs/wk")
     us_oecd = float(oecd_us[oecd_us.year == 1996].oecd_annual_hours_usa.values[0])
     us_oecd2 = float(oecd_us[oecd_us.year == 2023].oecd_annual_hours_usa.values[0])
-    print(f"OECD US: 1996={us_oecd:.0f} hrs/yr → 2023={us_oecd2:.0f} hrs/yr")
+    print(f"OECD US: 1996={us_oecd:.0f} hrs/yr -> 2023={us_oecd2:.0f} hrs/yr")
 
 
 if __name__ == "__main__":
