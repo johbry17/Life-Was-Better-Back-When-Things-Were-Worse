@@ -533,10 +533,10 @@ window.Quarto = {
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_world_happiness.py      <span class="co"># WHR US data</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_labor_hours.py          <span class="co"># BLS + OECD working hours</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_healthcare_costs.py     <span class="co"># CMS NHE25 aggregate spending</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_meps_healthcare.py         <span class="co"># MEPS OOP + uninsured (requires internet; downloads Stata format programs from AHRQ)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/processing/process_meps_healthcare.py         <span class="co"># MEPS OOP + uninsured (uses locally cached AHRQ Stata format programs)</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Generate figures</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> analysis/create_figures.py</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/visualizations/create_figures.py</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Render site</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -558,18 +558,14 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Healthcare out-of-pocket (MEPS, 1996–2022)</td>
-<td>Acquired and documented in <code>data/raw/healthcare_cost/</code>; full extraction requires fixed-width parsing of 1996 ASCII PUF; macro story captured by CMS NHE aggregate data</td>
-</tr>
-<tr class="even">
 <td>Childcare prices (NDCP, 2008–2022)</td>
 <td>Acquired; no 1996 baseline; mentioned in context</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>College tuition (NCES tabn330.10)</td>
 <td>Acquired; multi-section table complex to parse; mentioned in context</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>State-level FARS traffic data</td>
 <td>National trend sufficient; microdata deferred</td>
 </tr>
@@ -580,7 +576,7 @@ window.Quarto = {
 <p>This project uses two complementary healthcare cost measures:</p>
 <p><strong>CMS National Health Expenditure Accounts (NHE25):</strong> Total national health expenditures as a percentage of GDP and per capita in inflation-adjusted dollars. This is the most authoritative aggregate accounting of all healthcare payments in the economy. Used for the economy-wide story (13.3% → 17.6% of GDP).</p>
 <p><strong>MEPS (Medical Expenditure Panel Survey):</strong> Full-year consolidated household component data for all 28 annual files (1996–2023). Provides population-weighted national estimates of: - Mean total healthcare expenditure per person - Mean out-of-pocket (OOP) expenditure per person - Percent uninsured all year (INSCOV=3) - Percent with any private insurance (INSCOV=1)</p>
-<p><strong>Extraction method:</strong> For 1996–2016 (ASCII fixed-width .dat format), column positions were obtained by fetching AHRQ’s published Stata format programs from <code>meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp</code> and parsing with <code>pandas.read_fwf</code>. For 2017–2023 (Excel .xlsx format), direct XML parsing using <code>lxml.etree.iterparse</code> on <code>xl/worksheets/sheet1.xml</code> inside the xlsx zip was necessary because <code>openpyxl</code>/<code>pandas.read_excel</code> are prohibitively slow on 90–150 MB files.</p>
+<p><strong>Extraction method:</strong> For 1996–2016 (ASCII fixed-width .dat format), column positions are obtained from AHRQ’s published Stata format programs (<code>.stu.txt</code> files), which are cached locally at <code>data/raw/manual_extract/meps/h{nn}stu.txt</code>. Columns are extracted with <code>pandas.read_fwf</code>. For 2017–2023 (Excel .xlsx format), direct XML parsing using <code>lxml.etree.iterparse</code> on <code>xl/worksheets/sheet1.xml</code> inside the xlsx zip avoids <code>openpyxl</code>/<code>pandas.read_excel</code>, which are prohibitively slow on 90–150 MB files.</p>
 <p><strong>CPI-U deflation:</strong> All expenditure figures deflated to 2023 dollars using BLS CPI-U annual averages (1982–84 = 100). Base year CPI-U 2023 = 304.7.</p>
 <p><strong>INSCOV interpretation:</strong> INSCOV=3 identifies persons uninsured throughout the entire reference year. This differs from point-in-time or any-time-during-year estimates used by CPS/NHIS (which report ~15–16% for 1996). The MEPS full-year uninsured rate (~12% for 1996) is the more conservative and consistent measure across the 1996–2023 series.</p>
 <p>The MEPS annual PUF files are preserved in <code>data/raw/manual_extract/meps/</code> (codebooks and documentation in <code>data/raw/healthcare_cost/meps_docs/</code>). See <code>scripts/processing/process_meps_healthcare.py</code> for the full extraction workflow.</p>

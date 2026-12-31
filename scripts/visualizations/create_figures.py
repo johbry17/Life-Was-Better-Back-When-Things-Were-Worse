@@ -6,7 +6,7 @@ reports/figures/dark/. All figures use the Archipelago color palette matching
 the site's CSS theme.
 
 Run this script before rendering the Quarto site:
-  python visualizations/create_figures.py
+  python scripts/visualizations/create_figures.py
 
 Dependencies: pandas, plotly, geopandas, kaleido
 """
