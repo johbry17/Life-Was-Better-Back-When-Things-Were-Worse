@@ -1,10 +1,32 @@
 ﻿# Life Was Better Back When Things Were Worse
 
-**Was American life objectively better around 1996, or does nostalgia distort our perception of the past?**
+*Thirty years of American progress, decline, and the complicated business of getting better.*
 
-This project investigates fifteen indicators of American living standards, health, safety, economic security, and wellbeing — comparing the mid-1990s baseline with the most recently available data. The objective is not to prove that life was better or worse in either period: it is to discover what has genuinely improved, what has deteriorated, what has remained mixed, and where national averages conceal the lived diversity of American experience.
+An examination of how American living standards, health, safety, and economic security have changed since the mid-1990s—and what those changes mean for everyday life.
 
-**[Read the full publication →](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/)**
+🔗 [Read the full publication →](https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/)
+
+## Table of Contents
+
+- [Key Findings](#key-findings)
+  - [What Improved](#what-improved--nationally-on-average)
+  - [What Deteriorated](#what-deteriorated)
+  - [What Is Mixed or Geographically Divergent](#what-is-mixed-or-geographically-divergent)
+- [Selected Figures](#selected-figures)
+- [Publication Pages](#publication-pages)
+- [Data Sources](#data-sources)
+- [Repository Structure](#repository-structure)
+- [Setup and Reproduction](#setup-and-reproduction)
+  - [Install Dependencies](#1-install-dependencies)
+  - [Configure API Key](#2-configure-api-key-for-acs-state-data)
+  - [Download Raw Data](#3-download-raw-data)
+  - [Process Datasets](#4-process-datasets)
+  - [Generate Figures](#5-generate-figures)
+  - [Render Site](#6-render-site)
+- [Known Limitations](#known-limitations)
+- [Tools and Technologies](#tools-and-technologies)
+- [License](#license)
+- [Author](#author)
 
 ---
 
@@ -54,29 +76,33 @@ This project investigates fifteen indicators of American living standards, healt
 
 ### Thirteen states had lower life expectancy in 2022 than in 1996
 
-![State life expectancy change 1996 to 2022](reports/figures/light/state_le_change_map.png)
-
-*Coral/warm = life expectancy declined since 1996. West Virginia (−2.4 yrs), New Mexico (−1.8 yrs), and Kentucky (−1.3 yrs) show the steepest declines. DC (+8.4 yrs), New York (+3.9 yrs), and New Jersey (+3.5 yrs) improved most.*
+![Map showing the change in life expectancy across US states between 1996 and 2022, with thirteen states experiencing a decline.](reports/figures/light/state_le_change_map.png#gh-light-mode-only)  
+![Map showing the change in life expectancy across US states between 1996 and 2022, with thirteen states experiencing a decline.](reports/figures/dark/state_le_change_map.png#gh-dark-mode-only)  
+*State-level change in life expectancy at birth, 1996–2022. Thirteen states experienced declines, led by West Virginia (−2.4 years), New Mexico (−1.8), and Kentucky (−1.3). Source: US Mortality Database.*
 
 ### Drug overdose deaths increased fivefold while violent crime fell
 
-![Drug overdose deaths per 100,000, 1999–2025](reports/figures/light/deaths_of_despair.png)
-
-### Thirteen states had lower life expectancy in 2022 than in 1996
-
-![State life expectancy change 1996 to 2022](reports/figures/light/state_le_change_map.png)
+![Line chart showing the rise in drug overdose deaths in the United States from 1999 through 2025, alongside other causes of preventable mortality.](reports/figures/light/deaths_of_despair.png#gh-light-mode-only)  
+![Line chart showing the rise in drug overdose deaths in the United States from 1999 through 2025, alongside other causes of preventable mortality.](reports/figures/dark/deaths_of_despair.png#gh-dark-mode-only)  
+*Age-adjusted drug overdose and suicide mortality rates per 100,000 population. Overdose mortality increased dramatically over the period, even as violent victimization declined. Source: CDC WONDER.*
 
 ### Violent victimization fell 65 percent — the most dramatic improvement
 
-![Violent crime rate fell from 64.7 to 22.5 per 1,000 between 1996 and 2023](reports/figures/light/violent_crime_ncvs.png)
+![Line chart showing the decline in the US violent victimization rate from 64.7 per 1,000 people in 1996 to 22.5 in 2023.](reports/figures/light/violent_crime_ncvs.png#gh-light-mode-only)  
+![Line chart showing the decline in the US violent victimization rate from 64.7 per 1,000 people in 1996 to 22.5 in 2023.](reports/figures/dark/violent_crime_ncvs.png#gh-dark-mode-only)  
+*Violent victimization declined 65% between 1996 and 2023. Rates are per 1,000 people age 12 and older. Source: Bureau of Justice Statistics, National Crime Victimization Survey.*
 
 ### Happiness and social trust declined while material conditions improved
 
-![GSS happiness and social trust have declined since 1996](reports/figures/light/happiness_trust.png)
+![Line chart showing long-term trends in American happiness and social trust from the General Social Survey, 1972–2024.](reports/figures/light/happiness_trust.png#gh-light-mode-only)  
+![Line chart showing long-term trends in American happiness and social trust from the General Social Survey, 1972–2024.](reports/figures/dark/happiness_trust.png#gh-dark-mode-only)  
+*The share of Americans reporting happiness and the share saying most people can be trusted have both declined over the long term. Happiness comparisons across the 2021 survey redesign require caution. Source: NORC General Social Survey.*
 
 ### Nearly half of all renters are cost-burdened, in every state
 
-![Renter cost burden map 2023](reports/figures/light/renter_burden_map.png)
+![Map showing the percentage of renter households spending at least 30% of income on housing across US states in 2023.](reports/figures/light/renter_burden_map.png#gh-light-mode-only)  
+![Map showing the percentage of renter households spending at least 30% of income on housing across US states in 2023.](reports/figures/dark/renter_burden_map.png#gh-dark-mode-only)  
+*Share of renter households spending at least 30% of gross income on housing, 2023. Nationally, 48.1% of renters were cost-burdened. No comparable state-level baseline exists for 1996. Source: US Census Bureau, ACS.*
 
 ---
 
@@ -254,6 +280,6 @@ Third-party data are subject to their respective licenses. The General Social Su
 
 ## Author
 
-Bryan Johns, January 2027  
+**Bryan Johns** · January 2027  
 [bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
 — Fluent in Data. Fluent in Human.

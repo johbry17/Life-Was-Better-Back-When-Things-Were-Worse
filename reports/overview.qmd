@@ -2,7 +2,8 @@
 title: "Life Was Better Back When Things Were Worse"
 subtitle: "Was American life objectively better around 1996? The data answer is complicated — and more interesting than the question."
 author: "Bryan Johns"
-date: "2027-01"
+date: "January 2027"
+date-format: "MMMM YYYY"
 ---
 
 Consider 1996. Bill Clinton was midway through his second term. The internet existed but mostly in college computer labs. A new house in the suburbs cost somewhere around $150,000. And 64 out of every thousand Americans were victims of violent crime that year.

@@ -11,9 +11,16 @@ project:
 
 website:
   title: "Life Was Better Back When Things Were Worse"
-  description: "An evidence-based investigation of American life: 1996 versus today."
+  description: "Was American life better in 1996? An evidence-based comparison of living standards, health, safety, income, and wellbeing reveals where the country has improved and where it has fallen behind."
   site-url: "https://johbry17.github.io/Life-Was-Better-Back-When-Things-Were-Worse/"
-  open-graph: true
+  favicon: images/favicon.ico
+  open-graph:
+    image: "/reports/images/life-was-better-back-when-things-were-worse-alt-open-graph.png"
+    image-alt: "Split-screen editorial illustration contrasting 1996 and 2026: a person in a 1990s room looks toward an optimistic early-internet future, while a modern person surrounded by advanced technology looks back nostalgically at a socially connected 1990s."
+  twitter-card:
+    image: "/reports/images/life-was-better-back-when-things-were-worse-alt-open-graph.png"
+    image-alt: "Split-screen editorial illustration contrasting 1996 and 2026: a person in a 1990s room looks toward an optimistic early-internet future, while a modern person surrounded by advanced technology looks back nostalgically at a socially connected 1990s."
+    card-style: summary_large_image
   back-to-top-navigation: true
   navbar:
     left:
@@ -29,13 +36,14 @@ website:
       - icon: github
         href: https://github.com/johbry17/Life-Was-Better-Back-When-Things-Were-Worse
   page-footer:
+    left: "Data: U.S. Census Bureau · CDC/NCHS · BJS · FBI · Federal Reserve · NORC/GSS · NHTSA · OECD and others"
     center: "© <span id='copyright-year'>2027</span> Bryan C. Johns"
     right:
-      - text: Portfolio
+      - text: "{{< fa laptop-code >}} Portfolio"
         href: https://informedwanderer.com
-      - text: LinkedIn
+      - text: "{{< fa brands linkedin >}} LinkedIn"
         href: https://www.linkedin.com/in/b-johns/
-      - text: GitHub
+      - text: "{{< fa brands github >}} GitHub"
         href: https://github.com/johbry17
 
 format:
